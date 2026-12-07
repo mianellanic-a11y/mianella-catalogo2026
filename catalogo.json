@@ -1,0 +1,28 @@
+{
+  "config": {
+    "name": "Mianella",
+    "subtitle": "Perfumería & Maquillaje Exclusivo",
+    "currency": "$",
+    "whatsapp": "50588888888"
+  },
+  "products": [
+    {
+      "id": "1",
+      "name": "La Bomba — Carolina Herrera",
+      "category": "Perfumería",
+      "price": 115,
+      "status": "stock",
+      "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+      "desc": "Una estela luminosa, vibrante y llena de carácter que acompaña cada momento especial con naturalidad."
+    },
+    {
+      "id": "2",
+      "name": "Gloss Hidratante Efecto Espejo",
+      "category": "Maquillaje",
+      "price": 22,
+      "status": "low",
+      "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
+      "desc": "Brillo jugoso sin sensación pegajosa que deja los labios suaves y con un toque delicado de luz."
+    }
+  ]
+}

@@ -8,12 +8,12 @@
   "products": [
     {
       "id": "1",
-      "name": "La Bomba — Carolina Herrera",
+      "name": "Le Beau Le Parfum - Jean Paul Gaultier",
       "category": "Perfumería",
-      "price": 115,
-      "status": "stock",
-      "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
-      "desc": "Una estela luminosa, vibrante y llena de carácter que acompaña cada momento especial con naturalidad."
+      "price": 135,
+      "status": "order",
+      "image": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.72158.2x.avif",
+      "desc": "Piña, Iris, Jengibre, Ciprés, coco, Amaderadas, haba tonka, sándalo, ámbar y ámbar gris"
     },
     {
       "id": "2",

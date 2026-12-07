@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mianella | Catálogo Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF7F5;
+            --surface: #FFFFFF;
+            --primary: #B76E79;
+            --primary-dark: #9A5560;
+            --text-dark: #2C2224;
+            --text-muted: #756568;
+            --border: #EAE0E2;
+
+            --st-stock-bg: #E6F4EA;
+            --st-stock-txt: #1E7E34;
+            --st-low-bg: #FEF7E0;
+            --st-low-txt: #B06000;
+            --st-order-bg: #E8F0FE;
+            --st-order-txt: #1967D2;
+            --st-out-bg: #FCE8E6;
+            --st-out-txt: #C5221F;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 20px;
+            box-shadow: 0 2px 15px rgba(44, 34, 36, 0.03);
+        }
+        .header-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .brand p { font-size: 0.8rem; color: var(--text-muted); }
+
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(183, 110, 121, 0.25);
+        }
+        .cart-btn:hover { background: var(--primary-dark); }
+        .cart-badge {
+            background: white;
+            color: var(--primary-dark);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        #admin-bar {
+            display: none;
+            background: #2C2224;
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        #admin-bar.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-admin {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .btn-admin.secondary { background: #4A3B3E; }
+
+        main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+            justify-content: space-between;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-family: inherit;
+        }
+        .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-select {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-family: inherit;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card-img-wrap { position: relative; height: 230px; background: #F3ECEE; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .status-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .st-stock { background: var(--st-stock-bg); color: var(--st-stock-txt); }
+        .st-low { background: var(--st-low-bg); color: var(--st-low-txt); }
+        .st-order { background: var(--st-order-bg); color: var(--st-order-txt); }
+        .st-out { background: var(--st-out-bg); color: var(--st-out-txt); }
+
+        .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+        .card-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+        .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; margin: 4px 0 8px; }
+        .card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .card-price { font-size: 1.15rem; font-weight: 700; }
+        .btn-add {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-add:hover { background: var(--primary); }
+        .btn-add:disabled { background: #D5CCCE; cursor: not-allowed; }
+
+        .admin-card-actions {
+            display: none;
+            background: #F8F1F2;
+            padding: 8px;
+            gap: 8px;
+            justify-content: center;
+            border-top: 1px solid var(--border);
+        }
+        body.admin-mode .admin-card-actions { display: flex; }
+        .btn-edit-sm, .btn-del-sm { border: none; padding: 5px 10px; border-radius: 5px; font-weight: 600; cursor: pointer; }
+        .btn-edit-sm { background: #E8F0FE; color: #1967D2; }
+        .btn-del-sm { background: #FCE8E6; color: #C5221F; }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 34, 36, 0.5);
+            z-index: 200;
+        }
+        .overlay.open { display: block; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: var(--surface);
+            z-index: 210;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open { right: 0; }
+        .drawer-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .drawer-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
+        .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-cream);
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .drawer-footer { padding: 20px; border-top: 1px solid var(--border); background: var(--bg-cream); }
+        .client-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; }
+        .btn-whatsapp {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--surface);
+            padding: 26px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 440px;
+            z-index: 220;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal.open { display: block; }
+        .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 16px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+        footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 0.85rem; }
+        .owner-trigger {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            opacity: 0.5;
+            margin-top: 8px;
+        }
+        .owner-trigger:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="admin-bar">
+        <span>✨ <strong>Modo Propietario</strong></span>
+        <button class="btn-admin" onclick="openProductModal()">+ Nuevo Producto</button>
+        <button class="btn-admin secondary" onclick="openConfigModal()">⚙️ Configurar Tienda y Token</button>
+        <button class="btn-admin secondary" onclick="logoutAdmin()">Cerrar Sesión</button>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <h1 id="store-title">Mianella</h1>
+                <p id="store-subtitle">Perfumería & Maquillaje Exclusivo</p>
+            </div>
+            <button class="cart-btn" onclick="toggleCart(true)">
+                <span>🛍️ Mi Cotización</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="controls">
+            <input type="text" id="search-input" class="search-box" placeholder="Buscar fragancia, labial, base..." oninput="renderProducts()">
+            <div class="filter-group">
+                <select id="category-filter" class="filter-select" onchange="renderProducts()">
+                    <option value="all">Todas las categorías</option>
+                    <option value="Perfumería">Perfumería</option>
+                    <option value="Maquillaje">Maquillaje</option>
+                    <option value="Cuidado Personal">Cuidado Personal</option>
+                </select>
+                <select id="status-filter" class="filter-select" onchange="renderProducts()">
+                    <option value="all">Cualquier disponibilidad</option>
+                    <option value="stock">En stock</option>
+                    <option value="low">Pocas unidades</option>
+                    <option value="order">Bajo pedido</option>
+                    <option value="out">Agotado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 <span id="footer-store-name">Mianella</span> — Todos los derechos reservados.</p>
+        <button class="owner-trigger" onclick="openLoginModal()">🔒 Acceso Propietario</button>
+    </footer>
+
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h2>Tu Cotización</h2>
+            <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="drawer-footer">
+            <input type="text" id="client-name" class="client-input" placeholder="Tu nombre (opcional)">
+            <div class="total-row">
+                <span>Total estimado:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn-whatsapp" onclick="sendWhatsAppQuote()">
+                📲 Solicitar Cotización por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <div class="modal" id="login-modal">
+        <h3>Acceso de Propietario</h3>
+        <div class="form-group">
+            <label>Ingresa tu contraseña:</label>
+            <input type="password" id="admin-password-input" placeholder="••••••••••••" onkeypress="if(event.key==='Enter') verifyPassword()">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
+            <button class="btn-admin" onclick="verifyPassword()">Entrar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="product-modal">
+        <h3 id="product-modal-title">Agregar Producto</h3>
+        <input type="hidden" id="prod-id">
+        <div class="form-group">
+            <label>Nombre del producto *</label>
+            <input type="text" id="prod-name" placeholder="Ej. La Bomba — Carolina Herrera">
+        </div>
+        <div class="form-group">
+            <label>Categoría</label>
+            <select id="prod-category">
+                <option value="Perfumería">Perfumería</option>
+                <option value="Maquillaje">Maquillaje</option>
+                <option value="Cuidado Personal">Cuidado Personal</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Precio *</label>
+            <input type="number" id="prod-price" step="0.01" placeholder="Ej. 85.00">
+        </div>
+        <div class="form-group">
+            <label>Disponibilidad</label>
+            <select id="prod-status">
+                <option value="stock">En stock</option>
+                <option value="low">Pocas unidades</option>
+                <option value="order">Bajo pedido</option>
+                <option value="out">Agotado</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>URL de la imagen</label>
+            <input type="url" id="prod-image" placeholder="https://ejemplo.com/foto.jpg">
+        </div>
+        <div class="form-group">
+            <label>Descripción evocadora</label>
+            <textarea id="prod-desc" rows="3" placeholder="Describe la sensación, estilo o acabado del producto..."></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
+            <button class="btn-admin" id="btn-save-prod" onclick="saveProduct()">Guardar y Publicar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="config-modal">
+        <h3>Configuración de la Tienda</h3>
+        <div class="form-group">
+            <label>Nombre de tu marca</label>
+            <input type="text" id="cfg-name" placeholder="Mianella">
+        </div>
+        <div class="form-group">
+            <label>Subtítulo</label>
+            <input type="text" id="cfg-subtitle" placeholder="Perfumería & Maquillaje Exclusivo">
+        </div>
+        <div class="form-group">
+            <label>Símbolo de moneda</label>
+            <input type="text" id="cfg-currency" placeholder="$ o C$">
+        </div>
+        <div class="form-group">
+            <label>Número de WhatsApp (con código de país, sin +)</label>
+            <input type="text" id="cfg-whatsapp" placeholder="Ej. 50588888888">
+        </div>
+        <div class="form-group">
+            <label>Token de GitHub (github_pat_...) para guardar cambios online</label>
+            <input type="password" id="cfg-token" placeholder="Pega aquí tu token de GitHub">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
+            <button class="btn-admin" id="btn-save-cfg" onclick="saveConfig()">Guardar Cambios</button>
+        </div>
+    </div>
+
+    <script>
+        const GITHUB_USER = "mianellanic-a11y";
+        const GITHUB_REPO = "mianella-catalogo2026";
+        const DATA_FILE = "catalogo.json";
+        const OWNER_PASS = "Flancito2026pompompurin";
+
+        let storeData = {
+            config: {
+                name: "Mianella",
+                subtitle: "Perfumería & Maquillaje Exclusivo",
+                currency: "$",
+                whatsapp: "50588888888"
+            },
+            products: [
+                {
+                    id: "1",
+                    name: "La Bomba — Carolina Herrera",
+                    category: "Perfumería",
+                    price: 115.00,
+                    status: "stock",
+                    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+                    desc: "Una estela luminosa, vibrante y llena de carácter que acompaña cada momento especial con naturalidad."
+                },
+                {
+                    id: "2",
+                    name: "Gloss Hidratante Efecto Espejo",
+                    category: "Maquillaje",
+                    price: 22.00,
+                    status: "low",
+                    image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
+                    desc: "Brillo jugoso sin sensación pegajosa que deja los labios suaves y con un toque delicado de luz."
+                }
+            ]
+        };
+
+        let cart = JSON.parse(localStorage.getItem('mianella_cart')) || [];
+        let isAdmin = sessionStorage.getItem('mianella_admin') === 'true';
+        let ghToken = localStorage.getItem('mianella_gh_token') || "";
+        let currentSha = null;
+
+        const statusMap = {
+            stock: { label: "En stock", class: "st-stock" },
+            low:   { label: "Pocas unidades", class: "st-low" },
+            order: { label: "Bajo pedido", class: "st-order" },
+            out:   { label: "Agotado", class: "st-out" }
+        };
+
+        async function init() {
+            await loadFromGitHub();
+            applyConfig();
+            if (isAdmin) enableAdminUI();
+            renderProducts();
+            updateCartUI();
+        }
+
+        async function loadFromGitHub() {
+            if (!GITHUB_USER || GITHUB_USER === "TU_USUARIO_GITHUB") return;
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${DATA_FILE}?t=${Date.now()}`;
+                const res = await fetch(url);
+                if (res.ok) {
+                    const data = await res.json();
+                    currentSha = data.sha;
+                    const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+                    storeData = JSON.parse(decoded);
+                }
+            } catch (e) {
+                console.log("Usando catálogo inicial mientras configuras el repositorio.");
+            }
+        }
+
+        async function pushToGitHub() {
+            if (!ghToken) {
+                alert("Para que tus clientas vean este cambio en internet, entra a '⚙️ Configurar Tienda y Token' y pega tu token de GitHub.");
+                return false;
+            }
+            const url = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${DATA_FILE}`;
+            const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(storeData, null, 2))));
+
+            const body = {
+                message: "Actualizar catálogo Mianella",
+                content: contentEncoded
+            };
+            if (currentSha) body.sha = currentSha;
+
+            const res = await fetch(url, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${ghToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(body)
+            });
+
+            if (res.ok) {
+                const result = await res.json();
+                currentSha = result.content.sha;
+                return true;
+            } else {
+                const err = await res.json();
+                alert("No se pudo guardar en GitHub. Revisa tu usuario o token: " + (err.message || ""));
+                return false;
+            }
+        }
+
+        function applyConfig() {
+            const cfg = storeData.config;
+            document.getElementById('store-title').textContent = cfg.name;
+            document.getElementById('store-subtitle').textContent = cfg.subtitle;
+            document.getElementById('footer-store-name').textContent = cfg.name;
+            document.title = `${cfg.name} | Catálogo Digital`;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const catFilter = document.getElementById('category-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+
+            const filtered = storeData.products.filter(p => {
+                const matchSearch = (p.name || "").toLowerCase().includes(search) || (p.desc || "").toLowerCase().includes(search);
+                const matchCat = catFilter === 'all' || p.category === catFilter;
+                const matchStatus = statusFilter === 'all' || p.status === statusFilter;
+                return matchSearch && matchCat && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); padding: 40px 0;">No encontramos productos con esos filtros por ahora.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const st = statusMap[p.status] || statusMap.stock;
+                const isOut = p.status === 'out';
+                const imgUrl = p.image || 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80';
+
+                return `
+                    <article class="card">
+                        <div class="card-img-wrap">
+                            <span class="status-badge ${st.class}">${st.label}</span>
+                            <img src="${imgUrl}" alt="${p.name}" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-cat">${p.category}</span>
+                            <h3 class="card-title">${p.name}</h3>
+                            <p class="card-desc">${p.desc}</p>
+                            <div class="card-footer">
+                                <span class="card-price">${storeData.config.currency}${Number(p.price).toFixed(2)}</span>
+                                <button class="btn-add" ${isOut ? 'disabled' : ''} onclick="addToCart('${p.id}')">
+                                    ${isOut ? 'Agotado' : '+ Cotizar'}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="admin-card-actions">
+                            <button class="btn-edit-sm" onclick="openProductModal('${p.id}')">✏️ Editar</button>
+                            <button class="btn-del-sm" onclick="deleteProduct('${p.id}')">🗑️ Eliminar</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id) {
+            const product = storeData.products.find(p => String(p.id) === String(id));
+            if (!product || product.status === 'out') return;
+            const existing = cart.find(item => String(item.id) === String(id));
+            if (existing) existing.qty += 1;
+            else cart.push({ id: product.id, name: product.name, price: product.price, status: product.status, qty: 1 });
+            localStorage.setItem('mianella_cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => String(i.id) === String(id));
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => String(i.id) !== String(id));
+            localStorage.setItem('mianella_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cfg = storeData.config;
+            document.getElementById('cart-count').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-total').textContent = `${cfg.currency}${cart.reduce((sum, i) => sum + (i.price * i.qty), 0).toFixed(2)}`;
+
+            const itemsEl = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:40px;">Tu lista de cotización está vacía. Agrega tus favoritos para empezar.</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">${cfg.currency}${Number(item.price).toFixed(2)} c/u (${statusMap[item.status]?.label || ''})</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function sendWhatsAppQuote() {
+            if (cart.length === 0) return alert("Agrega al menos un producto para cotizar.");
+            const cfg = storeData.config;
+            const clientName = document.getElementById('client-name').value.trim();
+            let message = clientName
+                ? `¡Hola ${cfg.name}! ✨ Soy *${clientName}* y me gustaría cotizar:\n\n`
+                : `¡Hola ${cfg.name}! ✨ Me gustaría cotizar:\n\n`;
+
+            let total = 0;
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                message += `• ${item.qty}x *${item.name}* (${statusMap[item.status]?.label || ''}) — ${cfg.currency}${sub.toFixed(2)}\n`;
+            });
+            message += `\n*Total estimado:* ${cfg.currency}${total.toFixed(2)}\n\n¿Me confirmas disponibilidad y detalles de envío?`;
+            window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function toggleCart(open) {
+            document.getElementById('cart-drawer').classList.toggle('open', open);
+            document.getElementById('overlay').classList.toggle('open', open);
+        }
+
+        function closeAllModals() {
+            ['cart-drawer', 'login-modal', 'product-modal', 'config-modal', 'overlay'].forEach(id => {
+                document.getElementById(id).classList.remove('open');
+            });
+        }
+
+        function openLoginModal() {
+            if (isAdmin) return;
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('login-modal').classList.add('open');
+            document.getElementById('overlay').classList.add('open');
+        }
+
+        function verifyPassword() {
+            if (document.getElementById('admin-password-input').value === OWNER_PASS) {
+                isAdmin = true;
+                sessionStorage.setItem('mianella_admin', 'true');
+                enableAdminUI();
+                closeAllModals();
+            } else {
+                alert("Contraseña incorrecta.");
+            }
+        }
+
+        function enableAdminUI() {
+            document.body.classList.add('admin-mode');
+            document.getElementById('admin-bar').classList.add('active');
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem('mianella_admin');
+            document.body.classList.remove('admin-mode');
+            document.getElementById('admin-bar').classList.remove('active');
+        }
+
+        function openProductModal(id = null) {
+            if (!isAdmin) return;
+            const title = document.getElementById('product-modal-title');
+            if (id) {
+                const p = storeData.products.find(prod => String(prod.id) === String(id));
+                title.textContent = "Editar Producto";
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                document.getElementById('prod-category').value = p.category;
+                document.getElementById('prod-price').value = p.price;
+                document.getElementById('prod-status').value = p.status;
+                document.getElementById('prod-image').value = p.image || '';
+                document.getElementById('prod-desc').value = p.desc || '';
+            } else {
+                title.textContent = "Agregar Nuevo Producto";
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-name').value = '';
+                document.getElementById('prod-category').value = 'Perfumería';
+                document.getElementById('prod-price').value = '';
+                document.getElementById('prod-status').value = 'stock';
+                document.getElementById('prod-image').value = '';
+                document.getElementById('prod-desc').value = '';
+            }
+            document.getElementById('product-modal').classList.add('open');
+            document.getElementById('overlay').classList.add('open');
+        }
+
+        async function saveProduct() {
+            if (!isAdmin) return;
+            const id = document.getElementById('prod-id').value || String(Date.now());
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const status = document.getElementById('prod-status').value;
+            const image = document.getElementById('prod-image').value.trim();
+            const desc = document.getElementById('prod-desc').value.trim();
+
+            if (!name || isNaN(price)) return alert("Ingresa el nombre y un precio válido.");
+
+            const btn = document.getElementById('btn-save-prod');
+            btn.disabled = true;
+            btn.textContent = "Publicando...";
+
+            const idx = storeData.products.findIndex(p => String(p.id) === String(id));
+            const item = { id, name, category, price, status, image, desc };
+            if (idx !== -1) storeData.products[idx] = item;
+            else storeData.products.unshift(item);
+
+            const saved = await pushToGitHub();
+            btn.disabled = false;
+            btn.textContent = "Guardar y Publicar";
+
+            if (saved) {
+                renderProducts();
+                closeAllModals();
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!isAdmin || !confirm("¿Eliminar este producto del catálogo?")) return;
+            storeData.products = storeData.products.filter(p => String(p.id) !== String(id));
+            if (await pushToGitHub()) renderProducts();
+        }
+
+        function openConfigModal() {
+            if (!isAdmin) return;
+            document.getElementById('cfg-name').value = storeData.config.name;
+            document.getElementById('cfg-subtitle').value = storeData.config.subtitle;
+            document.getElementById('cfg-currency').value = storeData.config.currency;
+            document.getElementById('cfg-whatsapp').value = storeData.config.whatsapp;
+            document.getElementById('cfg-token').value = ghToken;
+            document.getElementById('config-modal').classList.add('open');
+            document.getElementById('overlay').classList.add('open');
+        }
+
+        async function saveConfig() {
+            if (!isAdmin) return;
+            ghToken = document.getElementById('cfg-token').value.trim();
+            localStorage.setItem('mianella_gh_token', ghToken);
+
+            storeData.config = {
+                name: document.getElementById('cfg-name').value.trim() || "Mianella",
+                subtitle: document.getElementById('cfg-subtitle').value.trim(),
+                currency: document.getElementById('cfg-currency').value.trim() || "$",
+                whatsapp: document.getElementById('cfg-whatsapp').value.replace(/\D/g, '')
+            };
+
+            const btn = document.getElementById('btn-save-cfg');
+            btn.disabled = true;
+            btn.textContent = "Guardando...";
+
+            const saved = await pushToGitHub();
+            btn.disabled = false;
+            btn.textContent = "Guardar Cambios";
+
+            if (saved) {
+                applyConfig();
+                renderProducts();
+                updateCartUI();
+                closeAllModals();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

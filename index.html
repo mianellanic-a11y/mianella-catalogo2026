@@ -1,840 +1,2744 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mianella | Catálogo Digital</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-cream: #FAF7F5;
-            --surface: #FFFFFF;
-            --primary: #B76E79;
-            --primary-dark: #9A5560;
-            --text-dark: #2C2224;
-            --text-muted: #756568;
-            --border: #EAE0E2;
-
-            --st-stock-bg: #E6F4EA;
-            --st-stock-txt: #1E7E34;
-            --st-low-bg: #FEF7E0;
-            --st-low-txt: #B06000;
-            --st-order-bg: #E8F0FE;
-            --st-order-txt: #1967D2;
-            --st-out-bg: #FCE8E6;
-            --st-out-txt: #C5221F;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.5;
-            padding-bottom: 80px;
-        }
-
-        header {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 16px 20px;
-            box-shadow: 0 2px 15px rgba(44, 34, 36, 0.03);
-        }
-        .header-container {
-            max-width: 1150px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .brand h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-        }
-        .brand p { font-size: 0.8rem; color: var(--text-muted); }
-
-        .cart-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(183, 110, 121, 0.25);
-        }
-        .cart-btn:hover { background: var(--primary-dark); }
-        .cart-badge {
-            background: white;
-            color: var(--primary-dark);
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        #admin-bar {
-            display: none;
-            background: #2C2224;
-            color: white;
-            padding: 12px 20px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-        #admin-bar.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .btn-admin {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-        .btn-admin.secondary { background: #4A3B3E; }
-
-        main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 28px;
-            justify-content: space-between;
-        }
-        .search-box {
-            flex: 1;
-            min-width: 240px;
-            padding: 11px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
-            font-family: inherit;
-        }
-        .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .filter-select {
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
-            font-family: inherit;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 24px;
-        }
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease;
-        }
-        .card:hover { transform: translateY(-4px); }
-        .card-img-wrap { position: relative; height: 230px; background: #F3ECEE; }
-        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-        .status-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-        .st-stock { background: var(--st-stock-bg); color: var(--st-stock-txt); }
-        .st-low { background: var(--st-low-bg); color: var(--st-low-txt); }
-        .st-order { background: var(--st-order-bg); color: var(--st-order-txt); }
-        .st-out { background: var(--st-out-bg); color: var(--st-out-txt); }
-
-        .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-        .card-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--primary); font-weight: 700; }
-        .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; margin: 4px 0 8px; }
-        .card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
-        .card-price { font-size: 1.15rem; font-weight: 700; }
-        .btn-add {
-            background: var(--text-dark);
-            color: white;
-            border: none;
-            padding: 9px 15px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-add:hover { background: var(--primary); }
-        .btn-add:disabled { background: #D5CCCE; cursor: not-allowed; }
-
-        .admin-card-actions {
-            display: none;
-            background: #F8F1F2;
-            padding: 8px;
-            gap: 8px;
-            justify-content: center;
-            border-top: 1px solid var(--border);
-        }
-        body.admin-mode .admin-card-actions { display: flex; }
-        .btn-edit-sm, .btn-del-sm { border: none; padding: 5px 10px; border-radius: 5px; font-weight: 600; cursor: pointer; }
-        .btn-edit-sm { background: #E8F0FE; color: #1967D2; }
-        .btn-del-sm { background: #FCE8E6; color: #C5221F; }
-
-        .overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(44, 34, 36, 0.5);
-            z-index: 200;
-        }
-        .overlay.open { display: block; }
-
-        .cart-drawer {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 100%;
-            max-width: 420px;
-            height: 100%;
-            background: var(--surface);
-            z-index: 210;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .cart-drawer.open { right: 0; }
-        .drawer-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .drawer-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
-        .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--border);
-        }
-        .qty-controls { display: flex; align-items: center; gap: 8px; }
-        .qty-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--bg-cream);
-            cursor: pointer;
-            font-weight: 700;
-        }
-        .drawer-footer { padding: 20px; border-top: 1px solid var(--border); background: var(--bg-cream); }
-        .client-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
-        .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; }
-        .btn-whatsapp {
-            width: 100%;
-            background: #25D366;
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--surface);
-            padding: 26px;
-            border-radius: 16px;
-            width: 90%;
-            max-width: 440px;
-            z-index: 220;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .modal.open { display: block; }
-        .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 16px; }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: inherit;
-        }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-
-        footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 0.85rem; }
-        .owner-trigger {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            opacity: 0.5;
-            margin-top: 8px;
-        }
-        .owner-trigger:hover { opacity: 1; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mianella Perfumería — Catálogo Oficial 2026</title>
+  <meta name="description" content="Fragancias 100% originales en Nicaragua. Te asesoramos paso a paso para encontrar tu fragancia ideal." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-950">
+  <div id="root"></div>
 
-    <div id="admin-bar">
-        <span>✨ <strong>Modo Propietario</strong></span>
-        <button class="btn-admin" onclick="openProductModal()">+ Nuevo Producto</button>
-        <button class="btn-admin secondary" onclick="openConfigModal()">⚙️ Configurar Tienda y Token</button>
-        <button class="btn-admin secondary" onclick="logoutAdmin()">Cerrar Sesión</button>
-    </div>
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
 
-    <header>
-        <div class="header-container">
-            <div class="brand">
-                <h1 id="store-title">Mianella</h1>
-                <p id="store-subtitle">Perfumería & Maquillaje Exclusivo</p>
-            </div>
-            <button class="cart-btn" onclick="toggleCart(true)">
-                <span>🛍️ Mi Cotización</span>
-                <span class="cart-badge" id="cart-count">0</span>
-            </button>
-        </div>
-    </header>
+    // ========================================================================
+    // 1. ICONOS SVG INTEGRADOS (SIN DEPENDENCIAS EXTERNAS FRÁGILES)
+    // ========================================================================
+    const Icon = ({ children, className = "w-4 h-4", ...props }) => (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        {...props}
+      >
+        {children}
+      </svg>
+    );
 
-    <main>
-        <div class="controls">
-            <input type="text" id="search-input" class="search-box" placeholder="Buscar fragancia, labial, base..." oninput="renderProducts()">
-            <div class="filter-group">
-                <select id="category-filter" class="filter-select" onchange="renderProducts()">
-                    <option value="all">Todas las categorías</option>
-                    <option value="Perfumería">Perfumería</option>
-                    <option value="Maquillaje">Maquillaje</option>
-                    <option value="Cuidado Personal">Cuidado Personal</option>
-                </select>
-                <select id="status-filter" class="filter-select" onchange="renderProducts()">
-                    <option value="all">Cualquier disponibilidad</option>
-                    <option value="stock">En stock</option>
-                    <option value="low">Pocas unidades</option>
-                    <option value="order">Bajo pedido</option>
-                    <option value="out">Agotado</option>
-                </select>
-            </div>
-        </div>
+    const SearchIcon = (p) => (
+      <Icon {...p}><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></Icon>
+    );
+    const ShoppingBagIcon = (p) => (
+      <Icon {...p}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></Icon>
+    );
+    const XIcon = (p) => (
+      <Icon {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></Icon>
+    );
+    const PlusIcon = (p) => (
+      <Icon {...p}><path d="M5 12h14" /><path d="M12 5v14" /></Icon>
+    );
+    const MinusIcon = (p) => (
+      <Icon {...p}><path d="M5 12h14" /></Icon>
+    );
+    const Trash2Icon = (p) => (
+      <Icon {...p}><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></Icon>
+    );
+    const Edit3Icon = (p) => (
+      <Icon {...p}><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></Icon>
+    );
+    const CopyIcon = (p) => (
+      <Icon {...p}><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></Icon>
+    );
+    const ArrowUpIcon = (p) => (
+      <Icon {...p}><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></Icon>
+    );
+    const ArrowDownIcon = (p) => (
+      <Icon {...p}><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></Icon>
+    );
+    const LockIcon = (p) => (
+      <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></Icon>
+    );
+    const UnlockIcon = (p) => (
+      <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></Icon>
+    );
+    const CheckIcon = (p) => (
+      <Icon {...p}><path d="M20 6 9 17l-5-5" /></Icon>
+    );
+    const SparklesIcon = (p) => (
+      <Icon {...p}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" /></Icon>
+    );
+    const PackageIcon = (p) => (
+      <Icon {...p}><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></Icon>
+    );
+    const PaletteIcon = (p) => (
+      <Icon {...p}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></Icon>
+    );
+    const TypeIcon = (p) => (
+      <Icon {...p}><polyline points="4 7 4 4 20 4 20 7" /><line x1="9" x2="15" y1="20" y2="20" /><line x1="12" x2="12" y1="4" y2="20" /></Icon>
+    );
+    const LayersIcon = (p) => (
+      <Icon {...p}><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></Icon>
+    );
+    const DatabaseIcon = (p) => (
+      <Icon {...p}><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 9 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></Icon>
+    );
+    const UploadIcon = (p) => (
+      <Icon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></Icon>
+    );
+    const DownloadIcon = (p) => (
+      <Icon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></Icon>
+    );
+    const EyeIcon = (p) => (
+      <Icon {...p}><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></Icon>
+    );
+    const LogOutIcon = (p) => (
+      <Icon {...p}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></Icon>
+    );
+    const ShieldCheckIcon = (p) => (
+      <Icon {...p}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></Icon>
+    );
+    const AlertCircleIcon = (p) => (
+      <Icon {...p}><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></Icon>
+    );
+    const MessageCircleIcon = (p) => (
+      <Icon {...p}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></Icon>
+    );
+    const ClockIcon = (p) => (
+      <Icon {...p}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></Icon>
+    );
+    const MapPinIcon = (p) => (
+      <Icon {...p}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></Icon>
+    );
+    const StarIcon = ({ filled = false, ...p }) => (
+      <Icon {...p} fill={filled ? "currentColor" : "none"}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></Icon>
+    );
+    const ChevronRightIcon = (p) => (
+      <Icon {...p}><path d="m9 18 6-6-6-6" /></Icon>
+    );
+    const ImageIcon = (p) => (
+      <Icon {...p}><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></Icon>
+    );
+    const SaveIcon = (p) => (
+      <Icon {...p}><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></Icon>
+    );
+    const RotateCcwIcon = (p) => (
+      <Icon {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></Icon>
+    );
+    const ExternalLinkIcon = (p) => (
+      <Icon {...p}><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></Icon>
+    );
 
-        <div class="products-grid" id="products-grid"></div>
-    </main>
+    // ========================================================================
+    // 2. DATOS COMPLETOS DEL CATÁLOGO MIANELLA PERFUMERÍA
+    // ========================================================================
+    const DEFAULT_OWNER_EMAIL = 'mianellanic@gmail.com';
+    const DEFAULT_OWNER_PASSCODE = 'Mianella2026';
+    const LOCAL_CONFIG_KEY = 'mianella_catalog_config_v1';
+    const LOCAL_PRODUCTS_KEY = 'mianella_catalog_products_v1';
+    const LOCAL_SESSION_OWNER_KEY = 'mianella_owner_session_v1';
 
-    <footer>
-        <p>© 2026 <span id="footer-store-name">Mianella</span> — Todos los derechos reservados.</p>
-        <button class="owner-trigger" onclick="openLoginModal()">🔒 Acceso Propietario</button>
-    </footer>
+    const INITIAL_BACKUP_DATA = {
+      storeConfig: {
+        brandName: "Mianella",
+        currency: "C$",
+        currencyPos: "before",
+        whatsapp: "50587010697",
+        whatsappTemplate: "Hola *{tienda}*, me interesa pedir:\n• {cantidad}x {perfume} ({marca} - {tamano})\nTotal: {precio}",
+        instagram: "",
+        tiktok: "",
+        logo: "data:image/jpeg;base64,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",
+        categories: ["Diseñador", "Árabe", "Nicho"],
+        texts: {
+          promoText: "ENVÍOS A TODA NICARAGUA",
+          brandName: "",
+          eyebrow: "MIANELLA PERFUMERÍA",
+          heroHeadline: "CATÁLOGO 2026",
+          slogan: "Fragancias 100% originales. Te asesoramos paso a paso para que puedas encontrar tu fragancia ideal",
+          heroCtaText: "Explorar Fragancias",
+          searchPlaceholder: "Buscar perfume, marca o notas (ej. vainilla, oud)...",
+          categoryPrefix: "Categoría:",
+          allCategoriesLabel: "Todas",
+          genderAll: "Todos",
+          genderWomen: "Dama",
+          genderMen: "Caballero",
+          genderUnisex: "Unisex",
+          emptyTitle: "No encontramos fragancias",
+          emptySubtitle: "Intenta con otra búsqueda o explora todas nuestras categorías disponibles.",
+          stockAvailable: "En stock",
+          stockLow: "Pocas unidades",
+          stockOrder: "Bajo pedido",
+          stockOut: "Agotado",
+          saleBadgeText: "OFERTA",
+          notesPrefix: "Notas:",
+          cardBtnText: "Agregar",
+          detailBtnText: "Ver detalle",
+          modalSizeLabel: "Tamaño / Presentación",
+          modalNotesLabel: "Notas Olfativas",
+          modalQtyLabel: "Cantidad",
+          modalWhatsappBtn: "Pedir por WhatsApp",
+          topCartLabel: "Cotización",
+          cartTitle: "Tu Selección",
+          cartWhatsappBtn: "Pedir / Cotizar por WhatsApp",
+          footerTitle: "Mianella",
+          footerBio: "Delivery a toda Managua por C$100 ★  Delivery a zonas alejadas de Managua por C$180",
+          footerSchedule: "Lun - Sáb: 9:00 AM - 6:00 PM",
+          footerCopyright: "© 2026 Mianella. Todos los derechos reservados."
+        },
+        design: {
+          colors: {
+            bgMain: "#f8f6fc",
+            bgCard: "#ffffff",
+            accent: "#6d4c9f",
+            accentHover: "#563982",
+            accentSecondary: "#e7e0f3",
+            textPrimary: "#1f182b",
+            textSecondary: "#6a5e7d",
+            heroBg: "#ffffff",
+            heroText: "#1f182b",
+            promoBg: "#6d4c9f",
+            promoText: "#ffffff",
+            badgeBg: "#6d4c9f",
+            badgeText: "#FFFFFF"
+          },
+          fontPair: "boutique",
+          fontScale: 1,
+          borderRadius: "26px",
+          gridCols: 4,
+          showPromo: true,
+          showHeroCta: true,
+          showSearch: true,
+          showPrice: true,
+          showNotes: true,
+          showStock: true,
+          showFooter: true
+        },
+        ownerEmail: "mianellanic@gmail.com",
+        ownerPasscode: "Mianella2026"
+      },
+      products: [
+        {
+          id: "perf-1796577179297",
+          name: "Club de Nuit Intenso Fuego",
+          brand: "Armaf",
+          category: "Árabe",
+          gender: "Caballero",
+          size: "100 ml EDP",
+          price: 2035,
+          oldPrice: null,
+          stock: "Bajo pedido",
+          notes: "Piña chamuscada, Destello de pomelo, mandarina, grosellas negras, Terebinto, bergamota, pimienta rosa, ciruela, Flores solares, lavanda, geranio, cedro, Ambrettolide, almizcle blanco, vainilla, haba tonka, miel y pachulí",
+          description: "Nuevo lanzamiento de Armaf",
+          featured: false,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.143501.avif",
+          sortOrder: 0
+        },
+        {
+          id: "perf-1796576616109",
+          name: "Club De Nuit Urban Elixir",
+          brand: "Armaf",
+          category: "Árabe",
+          gender: "Caballero",
+          size: "100 ml EDP",
+          price: 1739,
+          oldPrice: null,
+          stock: "Bajo pedido",
+          notes: "Bergamota, pimienta rosa, flor de azahar del naranjo, jazmín, lavanda, elemí, geranio, vetiver, azafrán, cempasúchil, ambroxan, ámbar, cedro, pachulí y ládano",
+          description: "Una bomba de cumplidos diseñada para proyectar limpieza, energía y seguridad masculina.",
+          featured: false,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.77860.avif",
+          sortOrder: 1
+        },
+        {
+          id: "perf-1796551405332",
+          featured: true,
+          brand: "Armaf",
+          gender: "Caballero",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.83132.avif",
+          name: "Odyssey Mandarin Sky",
+          price: 1554,
+          stock: "Bajo pedido",
+          oldPrice: null,
+          size: "100 ml EDP",
+          sortOrder: 2,
+          category: "Árabe",
+          description: "Una fragancia que se siente vibrante, moderna y juvenil.",
+          notes: "Mandarina, naranja, azafrán, salvia, caramelo, haba tanko, cempasúchil, ambroxan, cedro y vetiver"
+        },
+        {
+          id: "perf-1796535722638",
+          notes: "Menta, manzana verde y limón, haba tonka, ambroxan, geranio, vainilla de Madagascar, cedro de Virginia, cedro del Atlas, vetiver y musgo de roble",
+          featured: true,
+          gender: "Caballero",
+          size: "100 ml EDP",
+          stock: "Bajo pedido",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.16657.avif",
+          category: "Diseñador",
+          price: 3700,
+          oldPrice: null,
+          sortOrder: 3,
+          description: "Una mezcla poderosa de frescura intensa y dulzor seductor, con una vibra muy masculina, energética y llamativa que se siente moderna.",
+          brand: "Versace",
+          name: "Versace Eros"
+        },
+        {
+          id: "perf-1796549712165",
+          oldPrice: null,
+          category: "Diseñador",
+          notes: "Pitaya exótica, Peonía de cereza, frangipani rojo, Vainilla solar",
+          sortOrder: 4,
+          size: "100 ml EDP",
+          stock: "En stock",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.105931.avif",
+          description: "Pensado para sentirse vibrante y segura.",
+          featured: false,
+          price: 5735,
+          gender: "Dama",
+          name: "La bomba",
+          brand: "Carolina Herrera"
+        },
+        {
+          id: "perf-1796540779858",
+          featured: false,
+          name: "Valentino Donna Born In Roma Intense",
+          notes: "Vainilla Bourbon, ámbar, Jazmín y Benjuí",
+          gender: "Dama",
+          stock: "En stock",
+          sortOrder: 5,
+          description: "Una fragancia floral ambarina magnética, seductora y sofisticada con un fondo cremoso de vainilla Bourbon.",
+          category: "Diseñador",
+          oldPrice: null,
+          price: 6105,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.78739.avif",
+          brand: "Valentino",
+          size: "100 ml PARFUM"
+        },
+        {
+          id: "perf-1796538688103",
+          brand: "Azzaro",
+          name: "The Most Wanted",
+          category: "Diseñador",
+          gender: "Caballero",
+          oldPrice: null,
+          price: 4440,
+          sortOrder: 6,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.73664.avif",
+          featured: false,
+          stock: "En stock",
+          size: "100 ml PARFUM",
+          description: "Calidez ardiente, seducción intensa y dulzura adictiva, como entrar a un club exclusivo de noche.",
+          notes: "Jengibre rojo, Notas amaderadas, Vainilla Bourbon"
+        },
+        {
+          id: "perf-1796538252042",
+          oldPrice: null,
+          category: "Diseñador",
+          sortOrder: 7,
+          notes: "Bergamota, pimienta de Sichuan, lavanda, anís estrellado, nuez moscada, ambroxan y vainilla",
+          size: "100 ml EDP",
+          description: "Frescura intensa, cruda y especiada con un fondo cálido y envolvente, como aire fresco del desierto.",
+          stock: "En stock",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.48100.avif",
+          featured: false,
+          price: 6660,
+          gender: "Caballero",
+          name: "Sauvage",
+          brand: "Dior"
+        },
+        {
+          id: "perf-1796537954629",
+          featured: false,
+          price: 5735,
+          description: "Moderno, dulce y energético, como salir de una ducha fría.",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.50757.avif",
+          brand: "Yves Saint Laurent",
+          size: "100 ml EDP",
+          category: "Diseñador",
+          oldPrice: null,
+          name: "Y",
+          gender: "Caballero",
+          notes: "Manzana, jengibre, bergamota, salvia, bayas de enebro, geranio, Amberwood, haba tonka, cedro, vetiver y incienso de olíbano",
+          sortOrder: 8,
+          stock: "En stock"
+        },
+        {
+          id: "perf-1796537362244",
+          brand: "Valentino",
+          name: "Valentino Uomo Born In Roma Intense",
+          price: 5735,
+          category: "Diseñador",
+          oldPrice: null,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.78740.avif",
+          gender: "Caballero",
+          stock: "En stock",
+          featured: false,
+          description: "Huele a una mezcla adictiva entre dulzura cálida y oscuridad elegante, con una vibra nocturna y seductora.",
+          size: "100 ml EDP",
+          sortOrder: 9,
+          notes: "Vainilla, lavanda y vetiver"
+        },
+        {
+          id: "perf-1796535295299",
+          oldPrice: null,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52802.avif",
+          category: "Diseñador",
+          description: "Cálido, dulce y muy envolvente: una mezcla entre sensualidad moderna, comodidad adictiva y un toque especiado que se siente íntimo y acogedor.",
+          price: 4810,
+          size: "100 ml EDP",
+          brand: "Giorgio Armani",
+          notes: "Pimienta rosa, enebro, violeta, tófe, canela, lavanda, salvia, vainilla, ámbar, haba tonka y gamuza.",
+          featured: false,
+          sortOrder: 10,
+          stock: "Bajo pedido",
+          gender: "Caballero",
+          name: "Stronger With You Intensely"
+        },
+        {
+          id: "perf-1796534481892",
+          oldPrice: null,
+          category: "Diseñador",
+          name: "Ultra Male",
+          stock: "Bajo pedido",
+          notes: "Pera, lavanda, menta, bergamota, limón, canela, salvia clara, alcaráfico, vainilla negra, ámbar, pachulí y cedro",
+          sortOrder: 11,
+          brand: "Jean Paul Gaultier",
+          featured: false,
+          description: "Un dulce explosivo y nocturno: muy goloso, muy intenso y con una vibra juvenil, fiestera y provocadora que llena el ambiente sin pedir permiso.",
+          price: 4995,
+          gender: "Caballero",
+          size: "125 ml EDP",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.30947.2x.avif"
+        },
+        {
+          id: "perf-1796534148573",
+          featured: false,
+          sortOrder: 12,
+          stock: "Bajo pedido",
+          size: "125 ml EDP",
+          notes: "Lavanda, menta, vainilla, benzoí, miel, haba tonka y tabaco",
+          oldPrice: null,
+          brand: "Jean Paul Gaultier",
+          category: "Diseñador",
+          name: "Le Male Elixir",
+          price: 4995,
+          gender: "Caballero",
+          description: "Es cálido, dulce y muy seductor: una mezcla entre frescura inicial y una profundidad cremosa y adictiva que se vuelve cada vez más intensa en la piel.",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.81642.2x.avif"
+        },
+        {
+          id: "perf-1796533817118",
+          sortOrder: 13,
+          stock: "Bajo pedido",
+          featured: false,
+          notes: "Verdes, acuosas, menta y jengibre",
+          size: "125 ml EDP",
+          gender: "Caballero",
+          brand: "Jean Paul Gaultier",
+          name: "Le Beau Paradise Garden",
+          category: "Diseñador",
+          price: 4995,
+          oldPrice: null,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.88836.2x.avif",
+          description: "Un paraíso verde y tropical: fresco, acuático y luminoso al inicio, que luego se vuelve más cálido, dulce y envolvente."
+        },
+        {
+          id: "perf-1796533665887",
+          name: "Le Male Le Parfum",
+          price: 4995,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.61856.2x.avif",
+          brand: "Jean Paul Gaultier",
+          description: "Aroma oscuro, elegante y seductor, con una vibra cálida y masculina que se siente profunda, limpia y muy sofisticada.",
+          featured: false,
+          notes: "Cardamomo, lavanda, iris, vainilla y oriental",
+          sortOrder: 14,
+          size: "125 ml EDP",
+          oldPrice: null,
+          stock: "Bajo pedido",
+          category: "Diseñador",
+          gender: "Caballero"
+        },
+        {
+          id: "perf-1796533380847",
+          name: "Le Beau Le Parfum",
+          stock: "Bajo pedido",
+          oldPrice: null,
+          category: "Diseñador",
+          notes: "Dulce, Coco, Ámbar, Vainilla, Tropical, Frutado, Iris",
+          brand: "Jean Paul Gaultier",
+          price: 4995,
+          gender: "Caballero",
+          featured: false,
+          size: "125 ml EDP",
+          description: "Un cóctel seductor y tropical, como si combinaras algo cremoso, dulce y exótico con un toque oscuro y cálido que se queda pegado a la piel.",
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.72158.2x.avif",
+          sortOrder: 15
+        },
+        {
+          id: "demo-1",
+          price: 3700,
+          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52180.avif",
+          brand: "Versace",
+          featured: false,
+          size: "100 ml EDP",
+          gender: "Caballero",
+          name: "Eros Flame",
+          notes: "Mandarina, pimienta de Madagascar, limón, Chinotto, romero, geranio, rosa y Pepperwood, vainilla, haba tonka, sándalo, cedro de Texas, pachulí y musgo de roble.",
+          sortOrder: 16,
+          oldPrice: null,
+          category: "Diseñador",
+          stock: "Bajo pedido",
+          description: "Intensidad emocional pura: una mezcla entre frescura que despierta y un calor que envuelve, como si el aroma pasara de chispa a fuego en cuestión de segundos."
+        }
+      ]
+    };
 
-    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
-
-    <aside class="cart-drawer" id="cart-drawer">
-        <div class="drawer-header">
-            <h2>Tu Cotización</h2>
-            <button class="close-btn" onclick="toggleCart(false)">&times;</button>
-        </div>
-        <div class="cart-items" id="cart-items"></div>
-        <div class="drawer-footer">
-            <input type="text" id="client-name" class="client-input" placeholder="Tu nombre (opcional)">
-            <div class="total-row">
-                <span>Total estimado:</span>
-                <span id="cart-total">$0.00</span>
-            </div>
-            <button class="btn-whatsapp" onclick="sendWhatsAppQuote()">
-                📲 Solicitar Cotización por WhatsApp
-            </button>
-        </div>
-    </aside>
-
-    <div class="modal" id="login-modal">
-        <h3>Acceso de Propietario</h3>
-        <div class="form-group">
-            <label>Ingresa tu contraseña:</label>
-            <input type="password" id="admin-password-input" placeholder="••••••••••••" onkeypress="if(event.key==='Enter') verifyPassword()">
-        </div>
-        <div class="modal-actions">
-            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
-            <button class="btn-admin" onclick="verifyPassword()">Entrar</button>
-        </div>
-    </div>
-
-    <div class="modal" id="product-modal">
-        <h3 id="product-modal-title">Agregar Producto</h3>
-        <input type="hidden" id="prod-id">
-        <div class="form-group">
-            <label>Nombre del producto *</label>
-            <input type="text" id="prod-name" placeholder="Ej. La Bomba — Carolina Herrera">
-        </div>
-        <div class="form-group">
-            <label>Categoría</label>
-            <select id="prod-category">
-                <option value="Perfumería">Perfumería</option>
-                <option value="Maquillaje">Maquillaje</option>
-                <option value="Cuidado Personal">Cuidado Personal</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Precio *</label>
-            <input type="number" id="prod-price" step="0.01" placeholder="Ej. 85.00">
-        </div>
-        <div class="form-group">
-            <label>Disponibilidad</label>
-            <select id="prod-status">
-                <option value="stock">En stock</option>
-                <option value="low">Pocas unidades</option>
-                <option value="order">Bajo pedido</option>
-                <option value="out">Agotado</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>URL de la imagen</label>
-            <input type="url" id="prod-image" placeholder="https://ejemplo.com/foto.jpg">
-        </div>
-        <div class="form-group">
-            <label>Descripción evocadora</label>
-            <textarea id="prod-desc" rows="3" placeholder="Describe la sensación, estilo o acabado del producto..."></textarea>
-        </div>
-        <div class="modal-actions">
-            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
-            <button class="btn-admin" id="btn-save-prod" onclick="saveProduct()">Guardar y Publicar</button>
-        </div>
-    </div>
-
-    <div class="modal" id="config-modal">
-        <h3>Configuración de la Tienda</h3>
-        <div class="form-group">
-            <label>Nombre de tu marca</label>
-            <input type="text" id="cfg-name" placeholder="Mianella">
-        </div>
-        <div class="form-group">
-            <label>Subtítulo</label>
-            <input type="text" id="cfg-subtitle" placeholder="Perfumería & Maquillaje Exclusivo">
-        </div>
-        <div class="form-group">
-            <label>Símbolo de moneda</label>
-            <input type="text" id="cfg-currency" placeholder="$ o C$">
-        </div>
-        <div class="form-group">
-            <label>Número de WhatsApp (con código de país, sin +)</label>
-            <input type="text" id="cfg-whatsapp" placeholder="Ej. 50588888888">
-        </div>
-        <div class="form-group">
-            <label>Token de GitHub (github_pat_...) para guardar cambios online</label>
-            <input type="password" id="cfg-token" placeholder="Pega aquí tu token de GitHub">
-        </div>
-        <div class="modal-actions">
-            <button class="btn-admin secondary" onclick="closeAllModals()">Cancelar</button>
-            <button class="btn-admin" id="btn-save-cfg" onclick="saveConfig()">Guardar Cambios</button>
-        </div>
-    </div>
-
-    <script>
-        const GITHUB_USER = "mianellanic-a11y";
-        const GITHUB_REPO = "mianella-catalogo2026";
-        const DATA_FILE = "catalogo.json";
-        const OWNER_PASS = "Flancito2026pompompurin";
-
-        let storeData = {
-            config: {
-                name: "Mianella",
-                subtitle: "Perfumería & Maquillaje Exclusivo",
-                currency: "$",
-                whatsapp: "50588888888"
-            },
-            products: [
-                {
-                    id: "1",
-                    name: "La Bomba — Carolina Herrera",
-                    category: "Perfumería",
-                    price: 115.00,
-                    status: "stock",
-                    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
-                    desc: "Una estela luminosa, vibrante y llena de carácter que acompaña cada momento especial con naturalidad."
-                },
-                {
-                    id: "2",
-                    name: "Gloss Hidratante Efecto Espejo",
-                    category: "Maquillaje",
-                    price: 22.00,
-                    status: "low",
-                    image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
-                    desc: "Brillo jugoso sin sensación pegajosa que deja los labios suaves y con un toque delicado de luz."
+    // ========================================================================
+    // 3. UTILIDADES Y FORMATEADORES
+    // ========================================================================
+    function readLocalStore() {
+      try {
+        const rawCfg = window.localStorage.getItem(LOCAL_CONFIG_KEY);
+        const rawProds = window.localStorage.getItem(LOCAL_PRODUCTS_KEY);
+        const cfg = rawCfg ? JSON.parse(rawCfg) : null;
+        const prods = rawProds ? JSON.parse(rawProds) : null;
+        return {
+          config: cfg
+            ? {
+                ...INITIAL_BACKUP_DATA.storeConfig,
+                ...cfg,
+                texts: { ...INITIAL_BACKUP_DATA.storeConfig.texts, ...(cfg.texts || {}) },
+                design: {
+                  ...INITIAL_BACKUP_DATA.storeConfig.design,
+                  ...(cfg.design || {}),
+                  colors: {
+                    ...INITIAL_BACKUP_DATA.storeConfig.design.colors,
+                    ...(cfg.design?.colors || {})
+                  }
                 }
-            ]
+              }
+            : null,
+          products: Array.isArray(prods) && prods.length > 0 ? prods : null
         };
+      } catch {
+        return { config: null, products: null };
+      }
+    }
 
-        let cart = JSON.parse(localStorage.getItem('mianella_cart')) || [];
-        let isAdmin = sessionStorage.getItem('mianella_admin') === 'true';
-        let ghToken = localStorage.getItem('mianella_gh_token') || "";
-        let currentSha = null;
+    function writeLocalStore(config, products) {
+      try {
+        if (config) window.localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
+        if (products) window.localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+      } catch {}
+    }
 
-        const statusMap = {
-            stock: { label: "En stock", class: "st-stock" },
-            low:   { label: "Pocas unidades", class: "st-low" },
-            order: { label: "Bajo pedido", class: "st-order" },
-            out:   { label: "Agotado", class: "st-out" }
+    function formatPrice(amount, currency = "C$", pos = "before") {
+      const num = Number(amount || 0).toLocaleString('es-NI', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+      return pos === "after" ? `${num} ${currency}` : `${currency}${num}`;
+    }
+
+    function getStockBadgeStyle(stock, texts) {
+      switch (stock) {
+        case 'En stock':
+          return {
+            label: texts.stockAvailable || 'En stock',
+            bg: 'bg-emerald-500/15',
+            text: 'text-emerald-700',
+            dot: 'bg-emerald-500',
+            border: 'border-emerald-200'
+          };
+        case 'Pocas unidades':
+          return {
+            label: texts.stockLow || 'Pocas unidades',
+            bg: 'bg-amber-500/15',
+            text: 'text-amber-700',
+            dot: 'bg-amber-500',
+            border: 'border-amber-200'
+          };
+        case 'Bajo pedido':
+          return {
+            label: texts.stockOrder || 'Bajo pedido',
+            bg: 'bg-indigo-500/15',
+            text: 'text-indigo-700',
+            dot: 'bg-indigo-500',
+            border: 'border-indigo-200'
+          };
+        case 'Agotado':
+        default:
+          return {
+            label: texts.stockOut || 'Agotado',
+            bg: 'bg-rose-500/15',
+            text: 'text-rose-700',
+            dot: 'bg-rose-500',
+            border: 'border-rose-200'
+          };
+      }
+    }
+
+    function getFontClasses(fontPair) {
+      switch (fontPair) {
+        case 'modern':
+          return { heading: 'font-sans tracking-tight', body: 'font-sans' };
+        case 'editorial':
+          return { heading: 'font-serif tracking-normal', body: 'font-serif' };
+        case 'boutique':
+        default:
+          return { heading: 'font-serif tracking-wide', body: 'font-sans' };
+      }
+    }
+
+    // ========================================================================
+    // 4. COMPONENTE PRINCIPAL
+    // ========================================================================
+    function App() {
+      const localInitial = useMemo(() => readLocalStore(), []);
+      const [storeConfig, setStoreConfig] = useState(
+        () => localInitial.config || INITIAL_BACKUP_DATA.storeConfig
+      );
+      const [products, setProducts] = useState(() => {
+        const base = localInitial.products || INITIAL_BACKUP_DATA.products;
+        return [...base].sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      });
+
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedCategory, setSelectedCategory] = useState('Todas');
+      const [selectedGender, setSelectedGender] = useState('Todos');
+      const [onlyAvailable, setOnlyAvailable] = useState(false);
+      const [onlyFeatured, setOnlyFeatured] = useState(false);
+
+      const [detailPerfume, setDetailPerfume] = useState(null);
+      const [detailQty, setDetailQty] = useState(1);
+
+      const [cart, setCart] = useState([]);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+
+      const [isOwnerModalOpen, setIsOwnerModalOpen] = useState(false);
+      const [isAdminMode, setIsAdminMode] = useState(false);
+      const [adminTab, setAdminTab] = useState('perfumes');
+      const [loginEmail, setLoginEmail] = useState('mianellanic@gmail.com');
+      const [loginPassword, setLoginPassword] = useState('');
+      const [isOwner, setIsOwner] = useState(() => {
+        try {
+          return window.sessionStorage.getItem(LOCAL_SESSION_OWNER_KEY) === 'true';
+        } catch {
+          return false;
+        }
+      });
+      const [authError, setAuthError] = useState('');
+
+      const [toast, setToast] = useState(null);
+      const [confirmDialog, setConfirmDialog] = useState(null);
+
+      const catalogRef = useRef(null);
+
+      const showToast = (message, type = 'success') => {
+        setToast({ message, type, id: Date.now() });
+        setTimeout(() => {
+          setToast((prev) => (prev && Date.now() - prev.id >= 2900 ? null : prev));
+        }, 3200);
+      };
+
+      useEffect(() => {
+        writeLocalStore(storeConfig, products);
+      }, [storeConfig, products]);
+
+      const saveStoreConfig = (updatedConfig) => {
+        setStoreConfig(updatedConfig);
+        writeLocalStore(updatedConfig, products);
+        showToast('Cambios guardados en el catálogo');
+      };
+
+      const saveProduct = (productData, isNew = false) => {
+        const id = productData.id || `perf-${Date.now()}`;
+        const payload = {
+          ...productData,
+          id,
+          price: Number(productData.price) || 0,
+          oldPrice: productData.oldPrice ? Number(productData.oldPrice) : null,
+          sortOrder: isNew ? products.length : (productData.sortOrder ?? 0)
         };
+        const next = isNew
+          ? [...products, payload]
+          : products.map((p) => (p.id === id ? payload : p));
+        next.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+        setProducts(next);
+        writeLocalStore(storeConfig, next);
+        showToast(isNew ? 'Perfume agregado' : 'Perfume actualizado');
+      };
 
-        async function init() {
-            await loadFromGitHub();
-            applyConfig();
-            if (isAdmin) enableAdminUI();
-            renderProducts();
-            updateCartUI();
+      const deleteProduct = (productId) => {
+        const next = products.filter((p) => p.id !== productId);
+        setProducts(next);
+        writeLocalStore(storeConfig, next);
+        showToast('Perfume eliminado');
+      };
+
+      const reorderProducts = (newList) => {
+        const normalized = newList.map((item, idx) => ({ ...item, sortOrder: idx }));
+        setProducts(normalized);
+        writeLocalStore(storeConfig, normalized);
+        showToast('Orden actualizado');
+      };
+
+      const restoreBackup = (backupJson) => {
+        const mergedConfig = {
+          ...INITIAL_BACKUP_DATA.storeConfig,
+          ...(backupJson.storeConfig || {})
+        };
+        const restoredProducts = (backupJson.products || []).map((prod, idx) => ({
+          ...prod,
+          id: prod.id || `perf-${Date.now()}-${idx}`,
+          sortOrder: typeof prod.sortOrder === 'number' ? prod.sortOrder : idx
+        }));
+        setStoreConfig(mergedConfig);
+        setProducts(restoredProducts);
+        writeLocalStore(mergedConfig, restoredProducts);
+        showToast('Respaldo JSON restaurado correctamente');
+      };
+
+      const filteredProducts = useMemo(() => {
+        return products.filter((p) => {
+          if (selectedCategory !== 'Todas' && p.category !== selectedCategory) return false;
+          if (selectedGender !== 'Todos' && p.gender !== selectedGender) return false;
+          if (onlyAvailable && p.stock === 'Agotado') return false;
+          if (onlyFeatured && !p.featured) return false;
+          if (searchQuery.trim() !== '') {
+            const q = searchQuery.toLowerCase();
+            const matchName = (p.name || '').toLowerCase().includes(q);
+            const matchBrand = (p.brand || '').toLowerCase().includes(q);
+            const matchNotes = (p.notes || '').toLowerCase().includes(q);
+            const matchDesc = (p.description || '').toLowerCase().includes(q);
+            if (!matchName && !matchBrand && !matchNotes && !matchDesc) return false;
+          }
+          return true;
+        });
+      }, [products, selectedCategory, selectedGender, onlyAvailable, onlyFeatured, searchQuery]);
+
+      const addToCart = (perfume, qty = 1) => {
+        setCart((prev) => {
+          const existing = prev.find((item) => item.id === perfume.id);
+          if (existing) {
+            return prev.map((item) =>
+              item.id === perfume.id ? { ...item, qty: item.qty + qty } : item
+            );
+          }
+          return [...prev, { ...perfume, qty }];
+        });
+        showToast(`"${perfume.name}" agregado a tu cotización`);
+      };
+
+      const updateCartQty = (id, delta) => {
+        setCart((prev) =>
+          prev
+            .map((item) => (item.id === id ? { ...item, qty: Math.max(0, item.qty + delta) } : item))
+            .filter((item) => item.qty > 0)
+        );
+      };
+
+      const cartTotalCount = useMemo(() => cart.reduce((acc, item) => acc + item.qty, 0), [cart]);
+      const cartTotalAmount = useMemo(
+        () => cart.reduce((acc, item) => acc + Number(item.price || 0) * item.qty, 0),
+        [cart]
+      );
+
+      const sendSinglePerfumeWhatsApp = (perfume, qty = 1) => {
+        const storeName = storeConfig.brandName || storeConfig.texts.footerTitle || 'Mianella Perfumería';
+        const totalStr = formatPrice(Number(perfume.price || 0) * qty, storeConfig.currency, storeConfig.currencyPos);
+        const template =
+          storeConfig.whatsappTemplate ||
+          'Hola *{tienda}*, me interesa pedir:\n• {cantidad}x {perfume} ({marca} - {tamano})\nTotal: {precio}';
+
+        const message = template
+          .replace(/\{tienda\}/g, storeName)
+          .replace(/\{cantidad\}/g, String(qty))
+          .replace(/\{perfume\}/g, perfume.name || '')
+          .replace(/\{marca\}/g, perfume.brand || '')
+          .replace(/\{tamano\}/g, perfume.size || '')
+          .replace(/\{precio\}/g, totalStr);
+
+        const phone = (storeConfig.whatsapp || '50587010697').replace(/\D/g, '');
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      };
+
+      const sendCartWhatsApp = () => {
+        if (cart.length === 0) return;
+        const storeName = storeConfig.brandName || storeConfig.texts.footerTitle || 'Mianella Perfumería';
+        const lines = cart.map((item) => {
+          const sub = formatPrice(Number(item.price || 0) * item.qty, storeConfig.currency, storeConfig.currencyPos);
+          return `• ${item.qty}x ${item.name} (${item.brand} - ${item.size}) — ${sub}`;
+        });
+        const totalFormatted = formatPrice(cartTotalAmount, storeConfig.currency, storeConfig.currencyPos);
+        const fullMsg = `Hola *${storeName}*, me interesa pedir / cotizar:\n\n${lines.join('\n')}\n\n*Total estimado: ${totalFormatted}*`;
+        const phone = (storeConfig.whatsapp || '50587010697').replace(/\D/g, '');
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener,noreferrer');
+      };
+
+      const handleOwnerLogin = (e) => {
+        e.preventDefault();
+        setAuthError('');
+        const cleanEmail = loginEmail.toLowerCase().trim();
+        const allowedEmail = (storeConfig.ownerEmail || DEFAULT_OWNER_EMAIL).toLowerCase().trim();
+        const expectedPass = storeConfig.ownerPasscode || DEFAULT_OWNER_PASSCODE;
+
+        if (cleanEmail !== allowedEmail) {
+          setAuthError(`Acceso restringido. Solo el correo propietario (${allowedEmail}) está autorizado.`);
+          return;
+        }
+        if (loginPassword.trim() !== expectedPass) {
+          setAuthError('Contraseña incorrecta. Verifica tu clave maestra de propietario.');
+          return;
         }
 
-        async function loadFromGitHub() {
-            if (!GITHUB_USER || GITHUB_USER === "TU_USUARIO_GITHUB") return;
-            try {
-                const url = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${DATA_FILE}?t=${Date.now()}`;
-                const res = await fetch(url);
-                if (res.ok) {
-                    const data = await res.json();
-                    currentSha = data.sha;
-                    const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-                    storeData = JSON.parse(decoded);
-                }
-            } catch (e) {
-                console.log("Usando catálogo inicial mientras configuras el repositorio.");
-            }
+        try {
+          window.sessionStorage.setItem(LOCAL_SESSION_OWNER_KEY, 'true');
+        } catch {}
+        setIsOwner(true);
+        setIsOwnerModalOpen(false);
+        setIsAdminMode(true);
+        showToast('Bienvenido al Panel del Propietario');
+      };
+
+      const handleOwnerLogout = () => {
+        try {
+          window.sessionStorage.removeItem(LOCAL_SESSION_OWNER_KEY);
+        } catch {}
+        setIsOwner(false);
+        setIsAdminMode(false);
+        showToast('Sesión cerrada');
+      };
+
+      const colors = storeConfig.design?.colors || INITIAL_BACKUP_DATA.storeConfig.design.colors;
+      const texts = storeConfig.texts || INITIAL_BACKUP_DATA.storeConfig.texts;
+      const design = storeConfig.design || INITIAL_BACKUP_DATA.storeConfig.design;
+      const fontClasses = getFontClasses(design.fontPair);
+
+      const gridColsClass = useMemo(() => {
+        switch (Number(design.gridCols)) {
+          case 2:
+            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-2';
+          case 3:
+            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+          case 4:
+          default:
+            return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
         }
+      }, [design.gridCols]);
 
-        async function pushToGitHub() {
-            if (!ghToken) {
-                alert("Para que tus clientas vean este cambio en internet, entra a '⚙️ Configurar Tienda y Token' y pega tu token de GitHub.");
-                return false;
-            }
-            const url = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${DATA_FILE}`;
-            const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(storeData, null, 2))));
+      return (
+        <div
+          className={`min-h-screen flex flex-col transition-colors duration-300 ${fontClasses.body}`}
+          style={{
+            backgroundColor: colors.bgMain,
+            color: colors.textPrimary,
+            fontSize: `${(design.fontScale || 1) * 16}px`
+          }}
+        >
+          {toast && (
+            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100]">
+              <div
+                className="flex items-center gap-2.5 px-5 py-3 rounded-full shadow-2xl text-sm font-medium text-white border border-white/20 backdrop-blur-md"
+                style={{ backgroundColor: toast.type === 'error' ? '#be123c' : colors.accent }}
+              >
+                {toast.type === 'error' ? <AlertCircleIcon className="w-4 h-4" /> : <CheckIcon className="w-4 h-4" />}
+                <span>{toast.message}</span>
+              </div>
+            </div>
+          )}
 
-            const body = {
-                message: "Actualizar catálogo Mianella",
-                content: contentEncoded
-            };
-            if (currentSha) body.sha = currentSha;
-
-            const res = await fetch(url, {
-                method: "PUT",
-                headers: {
-                    "Authorization": `Bearer ${ghToken}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(body)
-            });
-
-            if (res.ok) {
-                const result = await res.json();
-                currentSha = result.content.sha;
-                return true;
-            } else {
-                const err = await res.json();
-                alert("No se pudo guardar en GitHub. Revisa tu usuario o token: " + (err.message || ""));
-                return false;
-            }
-        }
-
-        function applyConfig() {
-            const cfg = storeData.config;
-            document.getElementById('store-title').textContent = cfg.name;
-            document.getElementById('store-subtitle').textContent = cfg.subtitle;
-            document.getElementById('footer-store-name').textContent = cfg.name;
-            document.title = `${cfg.name} | Catálogo Digital`;
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const search = document.getElementById('search-input').value.toLowerCase();
-            const catFilter = document.getElementById('category-filter').value;
-            const statusFilter = document.getElementById('status-filter').value;
-
-            const filtered = storeData.products.filter(p => {
-                const matchSearch = (p.name || "").toLowerCase().includes(search) || (p.desc || "").toLowerCase().includes(search);
-                const matchCat = catFilter === 'all' || p.category === catFilter;
-                const matchStatus = statusFilter === 'all' || p.status === statusFilter;
-                return matchSearch && matchCat && matchStatus;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); padding: 40px 0;">No encontramos productos con esos filtros por ahora.</p>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(p => {
-                const st = statusMap[p.status] || statusMap.stock;
-                const isOut = p.status === 'out';
-                const imgUrl = p.image || 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80';
-
-                return `
-                    <article class="card">
-                        <div class="card-img-wrap">
-                            <span class="status-badge ${st.class}">${st.label}</span>
-                            <img src="${imgUrl}" alt="${p.name}" loading="lazy">
-                        </div>
-                        <div class="card-body">
-                            <span class="card-cat">${p.category}</span>
-                            <h3 class="card-title">${p.name}</h3>
-                            <p class="card-desc">${p.desc}</p>
-                            <div class="card-footer">
-                                <span class="card-price">${storeData.config.currency}${Number(p.price).toFixed(2)}</span>
-                                <button class="btn-add" ${isOut ? 'disabled' : ''} onclick="addToCart('${p.id}')">
-                                    ${isOut ? 'Agotado' : '+ Cotizar'}
-                                </button>
-                            </div>
-                        </div>
-                        <div class="admin-card-actions">
-                            <button class="btn-edit-sm" onclick="openProductModal('${p.id}')">✏️ Editar</button>
-                            <button class="btn-del-sm" onclick="deleteProduct('${p.id}')">🗑️ Eliminar</button>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function addToCart(id) {
-            const product = storeData.products.find(p => String(p.id) === String(id));
-            if (!product || product.status === 'out') return;
-            const existing = cart.find(item => String(item.id) === String(id));
-            if (existing) existing.qty += 1;
-            else cart.push({ id: product.id, name: product.name, price: product.price, status: product.status, qty: 1 });
-            localStorage.setItem('mianella_cart', JSON.stringify(cart));
-            updateCartUI();
-            toggleCart(true);
-        }
-
-        function changeQty(id, delta) {
-            const item = cart.find(i => String(i.id) === String(id));
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(i => String(i.id) !== String(id));
-            localStorage.setItem('mianella_cart', JSON.stringify(cart));
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const cfg = storeData.config;
-            document.getElementById('cart-count').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
-            document.getElementById('cart-total').textContent = `${cfg.currency}${cart.reduce((sum, i) => sum + (i.price * i.qty), 0).toFixed(2)}`;
-
-            const itemsEl = document.getElementById('cart-items');
-            if (cart.length === 0) {
-                itemsEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:40px;">Tu lista de cotización está vacía. Agrega tus favoritos para empezar.</p>`;
-                return;
-            }
-
-            itemsEl.innerHTML = cart.map(item => `
-                <div class="cart-item">
-                    <div>
-                        <h4>${item.name}</h4>
-                        <span style="font-size:0.85rem; color:var(--text-muted);">${cfg.currency}${Number(item.price).toFixed(2)} c/u (${statusMap[item.status]?.label || ''})</span>
-                    </div>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-                    </div>
+          {confirmDialog && (
+            <div className="fixed inset-0 z-[90] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-purple-100">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{confirmDialog.title}</h3>
+                <p className="text-sm text-gray-600 mb-6">{confirmDialog.message}</p>
+                <div className="flex justify-end gap-3">
+                  <button
+                    onClick={() => setConfirmDialog(null)}
+                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    onClick={() => {
+                      confirmDialog.onConfirm();
+                      setConfirmDialog(null);
+                    }}
+                    className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-md"
+                  >
+                    Confirmar
+                  </button>
                 </div>
-            `).join('');
-        }
+              </div>
+            </div>
+          )}
 
-        function sendWhatsAppQuote() {
-            if (cart.length === 0) return alert("Agrega al menos un producto para cotizar.");
-            const cfg = storeData.config;
-            const clientName = document.getElementById('client-name').value.trim();
-            let message = clientName
-                ? `¡Hola ${cfg.name}! ✨ Soy *${clientName}* y me gustaría cotizar:\n\n`
-                : `¡Hola ${cfg.name}! ✨ Me gustaría cotizar:\n\n`;
+          {isOwner && (
+            <div className="sticky top-0 z-50 bg-gray-950 text-white px-4 py-2.5 shadow-lg border-b border-purple-500/30">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-600/30 border border-purple-400/40 text-purple-200 font-semibold">
+                    <ShieldCheckIcon className="w-3.5 h-3.5 text-purple-300" />
+                    Propietario: {storeConfig.ownerEmail || DEFAULT_OWNER_EMAIL}
+                  </span>
+                </div>
 
-            let total = 0;
-            cart.forEach(item => {
-                const sub = item.price * item.qty;
-                total += sub;
-                message += `• ${item.qty}x *${item.name}* (${statusMap[item.status]?.label || ''}) — ${cfg.currency}${sub.toFixed(2)}\n`;
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setIsAdminMode(!isAdminMode)}
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition shadow-sm"
+                    style={{
+                      backgroundColor: isAdminMode ? '#ffffff' : colors.accent,
+                      color: isAdminMode ? '#1f182b' : '#ffffff'
+                    }}
+                  >
+                    {isAdminMode ? (
+                      <>
+                        <EyeIcon className="w-4 h-4" />
+                        <span>Ver Tienda como Cliente</span>
+                      </>
+                    ) : (
+                      <>
+                        <Edit3Icon className="w-4 h-4" />
+                        <span>Editar Tienda</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    onClick={handleOwnerLogout}
+                    title="Cerrar sesión"
+                    className="p-2 rounded-full bg-white/10 hover:bg-rose-600/80 text-white transition"
+                  >
+                    <LogOutIcon className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isOwner && isAdminMode ? (
+            <OwnerAdminPanel
+              storeConfig={storeConfig}
+              products={products}
+              adminTab={adminTab}
+              setAdminTab={setAdminTab}
+              saveStoreConfig={saveStoreConfig}
+              saveProduct={saveProduct}
+              deleteProduct={deleteProduct}
+              reorderProducts={reorderProducts}
+              restoreBackup={restoreBackup}
+              onExitAdmin={() => setIsAdminMode(false)}
+              showToast={showToast}
+              setConfirmDialog={setConfirmDialog}
+            />
+          ) : (
+            <>
+              {design.showPromo && texts.promoText && (
+                <div
+                  className="w-full py-2 px-4 text-center text-xs sm:text-sm font-semibold tracking-widest uppercase transition-colors"
+                  style={{
+                    backgroundColor: colors.promoBg,
+                    color: colors.promoText
+                  }}
+                >
+                  {texts.promoText}
+                </div>
+              )}
+
+              <header
+                className="sticky z-40 backdrop-blur-md border-b transition-all"
+                style={{
+                  top: isOwner ? '48px' : '0px',
+                  backgroundColor: `${colors.bgCard}ee`,
+                  borderColor: colors.accentSecondary
+                }}
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+                  <div
+                    onClick={() => {
+                      setSelectedCategory('Todas');
+                      setSelectedGender('Todos');
+                      setSearchQuery('');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="flex items-center gap-3 cursor-pointer group"
+                  >
+                    {storeConfig.logo ? (
+                      <img
+                        src={storeConfig.logo}
+                        alt={storeConfig.brandName || 'Mianella'}
+                        className="h-12 sm:h-14 w-auto object-contain rounded-xl transition-transform group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-md"
+                        style={{ backgroundColor: colors.accent }}
+                      >
+                        M
+                      </div>
+                    )}
+                    {(texts.brandName || storeConfig.brandName) && (
+                      <div className="flex flex-col">
+                        <span
+                          className={`text-xl sm:text-2xl font-bold leading-none ${fontClasses.heading}`}
+                          style={{ color: colors.textPrimary }}
+                        >
+                          {texts.brandName || storeConfig.brandName}
+                        </span>
+                        <span
+                          className="text-[11px] tracking-widest uppercase mt-0.5 font-medium"
+                          style={{ color: colors.textSecondary }}
+                        >
+                          Perfumería
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div
+                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border"
+                      style={{
+                        backgroundColor: colors.bgMain,
+                        borderColor: colors.accentSecondary,
+                        color: colors.textSecondary
+                      }}
+                    >
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                      </span>
+                      <span>Catálogo Oficial</span>
+                    </div>
+
+                    <button
+                      onClick={() => setIsCartOpen(true)}
+                      className="relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full font-semibold text-sm text-white shadow-md hover:shadow-lg transition-all active:scale-95"
+                      style={{ backgroundColor: colors.accent }}
+                    >
+                      <ShoppingBagIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <span>{texts.topCartLabel || 'Cotización'}</span>
+                      {cartTotalCount > 0 && (
+                        <span
+                          className="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full"
+                          style={{
+                            backgroundColor: colors.badgeText,
+                            color: colors.accent
+                          }}
+                        >
+                          {cartTotalCount}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <section
+                className="relative overflow-hidden border-b"
+                style={{
+                  backgroundColor: colors.heroBg,
+                  borderColor: colors.accentSecondary
+                }}
+              >
+                {storeConfig.heroImage && (
+                  <div className="absolute inset-0 z-0">
+                    <img
+                      src={storeConfig.heroImage}
+                      alt="Hero Mianella"
+                      className="w-full h-full object-cover object-center opacity-20 sm:opacity-25"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(135deg, ${colors.heroBg}f2 25%, ${colors.heroBg}a6 65%, ${colors.accentSecondary}88 100%)`
+                      }}
+                    />
+                  </div>
+                )}
+
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+                  <div className="max-w-2xl">
+                    {texts.eyebrow && (
+                      <div
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
+                        style={{
+                          backgroundColor: colors.accentSecondary,
+                          color: colors.accent
+                        }}
+                      >
+                        <SparklesIcon className="w-3.5 h-3.5" />
+                        <span>{texts.eyebrow}</span>
+                      </div>
+                    )}
+
+                    <h1
+                      className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 ${fontClasses.heading}`}
+                      style={{ color: colors.heroText }}
+                    >
+                      {texts.heroHeadline}
+                    </h1>
+
+                    {texts.slogan && (
+                      <p
+                        className="text-base sm:text-lg lg:text-xl leading-relaxed mb-8 opacity-90"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        {texts.slogan}
+                      </p>
+                    )}
+
+                    {design.showHeroCta && (
+                      <div className="flex flex-wrap items-center gap-4">
+                        <button
+                          onClick={() =>
+                            catalogRef.current?.scrollIntoView({ behavior: 'smooth' })
+                          }
+                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 active:translate-y-0"
+                          style={{ backgroundColor: colors.accent }}
+                        >
+                          <span>{texts.heroCtaText || 'Explorar Fragancias'}</span>
+                          <ChevronRightIcon className="w-4 h-4" />
+                        </button>
+
+                        <a
+                          href={`https://wa.me/${(storeConfig.whatsapp || '50587010697').replace(/\D/g, '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border transition hover:opacity-80"
+                          style={{
+                            borderColor: colors.accent,
+                            color: colors.accent,
+                            backgroundColor: `${colors.bgCard}cc`
+                          }}
+                        >
+                          <MessageCircleIcon className="w-4 h-4" />
+                          <span>Asesoría Personalizada</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+
+              <main ref={catalogRef} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+                <div
+                  className="p-4 sm:p-6 mb-8 shadow-sm border transition-all"
+                  style={{
+                    backgroundColor: colors.bgCard,
+                    borderColor: colors.accentSecondary,
+                    borderRadius: design.borderRadius
+                  }}
+                >
+                  {design.showSearch && (
+                    <div className="relative mb-5">
+                      <SearchIcon
+                        className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2"
+                        style={{ color: colors.textSecondary }}
+                      />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder={texts.searchPlaceholder}
+                        className="w-full pl-12 pr-10 py-3.5 rounded-2xl text-sm sm:text-base border focus:outline-none focus:ring-2 transition"
+                        style={{
+                          backgroundColor: colors.bgMain,
+                          borderColor: colors.accentSecondary,
+                          color: colors.textPrimary
+                        }}
+                      />
+                      {searchQuery && (
+                        <button
+                          onClick={() => setSearchQuery('')}
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-black/5"
+                        >
+                          <XIcon className="w-4 h-4" style={{ color: colors.textSecondary }} />
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="text-xs font-bold uppercase tracking-wider mr-1"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        {texts.categoryPrefix || 'Categoría:'}
+                      </span>
+                      {['Todas', ...(storeConfig.categories || [])].map((cat) => {
+                        const active = selectedCategory === cat;
+                        const label = cat === 'Todas' ? (texts.allCategoriesLabel || 'Todas') : cat;
+                        return (
+                          <button
+                            key={cat}
+                            onClick={() => setSelectedCategory(cat)}
+                            className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all"
+                            style={{
+                              backgroundColor: active ? colors.accent : colors.bgMain,
+                              color: active ? '#ffffff' : colors.textPrimary,
+                              border: `1px solid ${active ? colors.accent : colors.accentSecondary}`
+                            }}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {[
+                        { key: 'Todos', label: texts.genderAll || 'Todos' },
+                        { key: 'Dama', label: texts.genderWomen || 'Dama' },
+                        { key: 'Caballero', label: texts.genderMen || 'Caballero' },
+                        { key: 'Unisex', label: texts.genderUnisex || 'Unisex' }
+                      ].map((g) => {
+                        const active = selectedGender === g.key;
+                        return (
+                          <button
+                            key={g.key}
+                            onClick={() => setSelectedGender(g.key)}
+                            className="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition"
+                            style={{
+                              backgroundColor: active ? colors.accentSecondary : 'transparent',
+                              color: active ? colors.accent : colors.textSecondary,
+                              fontWeight: active ? 700 : 500
+                            }}
+                          >
+                            {g.label}
+                          </button>
+                        );
+                      })}
+
+                      <div className="h-5 w-px bg-gray-200 mx-1 hidden sm:block" />
+
+                      <button
+                        onClick={() => setOnlyAvailable(!onlyAvailable)}
+                        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition"
+                        style={{
+                          backgroundColor: onlyAvailable ? colors.accent : colors.bgMain,
+                          color: onlyAvailable ? '#ffffff' : colors.textSecondary,
+                          borderColor: onlyAvailable ? colors.accent : colors.accentSecondary
+                        }}
+                      >
+                        Disponibles
+                      </button>
+
+                      <button
+                        onClick={() => setOnlyFeatured(!onlyFeatured)}
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition"
+                        style={{
+                          backgroundColor: onlyFeatured ? colors.accent : colors.bgMain,
+                          color: onlyFeatured ? '#ffffff' : colors.textSecondary,
+                          borderColor: onlyFeatured ? colors.accent : colors.accentSecondary
+                        }}
+                      >
+                        <StarIcon className="w-3.5 h-3.5" />
+                        <span>Destacados</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between mb-6 px-1">
+                  <p className="text-sm font-medium" style={{ color: colors.textSecondary }}>
+                    Mostrando <strong style={{ color: colors.textPrimary }}>{filteredProducts.length}</strong>{' '}
+                    {filteredProducts.length === 1 ? 'fragancia' : 'fragancias'}
+                  </p>
+                  {(selectedCategory !== 'Todas' || selectedGender !== 'Todos' || searchQuery || onlyAvailable || onlyFeatured) && (
+                    <button
+                      onClick={() => {
+                        setSelectedCategory('Todas');
+                        setSelectedGender('Todos');
+                        setSearchQuery('');
+                        setOnlyAvailable(false);
+                        setOnlyFeatured(false);
+                      }}
+                      className="text-xs font-bold underline"
+                      style={{ color: colors.accent }}
+                    >
+                      Limpiar filtros
+                    </button>
+                  )}
+                </div>
+
+                {filteredProducts.length === 0 ? (
+                  <div
+                    className="text-center py-16 px-6 border"
+                    style={{
+                      backgroundColor: colors.bgCard,
+                      borderColor: colors.accentSecondary,
+                      borderRadius: design.borderRadius
+                    }}
+                  >
+                    <SparklesIcon className="w-12 h-12 mx-auto mb-4 opacity-40" style={{ color: colors.accent }} />
+                    <h3 className="text-xl font-bold mb-2" style={{ color: colors.textPrimary }}>
+                      {texts.emptyTitle || 'No encontramos fragancias'}
+                    </h3>
+                    <p className="text-sm max-w-md mx-auto mb-6" style={{ color: colors.textSecondary }}>
+                      {texts.emptySubtitle}
+                    </p>
+                    <button
+                      onClick={() => {
+                        setSelectedCategory('Todas');
+                        setSelectedGender('Todos');
+                        setSearchQuery('');
+                        setOnlyAvailable(false);
+                        setOnlyFeatured(false);
+                      }}
+                      className="px-6 py-2.5 rounded-full text-sm font-semibold text-white"
+                      style={{ backgroundColor: colors.accent }}
+                    >
+                      Ver todo el catálogo
+                    </button>
+                  </div>
+                ) : (
+                  <div className={`grid ${gridColsClass} gap-6`}>
+                    {filteredProducts.map((perfume) => {
+                      const stockStyle = getStockBadgeStyle(perfume.stock, texts);
+                      const hasOffer = perfume.oldPrice && Number(perfume.oldPrice) > Number(perfume.price);
+                      const isOut = perfume.stock === 'Agotado';
+
+                      return (
+                        <article
+                          key={perfume.id}
+                          className="group flex flex-col justify-between border overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                          style={{
+                            backgroundColor: colors.bgCard,
+                            borderColor: colors.accentSecondary,
+                            borderRadius: design.borderRadius
+                          }}
+                        >
+                          <div>
+                            <div
+                              onClick={() => {
+                                setDetailPerfume(perfume);
+                                setDetailQty(1);
+                              }}
+                              className="relative aspect-[4/5] w-full overflow-hidden cursor-pointer bg-gradient-to-b from-purple-50/50 to-white flex items-center justify-center p-5"
+                            >
+                              {perfume.image ? (
+                                <img
+                                  src={perfume.image}
+                                  alt={perfume.name}
+                                  loading="lazy"
+                                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                />
+                              ) : (
+                                <div className="flex flex-col items-center justify-center text-gray-300">
+                                  <SparklesIcon className="w-12 h-12 mb-2" />
+                                  <span className="text-xs">Sin imagen</span>
+                                </div>
+                              )}
+
+                              <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5">
+                                {hasOffer && (
+                                  <span
+                                    className="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase shadow-sm"
+                                    style={{
+                                      backgroundColor: colors.badgeBg,
+                                      color: colors.badgeText
+                                    }}
+                                  >
+                                    {texts.saleBadgeText || 'OFERTA'}
+                                  </span>
+                                )}
+                                {perfume.featured && (
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/95 text-amber-950 shadow-sm">
+                                    <StarIcon filled className="w-3 h-3" />
+                                    <span>Top</span>
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="absolute top-3.5 right-3.5">
+                                <span
+                                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border"
+                                  style={{
+                                    backgroundColor: `${colors.bgCard}dd`,
+                                    borderColor: colors.accentSecondary,
+                                    color: colors.textSecondary
+                                  }}
+                                >
+                                  {perfume.gender}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="p-5 pb-3">
+                              <div className="flex items-center justify-between gap-2 mb-2.5">
+                                {design.showStock && (
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${stockStyle.bg} ${stockStyle.text} ${stockStyle.border}`}
+                                  >
+                                    <span className={`w-1.5 h-1.5 rounded-full ${stockStyle.dot}`} />
+                                    {stockStyle.label}
+                                  </span>
+                                )}
+                                <span
+                                  className="text-[11px] font-semibold uppercase tracking-wider"
+                                  style={{ color: colors.textSecondary }}
+                                >
+                                  {perfume.category}
+                                </span>
+                              </div>
+
+                              <p
+                                className="text-xs font-bold uppercase tracking-widest mb-1"
+                                style={{ color: colors.accent }}
+                              >
+                                {perfume.brand}
+                              </p>
+
+                              <h2
+                                onClick={() => {
+                                  setDetailPerfume(perfume);
+                                  setDetailQty(1);
+                                }}
+                                className={`text-lg font-bold leading-snug mb-1 cursor-pointer hover:opacity-80 line-clamp-2 ${fontClasses.heading}`}
+                                style={{ color: colors.textPrimary }}
+                              >
+                                {perfume.name}
+                              </h2>
+
+                              <p className="text-xs font-medium mb-3" style={{ color: colors.textSecondary }}>
+                                {perfume.size}
+                              </p>
+
+                              {design.showNotes && perfume.notes && (
+                                <p
+                                  className="text-xs leading-relaxed line-clamp-2 mb-3"
+                                  style={{ color: colors.textSecondary }}
+                                >
+                                  <strong style={{ color: colors.textPrimary }}>
+                                    {texts.notesPrefix || 'Notas:'}{' '}
+                                  </strong>
+                                  {perfume.notes}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="px-5 pb-5 pt-2">
+                            {design.showPrice && (
+                              <div className="flex items-baseline gap-2 mb-4">
+                                <span
+                                  className="text-xl font-extrabold"
+                                  style={{ color: colors.textPrimary }}
+                                >
+                                  {formatPrice(perfume.price, storeConfig.currency, storeConfig.currencyPos)}
+                                </span>
+                                {hasOffer && (
+                                  <span
+                                    className="text-xs line-through opacity-60"
+                                    style={{ color: colors.textSecondary }}
+                                  >
+                                    {formatPrice(perfume.oldPrice, storeConfig.currency, storeConfig.currencyPos)}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+
+                            <div className="grid grid-cols-2 gap-2">
+                              <button
+                                onClick={() => {
+                                  setDetailPerfume(perfume);
+                                  setDetailQty(1);
+                                }}
+                                className="px-3 py-2.5 rounded-xl text-xs font-semibold border transition hover:bg-black/5"
+                                style={{
+                                  borderColor: colors.accentSecondary,
+                                  color: colors.textPrimary
+                                }}
+                              >
+                                {texts.detailBtnText || 'Ver detalle'}
+                              </button>
+
+                              <button
+                                disabled={isOut}
+                                onClick={() => addToCart(perfume, 1)}
+                                className="px-3 py-2.5 rounded-xl text-xs font-bold text-white transition shadow-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+                                style={{ backgroundColor: colors.accent }}
+                              >
+                                <PlusIcon className="w-3.5 h-3.5" />
+                                <span>{texts.cardBtnText || 'Agregar'}</span>
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+              </main>
+
+              {design.showFooter && (
+                <footer
+                  className="border-t mt-12 transition-colors"
+                  style={{
+                    backgroundColor: colors.bgCard,
+                    borderColor: colors.accentSecondary
+                  }}
+                >
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                      <div>
+                        <div className="flex items-center gap-3 mb-3">
+                          {storeConfig.logo && (
+                            <img
+                              src={storeConfig.logo}
+                              alt={texts.footerTitle}
+                              className="h-10 w-auto rounded-lg object-contain"
+                            />
+                          )}
+                          <h3
+                            className={`text-xl font-bold ${fontClasses.heading}`}
+                            style={{ color: colors.textPrimary }}
+                          >
+                            {texts.footerTitle || storeConfig.brandName}
+                          </h3>
+                        </div>
+                        <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
+                          {texts.slogan}
+                        </p>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4
+                          className="text-xs font-bold uppercase tracking-widest"
+                          style={{ color: colors.accent }}
+                        >
+                          Entregas y Atención
+                        </h4>
+                        {texts.footerBio && (
+                          <p className="text-sm flex items-start gap-2" style={{ color: colors.textSecondary }}>
+                            <MapPinIcon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: colors.accent }} />
+                            <span>{texts.footerBio}</span>
+                          </p>
+                        )}
+                        {texts.footerSchedule && (
+                          <p className="text-sm flex items-center gap-2" style={{ color: colors.textSecondary }}>
+                            <ClockIcon className="w-4 h-4 shrink-0" style={{ color: colors.accent }} />
+                            <span>{texts.footerSchedule}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4
+                          className="text-xs font-bold uppercase tracking-widest"
+                          style={{ color: colors.accent }}
+                        >
+                          Contacto Directo
+                        </h4>
+                        <div className="flex flex-wrap gap-2.5">
+                          <a
+                            href={`https://wa.me/${(storeConfig.whatsapp || '50587010697').replace(/\D/g, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-90 transition"
+                            style={{ backgroundColor: colors.accent }}
+                          >
+                            <MessageCircleIcon className="w-4 h-4" />
+                            <span>WhatsApp</span>
+                          </a>
+
+                          {storeConfig.instagram && (
+                            <a
+                              href={storeConfig.instagram.startsWith('http') ? storeConfig.instagram : `https://instagram.com/${storeConfig.instagram.replace('@', '')}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition hover:opacity-80"
+                              style={{
+                                borderColor: colors.accentSecondary,
+                                color: colors.textPrimary
+                              }}
+                            >
+                              <span>Instagram</span>
+                              <ExternalLinkIcon className="w-3 h-3" />
+                            </a>
+                          )}
+
+                          {storeConfig.tiktok && (
+                            <a
+                              href={storeConfig.tiktok.startsWith('http') ? storeConfig.tiktok : `https://tiktok.com/@${storeConfig.tiktok.replace('@', '')}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition hover:opacity-80"
+                              style={{
+                                borderColor: colors.accentSecondary,
+                                color: colors.textPrimary
+                              }}
+                            >
+                              <span>TikTok</span>
+                              <ExternalLinkIcon className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      className="mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+                      style={{
+                        borderColor: colors.accentSecondary,
+                        color: colors.textSecondary
+                      }}
+                    >
+                      <p>{texts.footerCopyright}</p>
+
+                      <button
+                        onClick={() => {
+                          if (isOwner) {
+                            setIsAdminMode(true);
+                          } else {
+                            setAuthError('');
+                            setIsOwnerModalOpen(true);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full opacity-60 hover:opacity-100 transition border border-transparent hover:border-purple-200"
+                      >
+                        {isOwner ? (
+                          <>
+                            <UnlockIcon className="w-3.5 h-3.5" style={{ color: colors.accent }} />
+                            <span>Panel Propietario</span>
+                          </>
+                        ) : (
+                          <>
+                            <LockIcon className="w-3.5 h-3.5" />
+                            <span>Propietario</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </footer>
+              )}
+            </>
+          )}
+
+          {detailPerfume && (
+            <div
+              onClick={() => setDetailPerfume(null)}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl overflow-hidden shadow-2xl border my-8 animate-fadeIn"
+                style={{
+                  backgroundColor: colors.bgCard,
+                  borderColor: colors.accentSecondary,
+                  borderRadius: design.borderRadius
+                }}
+              >
+                <button
+                  onClick={() => setDetailPerfume(null)}
+                  className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 hover:bg-white shadow-md transition"
+                >
+                  <XIcon className="w-5 h-5 text-gray-800" />
+                </button>
+
+                <div className="grid grid-cols-1 md:grid-cols-2">
+                  <div className="bg-gradient-to-br from-purple-50 to-white p-8 flex items-center justify-center min-h-[280px]">
+                    {detailPerfume.image ? (
+                      <img
+                        src={detailPerfume.image}
+                        alt={detailPerfume.name}
+                        className="max-h-80 w-auto object-contain drop-shadow-md"
+                      />
+                    ) : (
+                      <SparklesIcon className="w-16 h-16 text-purple-200" />
+                    )}
+                  </div>
+
+                  <div className="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        {(() => {
+                          const st = getStockBadgeStyle(detailPerfume.stock, texts);
+                          return (
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${st.bg} ${st.text} ${st.border}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
+                              {st.label}
+                            </span>
+                          );
+                        })()}
+                        <span
+                          className="px-3 py-1 rounded-full text-xs font-semibold"
+                          style={{
+                            backgroundColor: colors.accentSecondary,
+                            color: colors.accent
+                          }}
+                        >
+                          {detailPerfume.category} • {detailPerfume.gender}
+                        </span>
+                      </div>
+
+                      <p
+                        className="text-xs font-bold uppercase tracking-widest mb-1"
+                        style={{ color: colors.accent }}
+                      >
+                        {detailPerfume.brand}
+                      </p>
+                      <h2
+                        className={`text-2xl font-extrabold mb-2 ${fontClasses.heading}`}
+                        style={{ color: colors.textPrimary }}
+                      >
+                        {detailPerfume.name}
+                      </h2>
+
+                      {design.showPrice && (
+                        <div className="flex items-baseline gap-2.5 mb-4">
+                          <span className="text-2xl font-extrabold" style={{ color: colors.accent }}>
+                            {formatPrice(detailPerfume.price, storeConfig.currency, storeConfig.currencyPos)}
+                          </span>
+                          {detailPerfume.oldPrice && Number(detailPerfume.oldPrice) > Number(detailPerfume.price) && (
+                            <span className="text-sm line-through opacity-60">
+                              {formatPrice(detailPerfume.oldPrice, storeConfig.currency, storeConfig.currencyPos)}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      {detailPerfume.description && (
+                        <p
+                          className="text-sm leading-relaxed mb-4"
+                          style={{ color: colors.textSecondary }}
+                        >
+                          {detailPerfume.description}
+                        </p>
+                      )}
+
+                      <div
+                        className="p-3.5 rounded-2xl mb-4 space-y-2 border"
+                        style={{
+                          backgroundColor: colors.bgMain,
+                          borderColor: colors.accentSecondary
+                        }}
+                      >
+                        <div className="flex justify-between text-xs">
+                          <span className="font-semibold" style={{ color: colors.textSecondary }}>
+                            {texts.modalSizeLabel || 'Tamaño / Presentación'}:
+                          </span>
+                          <span className="font-bold" style={{ color: colors.textPrimary }}>
+                            {detailPerfume.size}
+                          </span>
+                        </div>
+
+                        {detailPerfume.notes && (
+                          <div className="text-xs pt-1 border-t" style={{ borderColor: colors.accentSecondary }}>
+                            <span className="font-semibold block mb-1" style={{ color: colors.textSecondary }}>
+                              {texts.modalNotesLabel || 'Notas Olfativas'}:
+                            </span>
+                            <span className="leading-relaxed" style={{ color: colors.textPrimary }}>
+                              {detailPerfume.notes}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: colors.textSecondary }}>
+                          {texts.modalQtyLabel || 'Cantidad'}
+                        </span>
+                        <div
+                          className="inline-flex items-center rounded-full border p-1"
+                          style={{ borderColor: colors.accentSecondary }}
+                        >
+                          <button
+                            onClick={() => setDetailQty(Math.max(1, detailQty - 1))}
+                            className="p-1.5 rounded-full hover:bg-black/5"
+                          >
+                            <MinusIcon className="w-4 h-4" />
+                          </button>
+                          <span className="px-4 font-bold text-sm">{detailQty}</span>
+                          <button
+                            onClick={() => setDetailQty(detailQty + 1)}
+                            className="p-1.5 rounded-full hover:bg-black/5"
+                          >
+                            <PlusIcon className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button
+                          disabled={detailPerfume.stock === 'Agotado'}
+                          onClick={() => {
+                            addToCart(detailPerfume, detailQty);
+                            setDetailPerfume(null);
+                          }}
+                          className="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border transition hover:bg-black/5 disabled:opacity-40"
+                          style={{
+                            borderColor: colors.accent,
+                            color: colors.accent
+                          }}
+                        >
+                          + {texts.cardBtnText || 'Agregar'}
+                        </button>
+
+                        <button
+                          disabled={detailPerfume.stock === 'Agotado'}
+                          onClick={() => sendSinglePerfumeWhatsApp(detailPerfume, detailQty)}
+                          className="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-40"
+                          style={{ backgroundColor: colors.accent }}
+                        >
+                          <MessageCircleIcon className="w-4 h-4" />
+                          <span>{texts.modalWhatsappBtn || 'Pedir por WhatsApp'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isCartOpen && (
+            <div
+              onClick={() => setIsCartOpen(false)}
+              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-md h-full flex flex-col shadow-2xl"
+                style={{ backgroundColor: colors.bgCard }}
+              >
+                <div
+                  className="p-6 border-b flex items-center justify-between"
+                  style={{ borderColor: colors.accentSecondary }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <ShoppingBagIcon className="w-5 h-5" style={{ color: colors.accent }} />
+                    <h3 className={`text-xl font-bold ${fontClasses.heading}`}>
+                      {texts.cartTitle || 'Tu Selección'}
+                    </h3>
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-xs font-bold"
+                      style={{
+                        backgroundColor: colors.accentSecondary,
+                        color: colors.accent
+                      }}
+                    >
+                      {cartTotalCount}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setIsCartOpen(false)}
+                    className="p-2 rounded-full hover:bg-black/5"
+                  >
+                    <XIcon className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                  {cart.length === 0 ? (
+                    <div className="text-center py-16">
+                      <ShoppingBagIcon
+                        className="w-12 h-12 mx-auto mb-3 opacity-30"
+                        style={{ color: colors.accent }}
+                      />
+                      <p className="font-semibold mb-1">Tu selección está vacía</p>
+                      <p className="text-xs" style={{ color: colors.textSecondary }}>
+                        Agrega fragancias del catálogo para cotizar o pedir por WhatsApp.
+                      </p>
+                    </div>
+                  ) : (
+                    cart.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex gap-3.5 p-3.5 rounded-2xl border"
+                        style={{
+                          backgroundColor: colors.bgMain,
+                          borderColor: colors.accentSecondary
+                        }}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-16 h-20 object-contain rounded-xl bg-white p-1 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[11px] font-bold uppercase" style={{ color: colors.accent }}>
+                            {item.brand}
+                          </p>
+                          <h4 className="text-sm font-bold truncate">{item.name}</h4>
+                          <p className="text-xs mb-2" style={{ color: colors.textSecondary }}>
+                            {item.size}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-extrabold">
+                              {formatPrice(Number(item.price || 0) * item.qty, storeConfig.currency, storeConfig.currencyPos)}
+                            </span>
+                            <div className="flex items-center gap-1 bg-white rounded-full border px-1.5 py-0.5">
+                              <button
+                                onClick={() => updateCartQty(item.id, -1)}
+                                className="p-1 hover:text-rose-600"
+                              >
+                                <MinusIcon className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="px-2 text-xs font-bold">{item.qty}</span>
+                              <button
+                                onClick={() => updateCartQty(item.id, 1)}
+                                className="p-1 hover:text-emerald-600"
+                              >
+                                <PlusIcon className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {cart.length > 0 && (
+                  <div
+                    className="p-6 border-t space-y-4"
+                    style={{
+                      borderColor: colors.accentSecondary,
+                      backgroundColor: colors.bgMain
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold" style={{ color: colors.textSecondary }}>
+                        Total Estimado:
+                      </span>
+                      <span className="text-2xl font-extrabold" style={{ color: colors.textPrimary }}>
+                        {formatPrice(cartTotalAmount, storeConfig.currency, storeConfig.currencyPos)}
+                      </span>
+                    </div>
+
+                    <button
+                      onClick={sendCartWhatsApp}
+                      className="w-full py-3.5 px-6 rounded-2xl font-bold text-sm text-white shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2"
+                      style={{ backgroundColor: colors.accent }}
+                    >
+                      <MessageCircleIcon className="w-5 h-5" />
+                      <span>{texts.cartWhatsappBtn || 'Pedir / Cotizar por WhatsApp'}</span>
+                    </button>
+
+                    <button
+                      onClick={() => setCart([])}
+                      className="w-full text-xs font-medium text-center opacity-70 hover:opacity-100"
+                    >
+                      Vaciar selección
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {isOwnerModalOpen && (
+            <div
+              onClick={() => setIsOwnerModalOpen(false)}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-purple-100"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md"
+                      style={{ backgroundColor: colors.accent }}
+                    >
+                      <LockIcon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-gray-900">Acceso Propietario</h3>
+                      <p className="text-xs text-gray-500">Mianella Perfumería</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setIsOwnerModalOpen(false)}
+                    className="p-2 rounded-full hover:bg-gray-100"
+                  >
+                    <XIcon className="w-5 h-5 text-gray-500" />
+                  </button>
+                </div>
+
+                {authError && (
+                  <div className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                    <AlertCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{authError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleOwnerLogin} className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      Correo Electrónico Propietario
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                      Clave Maestra
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      placeholder="••••••••"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-2xl text-sm font-bold text-white shadow-md hover:opacity-95 transition"
+                    style={{ backgroundColor: colors.accent }}
+                  >
+                    Entrar al Panel de Edición
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ========================================================================
+    // 5. PANEL DE ADMINISTRACIÓN DEL PROPIETARIO
+    // ========================================================================
+    function OwnerAdminPanel({
+      storeConfig,
+      products,
+      adminTab,
+      setAdminTab,
+      saveStoreConfig,
+      saveProduct,
+      deleteProduct,
+      reorderProducts,
+      restoreBackup,
+      onExitAdmin,
+      showToast,
+      setConfirmDialog
+    }) {
+      const [draftConfig, setDraftConfig] = useState(storeConfig);
+      const [editingProduct, setEditingProduct] = useState(null);
+      const [isNewProduct, setIsNewProduct] = useState(false);
+      const [adminSearch, setAdminSearch] = useState('');
+      const [newCategoryName, setNewCategoryName] = useState('');
+
+      useEffect(() => {
+        setDraftConfig(storeConfig);
+      }, [storeConfig]);
+
+      const accent = draftConfig.design?.colors?.accent || '#6d4c9f';
+
+      const handleImageFileUpload = (file, callback) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_W = 900;
+            const scale = img.width > MAX_W ? MAX_W / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const handleMoveProduct = (index, direction) => {
+        const targetIdx = index + direction;
+        if (targetIdx < 0 || targetIdx >= products.length) return;
+        const copy = [...products];
+        [copy[index], copy[targetIdx]] = [copy[targetIdx], copy[index]];
+        reorderProducts(copy);
+      };
+
+      const handleDuplicateProduct = (prod) => {
+        saveProduct(
+          {
+            ...prod,
+            id: `perf-${Date.now()}`,
+            name: `${prod.name} (Copia)`,
+            sortOrder: products.length
+          },
+          true
+        );
+      };
+
+      const handleExportJSON = () => {
+        const exportObj = { storeConfig: draftConfig, products };
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo-mianella-perfumeria-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Respaldo JSON descargado');
+      };
+
+      const handleImportJSONFile = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed.storeConfig || !Array.isArray(parsed.products)) {
+              showToast('Archivo JSON inválido', 'error');
+              return;
+            }
+            setConfirmDialog({
+              title: 'Restaurar Respaldo Completo',
+              message: `Se cargarán ${parsed.products.length} perfumes desde el respaldo JSON.`,
+              onConfirm: () => restoreBackup(parsed)
             });
-            message += `\n*Total estimado:* ${cfg.currency}${total.toFixed(2)}\n\n¿Me confirmas disponibilidad y detalles de envío?`;
-            window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
-        }
+          } catch {
+            showToast('Error leyendo JSON', 'error');
+          }
+        };
+        reader.readAsText(file);
+      };
 
-        function toggleCart(open) {
-            document.getElementById('cart-drawer').classList.toggle('open', open);
-            document.getElementById('overlay').classList.toggle('open', open);
-        }
+      const filteredAdminProducts = products.filter((p) => {
+        if (!adminSearch.trim()) return true;
+        const q = adminSearch.toLowerCase();
+        return (
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.brand || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q)
+        );
+      });
 
-        function closeAllModals() {
-            ['cart-drawer', 'login-modal', 'product-modal', 'config-modal', 'overlay'].forEach(id => {
-                document.getElementById(id).classList.remove('open');
-            });
-        }
+      return (
+        <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
+          <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-6">
+            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-700 mb-1">
+                  <SparklesIcon className="w-4 h-4" />
+                  <span>Panel de Control • Mianella Perfumería</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Administración de {draftConfig.brandName || 'Mianella'}
+                </h1>
+              </div>
 
-        function openLoginModal() {
-            if (isAdmin) return;
-            document.getElementById('admin-password-input').value = '';
-            document.getElementById('login-modal').classList.add('open');
-            document.getElementById('overlay').classList.add('open');
-        }
+              <button
+                onClick={onExitAdmin}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+              >
+                <EyeIcon className="w-4 h-4" />
+                <span>Vista Previa Cliente</span>
+              </button>
+            </div>
 
-        function verifyPassword() {
-            if (document.getElementById('admin-password-input').value === OWNER_PASS) {
-                isAdmin = true;
-                sessionStorage.setItem('mianella_admin', 'true');
-                enableAdminUI();
-                closeAllModals();
-            } else {
-                alert("Contraseña incorrecta.");
-            }
-        }
+            <div className="max-w-7xl mx-auto mt-6 flex flex-wrap gap-2">
+              {[
+                { id: 'perfumes', label: `Perfumes (${products.length})`, icon: PackageIcon },
+                { id: 'texts', label: 'Marca, Logo y WhatsApp', icon: TypeIcon },
+                { id: 'categories', label: 'Categorías', icon: LayersIcon },
+                { id: 'design', label: 'Diseño y Colores', icon: PaletteIcon },
+                { id: 'backup', label: 'Respaldo JSON', icon: DatabaseIcon }
+              ].map((tab) => {
+                const IconComp = tab.icon;
+                const active = adminTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setAdminTab(tab.id)}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                      active
+                        ? 'text-white shadow-md'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                    style={active ? { backgroundColor: accent } : {}}
+                  >
+                    <IconComp className="w-4 h-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        function enableAdminUI() {
-            document.body.classList.add('admin-mode');
-            document.getElementById('admin-bar').classList.add('active');
-        }
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-8">
+            {adminTab === 'perfumes' && (
+              <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                  <div className="relative flex-1 max-w-md">
+                    <SearchIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      value={adminSearch}
+                      onChange={(e) => setAdminSearch(e.target.value)}
+                      placeholder="Filtrar perfumes..."
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"
+                    />
+                  </div>
 
-        function logoutAdmin() {
-            isAdmin = false;
-            sessionStorage.removeItem('mianella_admin');
-            document.body.classList.remove('admin-mode');
-            document.getElementById('admin-bar').classList.remove('active');
-        }
+                  <button
+                    onClick={() => {
+                      setIsNewProduct(true);
+                      setEditingProduct({
+                        id: `perf-${Date.now()}`,
+                        name: '',
+                        brand: '',
+                        category: draftConfig.categories?.[0] || 'Diseñador',
+                        gender: 'Caballero',
+                        size: '100 ml EDP',
+                        price: 0,
+                        oldPrice: null,
+                        stock: 'En stock',
+                        notes: '',
+                        description: '',
+                        featured: false,
+                        image: ''
+                      });
+                    }}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-md"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <PlusIcon className="w-4 h-4" />
+                    <span>Agregar Nuevo Perfume</span>
+                  </button>
+                </div>
 
-        function openProductModal(id = null) {
-            if (!isAdmin) return;
-            const title = document.getElementById('product-modal-title');
-            if (id) {
-                const p = storeData.products.find(prod => String(prod.id) === String(id));
-                title.textContent = "Editar Producto";
-                document.getElementById('prod-id').value = p.id;
-                document.getElementById('prod-name').value = p.name;
-                document.getElementById('prod-category').value = p.category;
-                document.getElementById('prod-price').value = p.price;
-                document.getElementById('prod-status').value = p.status;
-                document.getElementById('prod-image').value = p.image || '';
-                document.getElementById('prod-desc').value = p.desc || '';
-            } else {
-                title.textContent = "Agregar Nuevo Producto";
-                document.getElementById('prod-id').value = '';
-                document.getElementById('prod-name').value = '';
-                document.getElementById('prod-category').value = 'Perfumería';
-                document.getElementById('prod-price').value = '';
-                document.getElementById('prod-status').value = 'stock';
-                document.getElementById('prod-image').value = '';
-                document.getElementById('prod-desc').value = '';
-            }
-            document.getElementById('product-modal').classList.add('open');
-            document.getElementById('overlay').classList.add('open');
-        }
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                          <th className="py-3.5 px-4">Orden</th>
+                          <th className="py-3.5 px-4">Perfume</th>
+                          <th className="py-3.5 px-4">Categoría / Género</th>
+                          <th className="py-3.5 px-4">Precio</th>
+                          <th className="py-3.5 px-4">Stock</th>
+                          <th className="py-3.5 px-4 text-right">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-sm">
+                        {filteredAdminProducts.map((perf, idx) => (
+                          <tr key={perf.id} className="hover:bg-purple-50/30 transition">
+                            <td className="py-3 px-4 whitespace-nowrap">
+                              <div className="flex items-center gap-1">
+                                <button
+                                  disabled={idx === 0}
+                                  onClick={() => handleMoveProduct(idx, -1)}
+                                  className="p-1.5 rounded-lg hover:bg-slate-200 disabled:opacity-30"
+                                >
+                                  <ArrowUpIcon className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  disabled={idx === filteredAdminProducts.length - 1}
+                                  onClick={() => handleMoveProduct(idx, 1)}
+                                  className="p-1.5 rounded-lg hover:bg-slate-200 disabled:opacity-30"
+                                >
+                                  <ArrowDownIcon className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </td>
 
-        async function saveProduct() {
-            if (!isAdmin) return;
-            const id = document.getElementById('prod-id').value || String(Date.now());
-            const name = document.getElementById('prod-name').value.trim();
-            const category = document.getElementById('prod-category').value;
-            const price = parseFloat(document.getElementById('prod-price').value);
-            const status = document.getElementById('prod-status').value;
-            const image = document.getElementById('prod-image').value.trim();
-            const desc = document.getElementById('prod-desc').value.trim();
+                            <td className="py-3 px-4">
+                              <div className="flex items-center gap-3">
+                                <img
+                                  src={perf.image}
+                                  alt={perf.name}
+                                  className="w-12 h-14 object-contain rounded-lg border border-slate-200 bg-white p-1 shrink-0"
+                                />
+                                <div>
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="font-bold text-slate-900">{perf.name}</span>
+                                    {perf.featured && <StarIcon filled className="w-3.5 h-3.5 text-amber-500" />}
+                                  </div>
+                                  <p className="text-xs text-slate-500">{perf.brand} • {perf.size}</p>
+                                </div>
+                              </div>
+                            </td>
 
-            if (!name || isNaN(price)) return alert("Ingresa el nombre y un precio válido.");
+                            <td className="py-3 px-4 whitespace-nowrap">
+                              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mr-1.5">
+                                {perf.category}
+                              </span>
+                              <span className="text-xs text-slate-500">{perf.gender}</span>
+                            </td>
 
-            const btn = document.getElementById('btn-save-prod');
-            btn.disabled = true;
-            btn.textContent = "Publicando...";
+                            <td className="py-3 px-4 whitespace-nowrap font-bold">
+                              {formatPrice(perf.price, draftConfig.currency, draftConfig.currencyPos)}
+                            </td>
 
-            const idx = storeData.products.findIndex(p => String(p.id) === String(id));
-            const item = { id, name, category, price, status, image, desc };
-            if (idx !== -1) storeData.products[idx] = item;
-            else storeData.products.unshift(item);
+                            <td className="py-3 px-4 whitespace-nowrap">
+                              <select
+                                value={perf.stock}
+                                onChange={(e) => saveProduct({ ...perf, stock: e.target.value }, false)}
+                                className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white"
+                              >
+                                <option value="En stock">En stock</option>
+                                <option value="Pocas unidades">Pocas unidades</option>
+                                <option value="Bajo pedido">Bajo pedido</option>
+                                <option value="Agotado">Agotado</option>
+                              </select>
+                            </td>
 
-            const saved = await pushToGitHub();
-            btn.disabled = false;
-            btn.textContent = "Guardar y Publicar";
+                            <td className="py-3 px-4 whitespace-nowrap text-right">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  onClick={() => {
+                                    setIsNewProduct(false);
+                                    setEditingProduct({ ...perf });
+                                  }}
+                                  className="p-2 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100"
+                                >
+                                  <Edit3Icon className="w-4 h-4" />
+                                </button>
+                                <button
+                                  onClick={() => handleDuplicateProduct(perf)}
+                                  className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                >
+                                  <CopyIcon className="w-4 h-4" />
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    setConfirmDialog({
+                                      title: 'Eliminar Perfume',
+                                      message: `¿Eliminar "${perf.name}" del catálogo?`,
+                                      onConfirm: () => deleteProduct(perf.id)
+                                    })
+                                  }
+                                  className="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100"
+                                >
+                                  <Trash2Icon className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
 
-            if (saved) {
-                renderProducts();
-                closeAllModals();
-            }
-        }
+            {adminTab === 'texts' && (
+              <div className="space-y-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div className="flex justify-between items-center border-b pb-4">
+                  <h2 className="text-lg font-bold">Marca, Logo y WhatsApp</h2>
+                  <button
+                    onClick={() => saveStoreConfig(draftConfig)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <SaveIcon className="w-4 h-4" />
+                    <span>Guardar Cambios</span>
+                  </button>
+                </div>
 
-        async function deleteProduct(id) {
-            if (!isAdmin || !confirm("¿Eliminar este producto del catálogo?")) return;
-            storeData.products = storeData.products.filter(p => String(p.id) !== String(id));
-            if (await pushToGitHub()) renderProducts();
-        }
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold uppercase text-slate-600">Logotipo</label>
+                    <div className="flex items-center gap-4">
+                      {draftConfig.logo && (
+                        <img src={draftConfig.logo} alt="Logo" className="h-16 w-16 object-contain rounded-xl border p-1" />
+                      )}
+                      <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 cursor-pointer">
+                        <UploadIcon className="w-4 h-4" />
+                        <span>Subir Logo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleImageFileUpload(e.target.files?.[0], (b64) =>
+                              setDraftConfig({ ...draftConfig, logo: b64 })
+                            )
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
 
-        function openConfigModal() {
-            if (!isAdmin) return;
-            document.getElementById('cfg-name').value = storeData.config.name;
-            document.getElementById('cfg-subtitle').value = storeData.config.subtitle;
-            document.getElementById('cfg-currency').value = storeData.config.currency;
-            document.getElementById('cfg-whatsapp').value = storeData.config.whatsapp;
-            document.getElementById('cfg-token').value = ghToken;
-            document.getElementById('config-modal').classList.add('open');
-            document.getElementById('overlay').classList.add('open');
-        }
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600 mb-1">WhatsApp</label>
+                      <input
+                        type="text"
+                        value={draftConfig.whatsapp || ''}
+                        onChange={(e) => setDraftConfig({ ...draftConfig, whatsapp: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600 mb-1">Moneda</label>
+                      <input
+                        type="text"
+                        value={draftConfig.currency || ''}
+                        onChange={(e) => setDraftConfig({ ...draftConfig, currency: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
-        async function saveConfig() {
-            if (!isAdmin) return;
-            ghToken = document.getElementById('cfg-token').value.trim();
-            localStorage.setItem('mianella_gh_token', ghToken);
+            {adminTab === 'categories' && (
+              <div className="max-w-xl bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                <h2 className="text-lg font-bold">Categorías del Catálogo</h2>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const trimmed = newCategoryName.trim();
+                    if (!trimmed || (draftConfig.categories || []).includes(trimmed)) return;
+                    setNewCategoryName('');
+                    saveStoreConfig({
+                      ...draftConfig,
+                      categories: [...(draftConfig.categories || []), trimmed]
+                    });
+                  }}
+                  className="flex gap-2"
+                >
+                  <input
+                    type="text"
+                    value={newCategoryName}
+                    onChange={(e) => setNewCategoryName(e.target.value)}
+                    placeholder="Nueva categoría..."
+                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl text-sm font-bold text-white"
+                    style={{ backgroundColor: accent }}
+                  >
+                    Agregar
+                  </button>
+                </form>
+                <div className="space-y-2">
+                  {(draftConfig.categories || []).map((cat) => (
+                    <div key={cat} className="flex items-center justify-between p-3 rounded-xl border bg-slate-50">
+                      <span className="font-semibold text-sm">{cat}</span>
+                      <button
+                        onClick={() =>
+                          saveStoreConfig({
+                            ...draftConfig,
+                            categories: draftConfig.categories.filter((c) => c !== cat)
+                          })
+                        }
+                        className="p-1.5 text-rose-600 hover:bg-rose-100 rounded-lg"
+                      >
+                        <Trash2Icon className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-            storeData.config = {
-                name: document.getElementById('cfg-name').value.trim() || "Mianella",
-                subtitle: document.getElementById('cfg-subtitle').value.trim(),
-                currency: document.getElementById('cfg-currency').value.trim() || "$",
-                whatsapp: document.getElementById('cfg-whatsapp').value.replace(/\D/g, '')
-            };
+            {adminTab === 'design' && (
+              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div className="flex justify-between items-center border-b pb-4">
+                  <h2 className="text-lg font-bold">Diseño y Colores</h2>
+                  <button
+                    onClick={() => saveStoreConfig(draftConfig)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <SaveIcon className="w-4 h-4" />
+                    <span>Guardar Diseño</span>
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    { key: 'bgMain', label: 'Fondo Principal' },
+                    { key: 'bgCard', label: 'Fondo Tarjetas' },
+                    { key: 'accent', label: 'Color Principal' },
+                    { key: 'textPrimary', label: 'Texto Principal' },
+                    { key: 'promoBg', label: 'Barra Superior' }
+                  ].map((c) => (
+                    <div key={c.key} className="flex items-center justify-between p-3 rounded-xl border bg-slate-50">
+                      <span className="text-xs font-bold">{c.label}</span>
+                      <input
+                        type="color"
+                        value={draftConfig.design?.colors?.[c.key] || '#6d4c9f'}
+                        onChange={(e) =>
+                          setDraftConfig({
+                            ...draftConfig,
+                            design: {
+                              ...draftConfig.design,
+                              colors: { ...draftConfig.design.colors, [c.key]: e.target.value }
+                            }
+                          })
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-            const btn = document.getElementById('btn-save-cfg');
-            btn.disabled = true;
-            btn.textContent = "Guardando...";
+            {adminTab === 'backup' && (
+              <div className="max-w-2xl bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                <h2 className="text-lg font-bold">Respaldo y Restauración JSON</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button
+                    onClick={handleExportJSON}
+                    className="flex items-center justify-center gap-2 p-5 rounded-2xl border-2 border-purple-200 bg-purple-50 text-purple-900 font-bold text-sm"
+                  >
+                    <DownloadIcon className="w-5 h-5" />
+                    <span>Exportar JSON Actual</span>
+                  </button>
+                  <label className="flex items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 font-bold text-sm cursor-pointer">
+                    <UploadIcon className="w-5 h-5" />
+                    <span>Importar Archivo JSON</span>
+                    <input type="file" accept=".json,application/json" className="hidden" onChange={handleImportJSONFile} />
+                  </label>
+                </div>
+              </div>
+            )}
+          </div>
 
-            const saved = await pushToGitHub();
-            btn.disabled = false;
-            btn.textContent = "Guardar Cambios";
+          {editingProduct && (
+            <div
+              onClick={() => setEditingProduct(null)}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border my-8 max-h-[90vh] overflow-y-auto"
+              >
+                <div className="flex items-center justify-between border-b pb-4 mb-6">
+                  <h3 className="text-xl font-extrabold">
+                    {isNewProduct ? 'Agregar Nueva Fragancia' : `Editar: ${editingProduct.name}`}
+                  </h3>
+                  <button onClick={() => setEditingProduct(null)} className="p-2 rounded-full hover:bg-slate-100">
+                    <XIcon className="w-5 h-5" />
+                  </button>
+                </div>
 
-            if (saved) {
-                applyConfig();
-                renderProducts();
-                updateCartUI();
-                closeAllModals();
-            }
-        }
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    saveProduct(editingProduct, isNewProduct);
+                    setEditingProduct(null);
+                  }}
+                  className="space-y-4"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Nombre *</label>
+                      <input
+                        type="text"
+                        required
+                        value={editingProduct.name}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Marca *</label>
+                      <input
+                        type="text"
+                        required
+                        value={editingProduct.brand}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, brand: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Categoría</label>
+                      <select
+                        value={editingProduct.category}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                      >
+                        {(draftConfig.categories || ['Diseñador', 'Árabe', 'Nicho']).map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Género</label>
+                      <select
+                        value={editingProduct.gender}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, gender: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                      >
+                        <option value="Caballero">Caballero</option>
+                        <option value="Dama">Dama</option>
+                        <option value="Unisex">Unisex</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Tamaño</label>
+                      <input
+                        type="text"
+                        value={editingProduct.size}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, size: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Stock</label>
+                      <select
+                        value={editingProduct.stock}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, stock: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                      >
+                        <option value="En stock">En stock</option>
+                        <option value="Pocas unidades">Pocas unidades</option>
+                        <option value="Bajo pedido">Bajo pedido</option>
+                        <option value="Agotado">Agotado</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Precio ({draftConfig.currency}) *</label>
+                      <input
+                        type="number"
+                        required
+                        value={editingProduct.price}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Precio Anterior (Oferta)</label>
+                      <input
+                        type="number"
+                        value={editingProduct.oldPrice || ''}
+                        onChange={(e) =>
+                          setEditingProduct({
+                            ...editingProduct,
+                            oldPrice: e.target.value ? Number(e.target.value) : null
+                          })
+                        }
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                  </div>
 
-        init();
-    </script>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Notas Olfativas</label>
+                    <textarea
+                      rows={2}
+                      value={editingProduct.notes || ''}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, notes: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Descripción</label>
+                    <textarea
+                      rows={2}
+                      value={editingProduct.description || ''}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">URL de Imagen o Subir Foto</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={editingProduct.image || ''}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, image: e.target.value })}
+                        className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 cursor-pointer">
+                        <UploadIcon className="w-4 h-4" />
+                        <span>Subir</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleImageFileUpload(e.target.files?.[0], (b64) =>
+                              setEditingProduct({ ...editingProduct, image: b64 })
+                            )
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <label className="flex items-center gap-2 pt-1 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(editingProduct.featured)}
+                      onChange={(e) => setEditingProduct({ ...editingProduct, featured: e.target.checked })}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm font-semibold">Fragancia Destacada (Top)</span>
+                  </label>
+
+                  <div className="flex justify-end gap-3 pt-4 border-t">
+                    <button
+                      type="button"
+                      onClick={() => setEditingProduct(null)}
+                      className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-6 py-2.5 rounded-xl text-sm font-bold text-white"
+                      style={{ backgroundColor: accent }}
+                    >
+                      Guardar Perfume
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
 </body>
 </html>

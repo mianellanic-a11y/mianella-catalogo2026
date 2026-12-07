@@ -29,7 +29,7 @@
     const { useState, useEffect, useMemo, useRef } = React;
 
     // ========================================================================
-    // 1. ICONOS SVG INTEGRADOS (SIN DEPENDENCIAS EXTERNAS FRÁGILES)
+    // 1. ICONOS SVG INTEGRADOS
     // ========================================================================
     const Icon = ({ children, className = "w-4 h-4", ...props }) => (
       <svg
@@ -68,9 +68,6 @@
     const Edit3Icon = (p) => (
       <Icon {...p}><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></Icon>
     );
-    const CopyIcon = (p) => (
-      <Icon {...p}><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></Icon>
-    );
     const ArrowUpIcon = (p) => (
       <Icon {...p}><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></Icon>
     );
@@ -79,9 +76,6 @@
     );
     const LockIcon = (p) => (
       <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></Icon>
-    );
-    const UnlockIcon = (p) => (
-      <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></Icon>
     );
     const CheckIcon = (p) => (
       <Icon {...p}><path d="M20 6 9 17l-5-5" /></Icon>
@@ -134,29 +128,20 @@
     const StarIcon = ({ filled = false, ...p }) => (
       <Icon {...p} fill={filled ? "currentColor" : "none"}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></Icon>
     );
-    const ChevronRightIcon = (p) => (
-      <Icon {...p}><path d="m9 18 6-6-6-6" /></Icon>
-    );
     const ImageIcon = (p) => (
       <Icon {...p}><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></Icon>
-    );
-    const SaveIcon = (p) => (
-      <Icon {...p}><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></Icon>
     );
     const RotateCcwIcon = (p) => (
       <Icon {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></Icon>
     );
-    const ExternalLinkIcon = (p) => (
-      <Icon {...p}><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></Icon>
-    );
 
     // ========================================================================
-    // 2. DATOS COMPLETOS DEL CATÁLOGO MIANELLA PERFUMERÍA
+    // 2. DATOS DEL CATÁLOGO MIANELLA PERFUMERÍA
     // ========================================================================
     const DEFAULT_OWNER_EMAIL = 'mianellanic@gmail.com';
     const DEFAULT_OWNER_PASSCODE = 'Mianella2026';
-    const LOCAL_CONFIG_KEY = 'mianella_catalog_config_v1';
-    const LOCAL_PRODUCTS_KEY = 'mianella_catalog_products_v1';
+    const LOCAL_CONFIG_KEY = 'mianella_catalog_config_v2';
+    const LOCAL_PRODUCTS_KEY = 'mianella_catalog_products_v2';
     const LOCAL_SESSION_OWNER_KEY = 'mianella_owner_session_v1';
 
     const INITIAL_BACKUP_DATA = {
@@ -333,1487 +318,919 @@
           image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.78739.avif",
           brand: "Valentino",
           size: "100 ml PARFUM"
-        },
-        {
-          id: "perf-1796538688103",
-          brand: "Azzaro",
-          name: "The Most Wanted",
-          category: "Diseñador",
-          gender: "Caballero",
-          oldPrice: null,
-          price: 4440,
-          sortOrder: 6,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.73664.avif",
-          featured: false,
-          stock: "En stock",
-          size: "100 ml PARFUM",
-          description: "Calidez ardiente, seducción intensa y dulzura adictiva, como entrar a un club exclusivo de noche.",
-          notes: "Jengibre rojo, Notas amaderadas, Vainilla Bourbon"
-        },
-        {
-          id: "perf-1796538252042",
-          oldPrice: null,
-          category: "Diseñador",
-          sortOrder: 7,
-          notes: "Bergamota, pimienta de Sichuan, lavanda, anís estrellado, nuez moscada, ambroxan y vainilla",
-          size: "100 ml EDP",
-          description: "Frescura intensa, cruda y especiada con un fondo cálido y envolvente, como aire fresco del desierto.",
-          stock: "En stock",
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.48100.avif",
-          featured: false,
-          price: 6660,
-          gender: "Caballero",
-          name: "Sauvage",
-          brand: "Dior"
-        },
-        {
-          id: "perf-1796537954629",
-          featured: false,
-          price: 5735,
-          description: "Moderno, dulce y energético, como salir de una ducha fría.",
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.50757.avif",
-          brand: "Yves Saint Laurent",
-          size: "100 ml EDP",
-          category: "Diseñador",
-          oldPrice: null,
-          name: "Y",
-          gender: "Caballero",
-          notes: "Manzana, jengibre, bergamota, salvia, bayas de enebro, geranio, Amberwood, haba tonka, cedro, vetiver y incienso de olíbano",
-          sortOrder: 8,
-          stock: "En stock"
-        },
-        {
-          id: "perf-1796537362244",
-          brand: "Valentino",
-          name: "Valentino Uomo Born In Roma Intense",
-          price: 5735,
-          category: "Diseñador",
-          oldPrice: null,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.78740.avif",
-          gender: "Caballero",
-          stock: "En stock",
-          featured: false,
-          description: "Huele a una mezcla adictiva entre dulzura cálida y oscuridad elegante, con una vibra nocturna y seductora.",
-          size: "100 ml EDP",
-          sortOrder: 9,
-          notes: "Vainilla, lavanda y vetiver"
-        },
-        {
-          id: "perf-1796535295299",
-          oldPrice: null,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52802.avif",
-          category: "Diseñador",
-          description: "Cálido, dulce y muy envolvente: una mezcla entre sensualidad moderna, comodidad adictiva y un toque especiado que se siente íntimo y acogedor.",
-          price: 4810,
-          size: "100 ml EDP",
-          brand: "Giorgio Armani",
-          notes: "Pimienta rosa, enebro, violeta, tófe, canela, lavanda, salvia, vainilla, ámbar, haba tonka y gamuza.",
-          featured: false,
-          sortOrder: 10,
-          stock: "Bajo pedido",
-          gender: "Caballero",
-          name: "Stronger With You Intensely"
-        },
-        {
-          id: "perf-1796534481892",
-          oldPrice: null,
-          category: "Diseñador",
-          name: "Ultra Male",
-          stock: "Bajo pedido",
-          notes: "Pera, lavanda, menta, bergamota, limón, canela, salvia clara, alcaráfico, vainilla negra, ámbar, pachulí y cedro",
-          sortOrder: 11,
-          brand: "Jean Paul Gaultier",
-          featured: false,
-          description: "Un dulce explosivo y nocturno: muy goloso, muy intenso y con una vibra juvenil, fiestera y provocadora que llena el ambiente sin pedir permiso.",
-          price: 4995,
-          gender: "Caballero",
-          size: "125 ml EDP",
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.30947.2x.avif"
-        },
-        {
-          id: "perf-1796534148573",
-          featured: false,
-          sortOrder: 12,
-          stock: "Bajo pedido",
-          size: "125 ml EDP",
-          notes: "Lavanda, menta, vainilla, benzoí, miel, haba tonka y tabaco",
-          oldPrice: null,
-          brand: "Jean Paul Gaultier",
-          category: "Diseñador",
-          name: "Le Male Elixir",
-          price: 4995,
-          gender: "Caballero",
-          description: "Es cálido, dulce y muy seductor: una mezcla entre frescura inicial y una profundidad cremosa y adictiva que se vuelve cada vez más intensa en la piel.",
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.81642.2x.avif"
-        },
-        {
-          id: "perf-1796533817118",
-          sortOrder: 13,
-          stock: "Bajo pedido",
-          featured: false,
-          notes: "Verdes, acuosas, menta y jengibre",
-          size: "125 ml EDP",
-          gender: "Caballero",
-          brand: "Jean Paul Gaultier",
-          name: "Le Beau Paradise Garden",
-          category: "Diseñador",
-          price: 4995,
-          oldPrice: null,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.88836.2x.avif",
-          description: "Un paraíso verde y tropical: fresco, acuático y luminoso al inicio, que luego se vuelve más cálido, dulce y envolvente."
-        },
-        {
-          id: "perf-1796533665887",
-          name: "Le Male Le Parfum",
-          price: 4995,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.61856.2x.avif",
-          brand: "Jean Paul Gaultier",
-          description: "Aroma oscuro, elegante y seductor, con una vibra cálida y masculina que se siente profunda, limpia y muy sofisticada.",
-          featured: false,
-          notes: "Cardamomo, lavanda, iris, vainilla y oriental",
-          sortOrder: 14,
-          size: "125 ml EDP",
-          oldPrice: null,
-          stock: "Bajo pedido",
-          category: "Diseñador",
-          gender: "Caballero"
-        },
-        {
-          id: "perf-1796533380847",
-          name: "Le Beau Le Parfum",
-          stock: "Bajo pedido",
-          oldPrice: null,
-          category: "Diseñador",
-          notes: "Dulce, Coco, Ámbar, Vainilla, Tropical, Frutado, Iris",
-          brand: "Jean Paul Gaultier",
-          price: 4995,
-          gender: "Caballero",
-          featured: false,
-          size: "125 ml EDP",
-          description: "Un cóctel seductor y tropical, como si combinaras algo cremoso, dulce y exótico con un toque oscuro y cálido que se queda pegado a la piel.",
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.72158.2x.avif",
-          sortOrder: 15
-        },
-        {
-          id: "demo-1",
-          price: 3700,
-          image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52180.avif",
-          brand: "Versace",
-          featured: false,
-          size: "100 ml EDP",
-          gender: "Caballero",
-          name: "Eros Flame",
-          notes: "Mandarina, pimienta de Madagascar, limón, Chinotto, romero, geranio, rosa y Pepperwood, vainilla, haba tonka, sándalo, cedro de Texas, pachulí y musgo de roble.",
-          sortOrder: 16,
-          oldPrice: null,
-          category: "Diseñador",
-          stock: "Bajo pedido",
-          description: "Intensidad emocional pura: una mezcla entre frescura que despierta y un calor que envuelve, como si el aroma pasara de chispa a fuego en cuestión de segundos."
         }
       ]
     };
 
     // ========================================================================
-    // 3. UTILIDADES Y FORMATEADORES
+    // 3. UTILIDADES
     // ========================================================================
-    function readLocalStore() {
-      try {
-        const rawCfg = window.localStorage.getItem(LOCAL_CONFIG_KEY);
-        const rawProds = window.localStorage.getItem(LOCAL_PRODUCTS_KEY);
-        const cfg = rawCfg ? JSON.parse(rawCfg) : null;
-        const prods = rawProds ? JSON.parse(rawProds) : null;
-        return {
-          config: cfg
-            ? {
-                ...INITIAL_BACKUP_DATA.storeConfig,
-                ...cfg,
-                texts: { ...INITIAL_BACKUP_DATA.storeConfig.texts, ...(cfg.texts || {}) },
-                design: {
-                  ...INITIAL_BACKUP_DATA.storeConfig.design,
-                  ...(cfg.design || {}),
-                  colors: {
-                    ...INITIAL_BACKUP_DATA.storeConfig.design.colors,
-                    ...(cfg.design?.colors || {})
-                  }
-                }
-              }
-            : null,
-          products: Array.isArray(prods) && prods.length > 0 ? prods : null
-        };
-      } catch {
-        return { config: null, products: null };
+    const FONT_PAIRINGS = {
+      boutique: {
+        name: "Boutique Clásica",
+        display: "'Playfair Display', Georgia, serif",
+        body: "'Plus Jakarta Sans', system-ui, sans-serif",
+        googleUrl: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      },
+      modern: {
+        name: "Moderna Editorial",
+        display: "'Cormorant Garamond', Georgia, serif",
+        body: "'Inter', system-ui, sans-serif",
+        googleUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      },
+      minimal: {
+        name: "Limpia Minimal",
+        display: "'Plus Jakarta Sans', system-ui, sans-serif",
+        body: "'Plus Jakarta Sans', system-ui, sans-serif",
+        googleUrl: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       }
-    }
+    };
 
-    function writeLocalStore(config, products) {
-      try {
-        if (config) window.localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
-        if (products) window.localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
-      } catch {}
-    }
+    const formatMoney = (amount, config) => {
+      const num = Number(amount || 0).toLocaleString("es-NI");
+      const sym = config?.currency || "C$";
+      return config?.currencyPos === "after" ? `${num} ${sym}` : `${sym}${num}`;
+    };
 
-    function formatPrice(amount, currency = "C$", pos = "before") {
-      const num = Number(amount || 0).toLocaleString('es-NI', {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2
-      });
-      return pos === "after" ? `${num} ${currency}` : `${currency}${num}`;
-    }
-
-    function getStockBadgeStyle(stock, texts) {
+    const getStockLabel = (stock, texts) => {
       switch (stock) {
-        case 'En stock':
-          return {
-            label: texts.stockAvailable || 'En stock',
-            bg: 'bg-emerald-500/15',
-            text: 'text-emerald-700',
-            dot: 'bg-emerald-500',
-            border: 'border-emerald-200'
-          };
-        case 'Pocas unidades':
-          return {
-            label: texts.stockLow || 'Pocas unidades',
-            bg: 'bg-amber-500/15',
-            text: 'text-amber-700',
-            dot: 'bg-amber-500',
-            border: 'border-amber-200'
-          };
-        case 'Bajo pedido':
-          return {
-            label: texts.stockOrder || 'Bajo pedido',
-            bg: 'bg-indigo-500/15',
-            text: 'text-indigo-700',
-            dot: 'bg-indigo-500',
-            border: 'border-indigo-200'
-          };
-        case 'Agotado':
+        case "En stock":
+        case "Disponible":
+          return texts?.stockAvailable || "En stock";
+        case "Pocas unidades":
+          return texts?.stockLow || "Pocas unidades";
+        case "Bajo pedido":
+          return texts?.stockOrder || "Bajo pedido";
+        case "Agotado":
+          return texts?.stockOut || "Agotado";
         default:
-          return {
-            label: texts.stockOut || 'Agotado',
-            bg: 'bg-rose-500/15',
-            text: 'text-rose-700',
-            dot: 'bg-rose-500',
-            border: 'border-rose-200'
-          };
+          return stock || "En stock";
       }
-    }
+    };
 
-    function getFontClasses(fontPair) {
-      switch (fontPair) {
-        case 'modern':
-          return { heading: 'font-sans tracking-tight', body: 'font-sans' };
-        case 'editorial':
-          return { heading: 'font-serif tracking-normal', body: 'font-serif' };
-        case 'boutique':
+    const getStockBadgeClass = (stock) => {
+      switch (stock) {
+        case "En stock":
+        case "Disponible":
+          return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Pocas unidades":
+          return "bg-amber-50 text-amber-700 border-amber-200";
+        case "Bajo pedido":
+          return "bg-purple-50 text-purple-700 border-purple-200";
+        case "Agotado":
+          return "bg-rose-50 text-rose-700 border-rose-200";
         default:
-          return { heading: 'font-serif tracking-wide', body: 'font-sans' };
+          return "bg-slate-50 text-slate-700 border-slate-200";
       }
-    }
+    };
+
+    const safeParseJSON = (raw, fallback) => {
+      try {
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    };
 
     // ========================================================================
-    // 4. COMPONENTE PRINCIPAL
+    // 4. COMPONENTE PRINCIPAL DE LA TIENDA
     // ========================================================================
     function App() {
-      const localInitial = useMemo(() => readLocalStore(), []);
-      const [storeConfig, setStoreConfig] = useState(
-        () => localInitial.config || INITIAL_BACKUP_DATA.storeConfig
-      );
-      const [products, setProducts] = useState(() => {
-        const base = localInitial.products || INITIAL_BACKUP_DATA.products;
-        return [...base].sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      const [config, setConfig] = useState(() => {
+        const saved = safeParseJSON(localStorage.getItem(LOCAL_CONFIG_KEY), null);
+        return saved ? {
+          ...INITIAL_BACKUP_DATA.storeConfig,
+          ...saved,
+          texts: { ...INITIAL_BACKUP_DATA.storeConfig.texts, ...(saved.texts || {}) },
+          design: {
+            ...INITIAL_BACKUP_DATA.storeConfig.design,
+            ...(saved.design || {}),
+            colors: {
+              ...INITIAL_BACKUP_DATA.storeConfig.design.colors,
+              ...((saved.design && saved.design.colors) || {})
+            }
+          }
+        } : INITIAL_BACKUP_DATA.storeConfig;
       });
 
-      const [searchQuery, setSearchQuery] = useState('');
-      const [selectedCategory, setSelectedCategory] = useState('Todas');
-      const [selectedGender, setSelectedGender] = useState('Todos');
-      const [onlyAvailable, setOnlyAvailable] = useState(false);
-      const [onlyFeatured, setOnlyFeatured] = useState(false);
-
-      const [detailPerfume, setDetailPerfume] = useState(null);
-      const [detailQty, setDetailQty] = useState(1);
+      const [products, setProducts] = useState(() => {
+        const saved = safeParseJSON(localStorage.getItem(LOCAL_PRODUCTS_KEY), null);
+        return Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_BACKUP_DATA.products;
+      });
 
       const [cart, setCart] = useState([]);
       const [isCartOpen, setIsCartOpen] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [modalQty, setModalQty] = useState(1);
 
-      const [isOwnerModalOpen, setIsOwnerModalOpen] = useState(false);
-      const [isAdminMode, setIsAdminMode] = useState(false);
-      const [adminTab, setAdminTab] = useState('perfumes');
-      const [loginEmail, setLoginEmail] = useState('mianellanic@gmail.com');
-      const [loginPassword, setLoginPassword] = useState('');
-      const [isOwner, setIsOwner] = useState(() => {
-        try {
-          return window.sessionStorage.getItem(LOCAL_SESSION_OWNER_KEY) === 'true';
-        } catch {
-          return false;
-        }
+      const [searchQuery, setSearchQuery] = useState("");
+      const [selectedCategory, setSelectedCategory] = useState("Todas");
+      const [selectedGender, setSelectedGender] = useState("Todos");
+      const [onlyFeatured, setOnlyFeatured] = useState(false);
+
+      const [isOwnerAuthenticated, setIsOwnerAuthenticated] = useState(() => {
+        return localStorage.getItem(LOCAL_SESSION_OWNER_KEY) === "true";
       });
-      const [authError, setAuthError] = useState('');
+      const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+      const [loginEmail, setLoginEmail] = useState("");
+      const [loginPass, setLoginPass] = useState("");
+      const [loginError, setLoginError] = useState("");
 
-      const [toast, setToast] = useState(null);
-      const [confirmDialog, setConfirmDialog] = useState(null);
+      const [isOwnerPanelOpen, setIsOwnerPanelOpen] = useState(false);
+      const [activeTab, setActiveTab] = useState("products");
+      const [toastMsg, setToastMsg] = useState("");
 
-      const catalogRef = useRef(null);
-
-      const showToast = (message, type = 'success') => {
-        setToast({ message, type, id: Date.now() });
-        setTimeout(() => {
-          setToast((prev) => (prev && Date.now() - prev.id >= 2900 ? null : prev));
-        }, 3200);
-      };
+      const [editingProduct, setEditingProduct] = useState(null);
+      const [newCategoryName, setNewCategoryName] = useState("");
+      const importInputRef = useRef(null);
+      const logoInputRef = useRef(null);
+      const productImgInputRef = useRef(null);
 
       useEffect(() => {
-        writeLocalStore(storeConfig, products);
-      }, [storeConfig, products]);
+        try {
+          localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
+        } catch (e) {
+          console.warn("No se pudo guardar config en localStorage", e);
+        }
+      }, [config]);
 
-      const saveStoreConfig = (updatedConfig) => {
-        setStoreConfig(updatedConfig);
-        writeLocalStore(updatedConfig, products);
-        showToast('Cambios guardados en el catálogo');
+      useEffect(() => {
+        try {
+          localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+        } catch (e) {
+          console.warn("No se pudo guardar productos en localStorage", e);
+        }
+      }, [products]);
+
+      useEffect(() => {
+        const fontKey = config?.design?.fontPair || "boutique";
+        const pair = FONT_PAIRINGS[fontKey] || FONT_PAIRINGS.boutique;
+        let link = document.getElementById("mianella-google-font");
+        if (!link) {
+          link = document.createElement("link");
+          link.id = "mianella-google-font";
+          link.rel = "stylesheet";
+          document.head.appendChild(link);
+        }
+        link.href = pair.googleUrl;
+      }, [config?.design?.fontPair]);
+
+      const notify = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => {
+          setToastMsg((prev) => (prev === msg ? "" : prev));
+        }, 2800);
       };
 
-      const saveProduct = (productData, isNew = false) => {
-        const id = productData.id || `perf-${Date.now()}`;
-        const payload = {
-          ...productData,
-          id,
-          price: Number(productData.price) || 0,
-          oldPrice: productData.oldPrice ? Number(productData.oldPrice) : null,
-          sortOrder: isNew ? products.length : (productData.sortOrder ?? 0)
-        };
-        const next = isNew
-          ? [...products, payload]
-          : products.map((p) => (p.id === id ? payload : p));
-        next.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-        setProducts(next);
-        writeLocalStore(storeConfig, next);
-        showToast(isNew ? 'Perfume agregado' : 'Perfume actualizado');
-      };
+      const texts = config.texts || INITIAL_BACKUP_DATA.storeConfig.texts;
+      const colors = config.design?.colors || INITIAL_BACKUP_DATA.storeConfig.design.colors;
+      const fontPair = FONT_PAIRINGS[config.design?.fontPair] || FONT_PAIRINGS.boutique;
+      const fontScale = Number(config.design?.fontScale || 1);
+      const borderRadius = config.design?.borderRadius || "26px";
+      const gridCols = Number(config.design?.gridCols || 4);
 
-      const deleteProduct = (productId) => {
-        const next = products.filter((p) => p.id !== productId);
-        setProducts(next);
-        writeLocalStore(storeConfig, next);
-        showToast('Perfume eliminado');
-      };
-
-      const reorderProducts = (newList) => {
-        const normalized = newList.map((item, idx) => ({ ...item, sortOrder: idx }));
-        setProducts(normalized);
-        writeLocalStore(storeConfig, normalized);
-        showToast('Orden actualizado');
-      };
-
-      const restoreBackup = (backupJson) => {
-        const mergedConfig = {
-          ...INITIAL_BACKUP_DATA.storeConfig,
-          ...(backupJson.storeConfig || {})
-        };
-        const restoredProducts = (backupJson.products || []).map((prod, idx) => ({
-          ...prod,
-          id: prod.id || `perf-${Date.now()}-${idx}`,
-          sortOrder: typeof prod.sortOrder === 'number' ? prod.sortOrder : idx
-        }));
-        setStoreConfig(mergedConfig);
-        setProducts(restoredProducts);
-        writeLocalStore(mergedConfig, restoredProducts);
-        showToast('Respaldo JSON restaurado correctamente');
-      };
+      const categoriesList = useMemo(() => {
+        const base = Array.isArray(config.categories) && config.categories.length > 0
+          ? config.categories
+          : INITIAL_BACKUP_DATA.storeConfig.categories;
+        return ["Todas", ...base];
+      }, [config.categories]);
 
       const filteredProducts = useMemo(() => {
-        return products.filter((p) => {
-          if (selectedCategory !== 'Todas' && p.category !== selectedCategory) return false;
-          if (selectedGender !== 'Todos' && p.gender !== selectedGender) return false;
-          if (onlyAvailable && p.stock === 'Agotado') return false;
-          if (onlyFeatured && !p.featured) return false;
-          if (searchQuery.trim() !== '') {
-            const q = searchQuery.toLowerCase();
-            const matchName = (p.name || '').toLowerCase().includes(q);
-            const matchBrand = (p.brand || '').toLowerCase().includes(q);
-            const matchNotes = (p.notes || '').toLowerCase().includes(q);
-            const matchDesc = (p.description || '').toLowerCase().includes(q);
-            if (!matchName && !matchBrand && !matchNotes && !matchDesc) return false;
-          }
-          return true;
-        });
-      }, [products, selectedCategory, selectedGender, onlyAvailable, onlyFeatured, searchQuery]);
+        return [...products]
+          .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999))
+          .filter((item) => {
+            if (onlyFeatured && !item.featured) return false;
+            if (selectedCategory !== "Todas" && item.category !== selectedCategory) return false;
+            if (selectedGender !== "Todos" && item.gender !== selectedGender) return false;
+            const q = searchQuery.trim().toLowerCase();
+            if (!q) return true;
+            const haystack = [
+              item.name,
+              item.brand,
+              item.category,
+              item.gender,
+              item.size,
+              item.notes,
+              item.description
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            return haystack.includes(q);
+          });
+      }, [products, searchQuery, selectedCategory, selectedGender, onlyFeatured]);
 
-      const addToCart = (perfume, qty = 1) => {
+      const addToCart = (product, qty = 1) => {
         setCart((prev) => {
-          const existing = prev.find((item) => item.id === perfume.id);
+          const existing = prev.find((i) => i.id === product.id);
           if (existing) {
-            return prev.map((item) =>
-              item.id === perfume.id ? { ...item, qty: item.qty + qty } : item
+            return prev.map((i) =>
+              i.id === product.id ? { ...i, qty: i.qty + qty } : i
             );
           }
-          return [...prev, { ...perfume, qty }];
+          return [...prev, { ...product, qty }];
         });
-        showToast(`"${perfume.name}" agregado a tu cotización`);
+        notify(`Agregado: ${product.name}`);
       };
 
       const updateCartQty = (id, delta) => {
         setCart((prev) =>
           prev
-            .map((item) => (item.id === id ? { ...item, qty: Math.max(0, item.qty + delta) } : item))
-            .filter((item) => item.qty > 0)
+            .map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i))
+            .filter((i) => i.qty > 0)
         );
       };
 
-      const cartTotalCount = useMemo(() => cart.reduce((acc, item) => acc + item.qty, 0), [cart]);
-      const cartTotalAmount = useMemo(
-        () => cart.reduce((acc, item) => acc + Number(item.price || 0) * item.qty, 0),
-        [cart]
-      );
-
-      const sendSinglePerfumeWhatsApp = (perfume, qty = 1) => {
-        const storeName = storeConfig.brandName || storeConfig.texts.footerTitle || 'Mianella Perfumería';
-        const totalStr = formatPrice(Number(perfume.price || 0) * qty, storeConfig.currency, storeConfig.currencyPos);
-        const template =
-          storeConfig.whatsappTemplate ||
-          'Hola *{tienda}*, me interesa pedir:\n• {cantidad}x {perfume} ({marca} - {tamano})\nTotal: {precio}';
-
-        const message = template
-          .replace(/\{tienda\}/g, storeName)
-          .replace(/\{cantidad\}/g, String(qty))
-          .replace(/\{perfume\}/g, perfume.name || '')
-          .replace(/\{marca\}/g, perfume.brand || '')
-          .replace(/\{tamano\}/g, perfume.size || '')
-          .replace(/\{precio\}/g, totalStr);
-
-        const phone = (storeConfig.whatsapp || '50587010697').replace(/\D/g, '');
-        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      const removeFromCart = (id) => {
+        setCart((prev) => prev.filter((i) => i.id !== id));
       };
 
-      const sendCartWhatsApp = () => {
-        if (cart.length === 0) return;
-        const storeName = storeConfig.brandName || storeConfig.texts.footerTitle || 'Mianella Perfumería';
-        const lines = cart.map((item) => {
-          const sub = formatPrice(Number(item.price || 0) * item.qty, storeConfig.currency, storeConfig.currencyPos);
-          return `• ${item.qty}x ${item.name} (${item.brand} - ${item.size}) — ${sub}`;
-        });
-        const totalFormatted = formatPrice(cartTotalAmount, storeConfig.currency, storeConfig.currencyPos);
-        const fullMsg = `Hola *${storeName}*, me interesa pedir / cotizar:\n\n${lines.join('\n')}\n\n*Total estimado: ${totalFormatted}*`;
-        const phone = (storeConfig.whatsapp || '50587010697').replace(/\D/g, '');
-        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener,noreferrer');
+      const cartTotal = useMemo(() => {
+        return cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
+      }, [cart]);
+
+      const cartCount = useMemo(() => {
+        return cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+      }, [cart]);
+
+      const buildWhatsAppLink = (itemsList, totalAmount) => {
+        const phone = (config.whatsapp || "50587010697").replace(/\D/g, "");
+        const storeName = config.brandName || texts.footerTitle || "Mianella";
+        const template = config.whatsappTemplate || INITIAL_BACKUP_DATA.storeConfig.whatsappTemplate;
+
+        const lines = itemsList
+          .map((item) => {
+            const lineTotal = formatMoney(Number(item.price || 0) * Number(item.qty || 1), config);
+            return template
+              .replace("{tienda}", storeName)
+              .replace("{cantidad}", item.qty)
+              .replace("{perfume}", item.name)
+              .replace("{marca}", item.brand || "")
+              .replace("{tamano}", item.size || "")
+              .replace("{precio}", lineTotal);
+          })
+          .join("\n\n");
+
+        const finalText = `${lines}\n\nTotal estimado: ${formatMoney(totalAmount, config)}`;
+        return `https://wa.me/${phone}?text=${encodeURIComponent(finalText)}`;
       };
 
       const handleOwnerLogin = (e) => {
         e.preventDefault();
-        setAuthError('');
-        const cleanEmail = loginEmail.toLowerCase().trim();
-        const allowedEmail = (storeConfig.ownerEmail || DEFAULT_OWNER_EMAIL).toLowerCase().trim();
-        const expectedPass = storeConfig.ownerPasscode || DEFAULT_OWNER_PASSCODE;
-
-        if (cleanEmail !== allowedEmail) {
-          setAuthError(`Acceso restringido. Solo el correo propietario (${allowedEmail}) está autorizado.`);
-          return;
+        const validEmail = (config.ownerEmail || DEFAULT_OWNER_EMAIL).trim().toLowerCase();
+        const validPass = config.ownerPasscode || DEFAULT_OWNER_PASSCODE;
+        if (loginEmail.trim().toLowerCase() === validEmail && loginPass === validPass) {
+          setIsOwnerAuthenticated(true);
+          localStorage.setItem(LOCAL_SESSION_OWNER_KEY, "true");
+          setIsLoginModalOpen(false);
+          setLoginError("");
+          setLoginEmail("");
+          setLoginPass("");
+          setIsOwnerPanelOpen(true);
+          notify("Bienvenida al panel de Propietario");
+        } else {
+          setLoginError("Correo o clave incorrectos.");
         }
-        if (loginPassword.trim() !== expectedPass) {
-          setAuthError('Contraseña incorrecta. Verifica tu clave maestra de propietario.');
-          return;
-        }
-
-        try {
-          window.sessionStorage.setItem(LOCAL_SESSION_OWNER_KEY, 'true');
-        } catch {}
-        setIsOwner(true);
-        setIsOwnerModalOpen(false);
-        setIsAdminMode(true);
-        showToast('Bienvenido al Panel del Propietario');
       };
 
       const handleOwnerLogout = () => {
-        try {
-          window.sessionStorage.removeItem(LOCAL_SESSION_OWNER_KEY);
-        } catch {}
-        setIsOwner(false);
-        setIsAdminMode(false);
-        showToast('Sesión cerrada');
+        setIsOwnerAuthenticated(false);
+        localStorage.removeItem(LOCAL_SESSION_OWNER_KEY);
+        setIsOwnerPanelOpen(false);
+        notify("Sesión de propietario cerrada");
       };
 
-      const colors = storeConfig.design?.colors || INITIAL_BACKUP_DATA.storeConfig.design.colors;
-      const texts = storeConfig.texts || INITIAL_BACKUP_DATA.storeConfig.texts;
-      const design = storeConfig.design || INITIAL_BACKUP_DATA.storeConfig.design;
-      const fontClasses = getFontClasses(design.fontPair);
+      const handleExportJSON = () => {
+        const payload = {
+          storeConfig: config,
+          products
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `respaldo-mianella-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        notify("Respaldo JSON descargado");
+      };
 
-      const gridColsClass = useMemo(() => {
-        switch (Number(design.gridCols)) {
-          case 2:
-            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-2';
-          case 3:
-            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
-          case 4:
-          default:
-            return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
-        }
-      }, [design.gridCols]);
+      const handleImportJSON = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (data.storeConfig) {
+              setConfig((prev) => ({
+                ...prev,
+                ...data.storeConfig,
+                texts: { ...prev.texts, ...(data.storeConfig.texts || {}) },
+                design: {
+                  ...prev.design,
+                  ...(data.storeConfig.design || {}),
+                  colors: {
+                    ...prev.design.colors,
+                    ...((data.storeConfig.design && data.storeConfig.design.colors) || {})
+                  }
+                }
+              }));
+            }
+            if (Array.isArray(data.products)) {
+              setProducts(data.products);
+            }
+            notify("Respaldo importado con éxito");
+          } catch {
+            notify("El archivo JSON no es válido");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      };
+
+      const handleResetFactory = () => {
+        if (!confirm("¿Restaurar catálogo y ajustes a la versión inicial guardada en el código?")) return;
+        localStorage.removeItem(LOCAL_CONFIG_KEY);
+        localStorage.removeItem(LOCAL_PRODUCTS_KEY);
+        setConfig(INITIAL_BACKUP_DATA.storeConfig);
+        setProducts(INITIAL_BACKUP_DATA.products);
+        notify("Catálogo restaurado a versión inicial");
+      };
+
+      const handleSaveProduct = (e) => {
+        e.preventDefault();
+        if (!editingProduct || !editingProduct.name?.trim()) return;
+        const normalized = {
+          ...editingProduct,
+          price: Number(editingProduct.price || 0),
+          oldPrice: editingProduct.oldPrice === "" || editingProduct.oldPrice == null ? null : Number(editingProduct.oldPrice),
+          sortOrder: Number(editingProduct.sortOrder ?? products.length)
+        };
+        setProducts((prev) => {
+          const exists = prev.some((p) => p.id === normalized.id);
+          if (exists) {
+            return prev.map((p) => (p.id === normalized.id ? normalized : p));
+          }
+          return [...prev, { ...normalized, id: `perf-${Date.now()}` }];
+        });
+        setEditingProduct(null);
+        notify("Fragancia guardada");
+      };
+
+      const handleDeleteProduct = (id) => {
+        if (!confirm("¿Eliminar esta fragancia del catálogo?")) return;
+        setProducts((prev) => prev.filter((p) => p.id !== id));
+        notify("Fragancia eliminada");
+      };
+
+      const moveProductOrder = (index, direction) => {
+        const sorted = [...products].sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+        const targetIndex = index + direction;
+        if (targetIndex < 0 || targetIndex >= sorted.length) return;
+        const temp = sorted[index];
+        sorted[index] = sorted[targetIndex];
+        sorted[targetIndex] = temp;
+        const reindexed = sorted.map((item, idx) => ({ ...item, sortOrder: idx }));
+        setProducts(reindexed);
+      };
+
+      const handleLogoFile = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          setConfig((prev) => ({ ...prev, logo: ev.target.result }));
+          notify("Logo actualizado");
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const handleProductImageFile = (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !editingProduct) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          setEditingProduct((prev) => ({ ...prev, image: ev.target.result }));
+          notify("Imagen cargada");
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const gridClassMap = {
+        2: "grid-cols-1 sm:grid-cols-2",
+        3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+        4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      };
 
       return (
         <div
-          className={`min-h-screen flex flex-col transition-colors duration-300 ${fontClasses.body}`}
           style={{
             backgroundColor: colors.bgMain,
             color: colors.textPrimary,
-            fontSize: `${(design.fontScale || 1) * 16}px`
+            fontFamily: fontPair.body,
+            fontSize: `${16 * fontScale}px`
           }}
+          className="min-h-screen flex flex-col"
         >
-          {toast && (
-            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100]">
-              <div
-                className="flex items-center gap-2.5 px-5 py-3 rounded-full shadow-2xl text-sm font-medium text-white border border-white/20 backdrop-blur-md"
-                style={{ backgroundColor: toast.type === 'error' ? '#be123c' : colors.accent }}
-              >
-                {toast.type === 'error' ? <AlertCircleIcon className="w-4 h-4" /> : <CheckIcon className="w-4 h-4" />}
-                <span>{toast.message}</span>
-              </div>
+          {/* Aviso flotante */}
+          {toastMsg && (
+            <div className="fixed bottom-5 right-5 z-[90] bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 animate-fadeIn">
+              <CheckIcon className="w-4 h-4 text-emerald-400" />
+              <span>{toastMsg}</span>
             </div>
           )}
 
-          {confirmDialog && (
-            <div className="fixed inset-0 z-[90] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-purple-100">
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{confirmDialog.title}</h3>
-                <p className="text-sm text-gray-600 mb-6">{confirmDialog.message}</p>
-                <div className="flex justify-end gap-3">
-                  <button
-                    onClick={() => setConfirmDialog(null)}
-                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition"
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    onClick={() => {
-                      confirmDialog.onConfirm();
-                      setConfirmDialog(null);
-                    }}
-                    className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-md"
-                  >
-                    Confirmar
-                  </button>
-                </div>
-              </div>
+          {/* Barra superior promocional */}
+          {config.design?.showPromo !== false && texts.promoText && (
+            <div
+              style={{ backgroundColor: colors.promoBg, color: colors.promoText }}
+              className="text-center py-2 px-4 text-xs sm:text-sm font-semibold tracking-wider uppercase"
+            >
+              {texts.promoText}
             </div>
           )}
 
-          {isOwner && (
-            <div className="sticky top-0 z-50 bg-gray-950 text-white px-4 py-2.5 shadow-lg border-b border-purple-500/30">
-              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-600/30 border border-purple-400/40 text-purple-200 font-semibold">
-                    <ShieldCheckIcon className="w-3.5 h-3.5 text-purple-300" />
-                    Propietario: {storeConfig.ownerEmail || DEFAULT_OWNER_EMAIL}
+          {/* Encabezado */}
+          <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-purple-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+              <a href="#" className="flex items-center gap-2.5 min-w-0">
+                {config.logo ? (
+                  <img
+                    src={config.logo}
+                    alt={config.brandName || "Mianella"}
+                    className="h-10 w-10 rounded-full object-cover border border-purple-200 shrink-0"
+                  />
+                ) : (
+                  <span
+                    style={{ backgroundColor: colors.accent }}
+                    className="h-10 w-10 rounded-full text-white flex items-center justify-center font-bold shrink-0"
+                  >
+                    M
                   </span>
-                </div>
+                )}
+                <span
+                  style={{ fontFamily: fontPair.display }}
+                  className="text-xl sm:text-2xl font-bold tracking-tight truncate"
+                >
+                  {config.brandName || texts.footerTitle || "Mianella"}
+                </span>
+              </a>
 
-                <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
+                {isOwnerAuthenticated ? (
                   <button
-                    onClick={() => setIsAdminMode(!isAdminMode)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition shadow-sm"
-                    style={{
-                      backgroundColor: isAdminMode ? '#ffffff' : colors.accent,
-                      color: isAdminMode ? '#1f182b' : '#ffffff'
-                    }}
+                    onClick={() => setIsOwnerPanelOpen(true)}
+                    style={{ backgroundColor: colors.accentSecondary, color: colors.accent }}
+                    className="px-3 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:opacity-90 transition"
                   >
-                    {isAdminMode ? (
-                      <>
-                        <EyeIcon className="w-4 h-4" />
-                        <span>Ver Tienda como Cliente</span>
-                      </>
-                    ) : (
-                      <>
-                        <Edit3Icon className="w-4 h-4" />
-                        <span>Editar Tienda</span>
-                      </>
-                    )}
+                    <ShieldCheckIcon className="w-4 h-4" />
+                    <span>Panel</span>
                   </button>
+                ) : (
+                  <button
+                    onClick={() => setIsLoginModalOpen(true)}
+                    className="px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-purple-50 transition flex items-center gap-1.5"
+                    title="Acceso Propietario"
+                  >
+                    <LockIcon className="w-4 h-4" />
+                    <span className="hidden sm:inline">Propietario</span>
+                  </button>
+                )}
 
-                  <button
-                    onClick={handleOwnerLogout}
-                    title="Cerrar sesión"
-                    className="p-2 rounded-full bg-white/10 hover:bg-rose-600/80 text-white transition"
-                  >
-                    <LogOutIcon className="w-4 h-4" />
-                  </button>
-                </div>
+                <button
+                  onClick={() => setIsCartOpen(true)}
+                  style={{ backgroundColor: colors.accent, color: "#ffffff" }}
+                  className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm hover:opacity-95 transition"
+                >
+                  <ShoppingBagIcon className="w-4 h-4" />
+                  <span>{texts.topCartLabel || "Cotización"}</span>
+                  {cartCount > 0 && (
+                    <span className="bg-white text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
               </div>
             </div>
-          )}
+          </header>
 
-          {isOwner && isAdminMode ? (
-            <OwnerAdminPanel
-              storeConfig={storeConfig}
-              products={products}
-              adminTab={adminTab}
-              setAdminTab={setAdminTab}
-              saveStoreConfig={saveStoreConfig}
-              saveProduct={saveProduct}
-              deleteProduct={deleteProduct}
-              reorderProducts={reorderProducts}
-              restoreBackup={restoreBackup}
-              onExitAdmin={() => setIsAdminMode(false)}
-              showToast={showToast}
-              setConfirmDialog={setConfirmDialog}
-            />
-          ) : (
-            <>
-              {design.showPromo && texts.promoText && (
-                <div
-                  className="w-full py-2 px-4 text-center text-xs sm:text-sm font-semibold tracking-widest uppercase transition-colors"
-                  style={{
-                    backgroundColor: colors.promoBg,
-                    color: colors.promoText
-                  }}
+          {/* Portada / Hero */}
+          <section
+            style={{ backgroundColor: colors.heroBg, color: colors.heroText }}
+            className="border-b border-purple-100/80 py-10 sm:py-14 px-4 sm:px-6"
+          >
+            <div className="max-w-4xl mx-auto text-center space-y-4">
+              {texts.eyebrow && (
+                <p
+                  style={{ color: colors.accent }}
+                  className="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase"
                 >
-                  {texts.promoText}
+                  {texts.eyebrow}
+                </p>
+              )}
+              <h1
+                style={{ fontFamily: fontPair.display }}
+                className="text-3xl sm:text-5xl font-bold tracking-tight"
+              >
+                {texts.heroHeadline || "CATÁLOGO 2026"}
+              </h1>
+              {texts.slogan && (
+                <p
+                  style={{ color: colors.textSecondary }}
+                  className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
+                >
+                  {texts.slogan}
+                </p>
+              )}
+              {config.design?.showHeroCta !== false && texts.heroCtaText && (
+                <div className="pt-2">
+                  <a
+                    href="#catalogo"
+                    style={{ backgroundColor: colors.accent, borderRadius }}
+                    className="inline-flex items-center gap-2 text-white px-6 py-3 text-sm sm:text-base font-semibold shadow-md hover:opacity-95 transition"
+                  >
+                    <SparklesIcon className="w-4 h-4" />
+                    <span>{texts.heroCtaText}</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Filtros y búsqueda */}
+          <main id="catalogo" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+            <div className="bg-white/90 border border-purple-100 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+              {config.design?.showSearch !== false && (
+                <div className="relative">
+                  <SearchIcon className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={texts.searchPlaceholder || "Buscar perfume, marca o notas..."}
+                    className="w-full pl-11 pr-10 py-3 rounded-2xl border border-purple-100 bg-purple-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-300 text-sm sm:text-base"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                    >
+                      <XIcon className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               )}
 
-              <header
-                className="sticky z-40 backdrop-blur-md border-b transition-all"
-                style={{
-                  top: isOwner ? '48px' : '0px',
-                  backgroundColor: `${colors.bgCard}ee`,
-                  borderColor: colors.accentSecondary
-                }}
-              >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
-                  <div
-                    onClick={() => {
-                      setSelectedCategory('Todas');
-                      setSelectedGender('Todos');
-                      setSearchQuery('');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="flex items-center gap-3 cursor-pointer group"
-                  >
-                    {storeConfig.logo ? (
-                      <img
-                        src={storeConfig.logo}
-                        alt={storeConfig.brandName || 'Mianella'}
-                        className="h-12 sm:h-14 w-auto object-contain rounded-xl transition-transform group-hover:scale-105"
-                      />
-                    ) : (
-                      <div
-                        className="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-md"
-                        style={{ backgroundColor: colors.accent }}
-                      >
-                        M
-                      </div>
-                    )}
-                    {(texts.brandName || storeConfig.brandName) && (
-                      <div className="flex flex-col">
-                        <span
-                          className={`text-xl sm:text-2xl font-bold leading-none ${fontClasses.heading}`}
-                          style={{ color: colors.textPrimary }}
-                        >
-                          {texts.brandName || storeConfig.brandName}
-                        </span>
-                        <span
-                          className="text-[11px] tracking-widest uppercase mt-0.5 font-medium"
-                          style={{ color: colors.textSecondary }}
-                        >
-                          Perfumería
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-3 sm:gap-4">
-                    <div
-                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border"
-                      style={{
-                        backgroundColor: colors.bgMain,
-                        borderColor: colors.accentSecondary,
-                        color: colors.textSecondary
-                      }}
-                    >
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                      </span>
-                      <span>Catálogo Oficial</span>
-                    </div>
-
-                    <button
-                      onClick={() => setIsCartOpen(true)}
-                      className="relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full font-semibold text-sm text-white shadow-md hover:shadow-lg transition-all active:scale-95"
-                      style={{ backgroundColor: colors.accent }}
-                    >
-                      <ShoppingBagIcon className="w-4 h-4 sm:w-5 sm:h-5" />
-                      <span>{texts.topCartLabel || 'Cotización'}</span>
-                      {cartTotalCount > 0 && (
-                        <span
-                          className="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full"
-                          style={{
-                            backgroundColor: colors.badgeText,
-                            color: colors.accent
-                          }}
-                        >
-                          {cartTotalCount}
-                        </span>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </header>
-
-              <section
-                className="relative overflow-hidden border-b"
-                style={{
-                  backgroundColor: colors.heroBg,
-                  borderColor: colors.accentSecondary
-                }}
-              >
-                {storeConfig.heroImage && (
-                  <div className="absolute inset-0 z-0">
-                    <img
-                      src={storeConfig.heroImage}
-                      alt="Hero Mianella"
-                      className="w-full h-full object-cover object-center opacity-20 sm:opacity-25"
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: `linear-gradient(135deg, ${colors.heroBg}f2 25%, ${colors.heroBg}a6 65%, ${colors.accentSecondary}88 100%)`
-                      }}
-                    />
-                  </div>
-                )}
-
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
-                  <div className="max-w-2xl">
-                    {texts.eyebrow && (
-                      <div
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
-                        style={{
-                          backgroundColor: colors.accentSecondary,
-                          color: colors.accent
-                        }}
-                      >
-                        <SparklesIcon className="w-3.5 h-3.5" />
-                        <span>{texts.eyebrow}</span>
-                      </div>
-                    )}
-
-                    <h1
-                      className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 ${fontClasses.heading}`}
-                      style={{ color: colors.heroText }}
-                    >
-                      {texts.heroHeadline}
-                    </h1>
-
-                    {texts.slogan && (
-                      <p
-                        className="text-base sm:text-lg lg:text-xl leading-relaxed mb-8 opacity-90"
-                        style={{ color: colors.textSecondary }}
-                      >
-                        {texts.slogan}
-                      </p>
-                    )}
-
-                    {design.showHeroCta && (
-                      <div className="flex flex-wrap items-center gap-4">
-                        <button
-                          onClick={() =>
-                            catalogRef.current?.scrollIntoView({ behavior: 'smooth' })
-                          }
-                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 active:translate-y-0"
-                          style={{ backgroundColor: colors.accent }}
-                        >
-                          <span>{texts.heroCtaText || 'Explorar Fragancias'}</span>
-                          <ChevronRightIcon className="w-4 h-4" />
-                        </button>
-
-                        <a
-                          href={`https://wa.me/${(storeConfig.whatsapp || '50587010697').replace(/\D/g, '')}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border transition hover:opacity-80"
-                          style={{
-                            borderColor: colors.accent,
-                            color: colors.accent,
-                            backgroundColor: `${colors.bgCard}cc`
-                          }}
-                        >
-                          <MessageCircleIcon className="w-4 h-4" />
-                          <span>Asesoría Personalizada</span>
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </section>
-
-              <main ref={catalogRef} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-                <div
-                  className="p-4 sm:p-6 mb-8 shadow-sm border transition-all"
-                  style={{
-                    backgroundColor: colors.bgCard,
-                    borderColor: colors.accentSecondary,
-                    borderRadius: design.borderRadius
-                  }}
-                >
-                  {design.showSearch && (
-                    <div className="relative mb-5">
-                      <SearchIcon
-                        className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2"
-                        style={{ color: colors.textSecondary }}
-                      />
-                      <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder={texts.searchPlaceholder}
-                        className="w-full pl-12 pr-10 py-3.5 rounded-2xl text-sm sm:text-base border focus:outline-none focus:ring-2 transition"
-                        style={{
-                          backgroundColor: colors.bgMain,
-                          borderColor: colors.accentSecondary,
-                          color: colors.textPrimary
-                        }}
-                      />
-                      {searchQuery && (
-                        <button
-                          onClick={() => setSearchQuery('')}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-black/5"
-                        >
-                          <XIcon className="w-4 h-4" style={{ color: colors.textSecondary }} />
-                        </button>
-                      )}
-                    </div>
-                  )}
-
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="text-xs font-bold uppercase tracking-wider mr-1"
-                        style={{ color: colors.textSecondary }}
-                      >
-                        {texts.categoryPrefix || 'Categoría:'}
-                      </span>
-                      {['Todas', ...(storeConfig.categories || [])].map((cat) => {
-                        const active = selectedCategory === cat;
-                        const label = cat === 'Todas' ? (texts.allCategoriesLabel || 'Todas') : cat;
-                        return (
-                          <button
-                            key={cat}
-                            onClick={() => setSelectedCategory(cat)}
-                            className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all"
-                            style={{
-                              backgroundColor: active ? colors.accent : colors.bgMain,
-                              color: active ? '#ffffff' : colors.textPrimary,
-                              border: `1px solid ${active ? colors.accent : colors.accentSecondary}`
-                            }}
-                          >
-                            {label}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {[
-                        { key: 'Todos', label: texts.genderAll || 'Todos' },
-                        { key: 'Dama', label: texts.genderWomen || 'Dama' },
-                        { key: 'Caballero', label: texts.genderMen || 'Caballero' },
-                        { key: 'Unisex', label: texts.genderUnisex || 'Unisex' }
-                      ].map((g) => {
-                        const active = selectedGender === g.key;
-                        return (
-                          <button
-                            key={g.key}
-                            onClick={() => setSelectedGender(g.key)}
-                            className="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition"
-                            style={{
-                              backgroundColor: active ? colors.accentSecondary : 'transparent',
-                              color: active ? colors.accent : colors.textSecondary,
-                              fontWeight: active ? 700 : 500
-                            }}
-                          >
-                            {g.label}
-                          </button>
-                        );
-                      })}
-
-                      <div className="h-5 w-px bg-gray-200 mx-1 hidden sm:block" />
-
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {/* Categorías */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold text-slate-500 mr-1">
+                    {texts.categoryPrefix || "Categoría:"}
+                  </span>
+                  {categoriesList.map((cat) => {
+                    const active = selectedCategory === cat;
+                    const label = cat === "Todas" ? (texts.allCategoriesLabel || "Todas") : cat;
+                    return (
                       <button
-                        onClick={() => setOnlyAvailable(!onlyAvailable)}
-                        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition"
-                        style={{
-                          backgroundColor: onlyAvailable ? colors.accent : colors.bgMain,
-                          color: onlyAvailable ? '#ffffff' : colors.textSecondary,
-                          borderColor: onlyAvailable ? colors.accent : colors.accentSecondary
-                        }}
+                        key={cat}
+                        onClick={() => setSelectedCategory(cat)}
+                        style={
+                          active
+                            ? { backgroundColor: colors.accent, color: "#ffffff" }
+                            : { backgroundColor: colors.accentSecondary, color: colors.textPrimary }
+                        }
+                        className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition"
                       >
-                        Disponibles
+                        {label}
                       </button>
-
-                      <button
-                        onClick={() => setOnlyFeatured(!onlyFeatured)}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition"
-                        style={{
-                          backgroundColor: onlyFeatured ? colors.accent : colors.bgMain,
-                          color: onlyFeatured ? '#ffffff' : colors.textSecondary,
-                          borderColor: onlyFeatured ? colors.accent : colors.accentSecondary
-                        }}
-                      >
-                        <StarIcon className="w-3.5 h-3.5" />
-                        <span>Destacados</span>
-                      </button>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
 
-                <div className="flex items-center justify-between mb-6 px-1">
-                  <p className="text-sm font-medium" style={{ color: colors.textSecondary }}>
-                    Mostrando <strong style={{ color: colors.textPrimary }}>{filteredProducts.length}</strong>{' '}
-                    {filteredProducts.length === 1 ? 'fragancia' : 'fragancias'}
-                  </p>
-                  {(selectedCategory !== 'Todas' || selectedGender !== 'Todos' || searchQuery || onlyAvailable || onlyFeatured) && (
+                {/* Género y destacados */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { key: "Todos", label: texts.genderAll || "Todos" },
+                    { key: "Dama", label: texts.genderWomen || "Dama" },
+                    { key: "Caballero", label: texts.genderMen || "Caballero" },
+                    { key: "Unisex", label: texts.genderUnisex || "Unisex" }
+                  ].map((g) => (
                     <button
-                      onClick={() => {
-                        setSelectedCategory('Todas');
-                        setSelectedGender('Todos');
-                        setSearchQuery('');
-                        setOnlyAvailable(false);
-                        setOnlyFeatured(false);
-                      }}
-                      className="text-xs font-bold underline"
-                      style={{ color: colors.accent }}
+                      key={g.key}
+                      onClick={() => setSelectedGender(g.key)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                        selectedGender === g.key
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+                      }`}
                     >
-                      Limpiar filtros
+                      {g.label}
                     </button>
-                  )}
-                </div>
+                  ))}
 
-                {filteredProducts.length === 0 ? (
-                  <div
-                    className="text-center py-16 px-6 border"
-                    style={{
-                      backgroundColor: colors.bgCard,
-                      borderColor: colors.accentSecondary,
-                      borderRadius: design.borderRadius
-                    }}
+                  <button
+                    onClick={() => setOnlyFeatured((prev) => !prev)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border flex items-center gap-1 transition ${
+                      onlyFeatured
+                        ? "bg-amber-100 text-amber-900 border-amber-300"
+                        : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+                    }`}
                   >
-                    <SparklesIcon className="w-12 h-12 mx-auto mb-4 opacity-40" style={{ color: colors.accent }} />
-                    <h3 className="text-xl font-bold mb-2" style={{ color: colors.textPrimary }}>
-                      {texts.emptyTitle || 'No encontramos fragancias'}
-                    </h3>
-                    <p className="text-sm max-w-md mx-auto mb-6" style={{ color: colors.textSecondary }}>
-                      {texts.emptySubtitle}
-                    </p>
-                    <button
-                      onClick={() => {
-                        setSelectedCategory('Todas');
-                        setSelectedGender('Todos');
-                        setSearchQuery('');
-                        setOnlyAvailable(false);
-                        setOnlyFeatured(false);
-                      }}
-                      className="px-6 py-2.5 rounded-full text-sm font-semibold text-white"
-                      style={{ backgroundColor: colors.accent }}
+                    <StarIcon filled={onlyFeatured} className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Destacados</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Cuadrícula de perfumes */}
+            {filteredProducts.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-purple-100 p-12 text-center space-y-2">
+                <p style={{ fontFamily: fontPair.display }} className="text-2xl font-bold">
+                  {texts.emptyTitle || "No encontramos fragancias"}
+                </p>
+                <p style={{ color: colors.textSecondary }} className="text-sm max-w-md mx-auto">
+                  {texts.emptySubtitle || "Intenta con otra búsqueda o explora todas nuestras categorías disponibles."}
+                </p>
+              </div>
+            ) : (
+              <div className={`grid ${gridClassMap[gridCols] || gridClassMap[4]} gap-5`}>
+                {filteredProducts.map((product) => {
+                  const hasDiscount = product.oldPrice && Number(product.oldPrice) > Number(product.price);
+                  return (
+                    <article
+                      key={product.id}
+                      style={{ backgroundColor: colors.bgCard, borderRadius }}
+                      className="border border-purple-100/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between"
                     >
-                      Ver todo el catálogo
-                    </button>
-                  </div>
-                ) : (
-                  <div className={`grid ${gridColsClass} gap-6`}>
-                    {filteredProducts.map((perfume) => {
-                      const stockStyle = getStockBadgeStyle(perfume.stock, texts);
-                      const hasOffer = perfume.oldPrice && Number(perfume.oldPrice) > Number(perfume.price);
-                      const isOut = perfume.stock === 'Agotado';
-
-                      return (
-                        <article
-                          key={perfume.id}
-                          className="group flex flex-col justify-between border overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                          style={{
-                            backgroundColor: colors.bgCard,
-                            borderColor: colors.accentSecondary,
-                            borderRadius: design.borderRadius
+                      <div>
+                        <div
+                          onClick={() => {
+                            setSelectedProduct(product);
+                            setModalQty(1);
                           }}
+                          className="relative aspect-[4/5] bg-purple-50/40 overflow-hidden cursor-pointer group"
                         >
-                          <div>
-                            <div
-                              onClick={() => {
-                                setDetailPerfume(perfume);
-                                setDetailQty(1);
-                              }}
-                              className="relative aspect-[4/5] w-full overflow-hidden cursor-pointer bg-gradient-to-b from-purple-50/50 to-white flex items-center justify-center p-5"
-                            >
-                              {perfume.image ? (
-                                <img
-                                  src={perfume.image}
-                                  alt={perfume.name}
-                                  loading="lazy"
-                                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="flex flex-col items-center justify-center text-gray-300">
-                                  <SparklesIcon className="w-12 h-12 mb-2" />
-                                  <span className="text-xs">Sin imagen</span>
-                                </div>
-                              )}
-
-                              <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5">
-                                {hasOffer && (
-                                  <span
-                                    className="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase shadow-sm"
-                                    style={{
-                                      backgroundColor: colors.badgeBg,
-                                      color: colors.badgeText
-                                    }}
-                                  >
-                                    {texts.saleBadgeText || 'OFERTA'}
-                                  </span>
-                                )}
-                                {perfume.featured && (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/95 text-amber-950 shadow-sm">
-                                    <StarIcon filled className="w-3 h-3" />
-                                    <span>Top</span>
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="absolute top-3.5 right-3.5">
-                                <span
-                                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border"
-                                  style={{
-                                    backgroundColor: `${colors.bgCard}dd`,
-                                    borderColor: colors.accentSecondary,
-                                    color: colors.textSecondary
-                                  }}
-                                >
-                                  {perfume.gender}
-                                </span>
-                              </div>
+                          {product.image ? (
+                            <img
+                              src={product.image}
+                              alt={product.name}
+                              loading="lazy"
+                              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-slate-400">
+                              <ImageIcon className="w-10 h-10" />
                             </div>
+                          )}
 
-                            <div className="p-5 pb-3">
-                              <div className="flex items-center justify-between gap-2 mb-2.5">
-                                {design.showStock && (
-                                  <span
-                                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${stockStyle.bg} ${stockStyle.text} ${stockStyle.border}`}
-                                  >
-                                    <span className={`w-1.5 h-1.5 rounded-full ${stockStyle.dot}`} />
-                                    {stockStyle.label}
-                                  </span>
-                                )}
-                                <span
-                                  className="text-[11px] font-semibold uppercase tracking-wider"
-                                  style={{ color: colors.textSecondary }}
-                                >
-                                  {perfume.category}
-                                </span>
-                              </div>
-
-                              <p
-                                className="text-xs font-bold uppercase tracking-widest mb-1"
-                                style={{ color: colors.accent }}
+                          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+                            {hasDiscount && (
+                              <span
+                                style={{ backgroundColor: colors.badgeBg, color: colors.badgeText }}
+                                className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase shadow"
                               >
-                                {perfume.brand}
-                              </p>
+                                {texts.saleBadgeText || "OFERTA"}
+                              </span>
+                            )}
+                            {product.featured && (
+                              <span className="bg-amber-400/95 text-slate-950 px-2.5 py-1 rounded-full text-[11px] font-bold shadow flex items-center gap-1">
+                                <StarIcon filled className="w-3 h-3" />
+                                <span>Top</span>
+                              </span>
+                            )}
+                          </div>
+                        </div>
 
-                              <h2
-                                onClick={() => {
-                                  setDetailPerfume(perfume);
-                                  setDetailQty(1);
-                                }}
-                                className={`text-lg font-bold leading-snug mb-1 cursor-pointer hover:opacity-80 line-clamp-2 ${fontClasses.heading}`}
-                                style={{ color: colors.textPrimary }}
-                              >
-                                {perfume.name}
-                              </h2>
-
-                              <p className="text-xs font-medium mb-3" style={{ color: colors.textSecondary }}>
-                                {perfume.size}
-                              </p>
-
-                              {design.showNotes && perfume.notes && (
-                                <p
-                                  className="text-xs leading-relaxed line-clamp-2 mb-3"
-                                  style={{ color: colors.textSecondary }}
-                                >
-                                  <strong style={{ color: colors.textPrimary }}>
-                                    {texts.notesPrefix || 'Notas:'}{' '}
-                                  </strong>
-                                  {perfume.notes}
-                                </p>
-                              )}
-                            </div>
+                        <div className="p-4 space-y-2">
+                          <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                            <span style={{ color: colors.accent }} className="uppercase tracking-wider">
+                              {product.brand || product.category}
+                            </span>
+                            {config.design?.showStock !== false && product.stock && (
+                              <span className={`px-2 py-0.5 rounded-full border text-[11px] ${getStockBadgeClass(product.stock)}`}>
+                                {getStockLabel(product.stock, texts)}
+                              </span>
+                            )}
                           </div>
 
-                          <div className="px-5 pb-5 pt-2">
-                            {design.showPrice && (
-                              <div className="flex items-baseline gap-2 mb-4">
-                                <span
-                                  className="text-xl font-extrabold"
-                                  style={{ color: colors.textPrimary }}
-                                >
-                                  {formatPrice(perfume.price, storeConfig.currency, storeConfig.currencyPos)}
-                                </span>
-                                {hasOffer && (
-                                  <span
-                                    className="text-xs line-through opacity-60"
-                                    style={{ color: colors.textSecondary }}
-                                  >
-                                    {formatPrice(perfume.oldPrice, storeConfig.currency, storeConfig.currencyPos)}
-                                  </span>
-                                )}
+                          <h2
+                            onClick={() => {
+                              setSelectedProduct(product);
+                              setModalQty(1);
+                            }}
+                            style={{ fontFamily: fontPair.display }}
+                            className="text-lg font-bold leading-snug cursor-pointer hover:underline"
+                          >
+                            {product.name}
+                          </h2>
+
+                          <p style={{ color: colors.textSecondary }} className="text-xs">
+                            {[product.category, product.gender, product.size].filter(Boolean).join(" • ")}
+                          </p>
+
+                          {config.design?.showNotes !== false && product.notes && (
+                            <p style={{ color: colors.textSecondary }} className="text-xs line-clamp-2">
+                              <strong className="font-semibold">{texts.notesPrefix || "Notas:"}</strong> {product.notes}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="px-4 pb-4 pt-2 border-t border-purple-50 flex items-center justify-between gap-2">
+                        {config.design?.showPrice !== false ? (
+                          <div>
+                            <div className="text-base sm:text-lg font-extrabold">
+                              {formatMoney(product.price, config)}
+                            </div>
+                            {hasDiscount && (
+                              <div className="text-xs text-slate-400 line-through">
+                                {formatMoney(product.oldPrice, config)}
                               </div>
                             )}
-
-                            <div className="grid grid-cols-2 gap-2">
-                              <button
-                                onClick={() => {
-                                  setDetailPerfume(perfume);
-                                  setDetailQty(1);
-                                }}
-                                className="px-3 py-2.5 rounded-xl text-xs font-semibold border transition hover:bg-black/5"
-                                style={{
-                                  borderColor: colors.accentSecondary,
-                                  color: colors.textPrimary
-                                }}
-                              >
-                                {texts.detailBtnText || 'Ver detalle'}
-                              </button>
-
-                              <button
-                                disabled={isOut}
-                                onClick={() => addToCart(perfume, 1)}
-                                className="px-3 py-2.5 rounded-xl text-xs font-bold text-white transition shadow-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
-                                style={{ backgroundColor: colors.accent }}
-                              >
-                                <PlusIcon className="w-3.5 h-3.5" />
-                                <span>{texts.cardBtnText || 'Agregar'}</span>
-                              </button>
-                            </div>
                           </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                )}
-              </main>
-
-              {design.showFooter && (
-                <footer
-                  className="border-t mt-12 transition-colors"
-                  style={{
-                    backgroundColor: colors.bgCard,
-                    borderColor: colors.accentSecondary
-                  }}
-                >
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-                      <div>
-                        <div className="flex items-center gap-3 mb-3">
-                          {storeConfig.logo && (
-                            <img
-                              src={storeConfig.logo}
-                              alt={texts.footerTitle}
-                              className="h-10 w-auto rounded-lg object-contain"
-                            />
-                          )}
-                          <h3
-                            className={`text-xl font-bold ${fontClasses.heading}`}
-                            style={{ color: colors.textPrimary }}
-                          >
-                            {texts.footerTitle || storeConfig.brandName}
-                          </h3>
-                        </div>
-                        <p className="text-sm leading-relaxed" style={{ color: colors.textSecondary }}>
-                          {texts.slogan}
-                        </p>
-                      </div>
-
-                      <div className="space-y-3">
-                        <h4
-                          className="text-xs font-bold uppercase tracking-widest"
-                          style={{ color: colors.accent }}
-                        >
-                          Entregas y Atención
-                        </h4>
-                        {texts.footerBio && (
-                          <p className="text-sm flex items-start gap-2" style={{ color: colors.textSecondary }}>
-                            <MapPinIcon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: colors.accent }} />
-                            <span>{texts.footerBio}</span>
-                          </p>
-                        )}
-                        {texts.footerSchedule && (
-                          <p className="text-sm flex items-center gap-2" style={{ color: colors.textSecondary }}>
-                            <ClockIcon className="w-4 h-4 shrink-0" style={{ color: colors.accent }} />
-                            <span>{texts.footerSchedule}</span>
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="space-y-3">
-                        <h4
-                          className="text-xs font-bold uppercase tracking-widest"
-                          style={{ color: colors.accent }}
-                        >
-                          Contacto Directo
-                        </h4>
-                        <div className="flex flex-wrap gap-2.5">
-                          <a
-                            href={`https://wa.me/${(storeConfig.whatsapp || '50587010697').replace(/\D/g, '')}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-90 transition"
-                            style={{ backgroundColor: colors.accent }}
-                          >
-                            <MessageCircleIcon className="w-4 h-4" />
-                            <span>WhatsApp</span>
-                          </a>
-
-                          {storeConfig.instagram && (
-                            <a
-                              href={storeConfig.instagram.startsWith('http') ? storeConfig.instagram : `https://instagram.com/${storeConfig.instagram.replace('@', '')}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition hover:opacity-80"
-                              style={{
-                                borderColor: colors.accentSecondary,
-                                color: colors.textPrimary
-                              }}
-                            >
-                              <span>Instagram</span>
-                              <ExternalLinkIcon className="w-3 h-3" />
-                            </a>
-                          )}
-
-                          {storeConfig.tiktok && (
-                            <a
-                              href={storeConfig.tiktok.startsWith('http') ? storeConfig.tiktok : `https://tiktok.com/@${storeConfig.tiktok.replace('@', '')}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition hover:opacity-80"
-                              style={{
-                                borderColor: colors.accentSecondary,
-                                color: colors.textPrimary
-                              }}
-                            >
-                              <span>TikTok</span>
-                              <ExternalLinkIcon className="w-3 h-3" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      className="mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-                      style={{
-                        borderColor: colors.accentSecondary,
-                        color: colors.textSecondary
-                      }}
-                    >
-                      <p>{texts.footerCopyright}</p>
-
-                      <button
-                        onClick={() => {
-                          if (isOwner) {
-                            setIsAdminMode(true);
-                          } else {
-                            setAuthError('');
-                            setIsOwnerModalOpen(true);
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full opacity-60 hover:opacity-100 transition border border-transparent hover:border-purple-200"
-                      >
-                        {isOwner ? (
-                          <>
-                            <UnlockIcon className="w-3.5 h-3.5" style={{ color: colors.accent }} />
-                            <span>Panel Propietario</span>
-                          </>
                         ) : (
-                          <>
-                            <LockIcon className="w-3.5 h-3.5" />
-                            <span>Propietario</span>
-                          </>
+                          <div />
                         )}
-                      </button>
-                    </div>
-                  </div>
-                </footer>
-              )}
-            </>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => {
+                              setSelectedProduct(product);
+                              setModalQty(1);
+                            }}
+                            className="px-3 py-2 rounded-xl text-xs font-semibold border border-purple-200 hover:bg-purple-50 transition"
+                          >
+                            {texts.detailBtnText || "Ver detalle"}
+                          </button>
+                          <button
+                            onClick={() => addToCart(product, 1)}
+                            style={{ backgroundColor: colors.accent }}
+                            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-white hover:opacity-95 transition flex items-center gap-1"
+                          >
+                            <PlusIcon className="w-3.5 h-3.5" />
+                            <span>{texts.cardBtnText || "Agregar"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </main>
+
+          {/* Pie de página */}
+          {config.design?.showFooter !== false && (
+            <footer className="bg-white border-t border-purple-100 py-8 px-4 sm:px-6 mt-10">
+              <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="space-y-1.5">
+                  <p style={{ fontFamily: fontPair.display }} className="text-xl font-bold">
+                    {texts.footerTitle || config.brandName || "Mianella"}
+                  </p>
+                  {texts.footerBio && (
+                    <p style={{ color: colors.textSecondary }} className="text-sm flex items-center gap-1.5">
+                      <MapPinIcon className="w-4 h-4 shrink-0 text-purple-600" />
+                      <span>{texts.footerBio}</span>
+                    </p>
+                  )}
+                  {texts.footerSchedule && (
+                    <p style={{ color: colors.textSecondary }} className="text-xs flex items-center gap-1.5">
+                      <ClockIcon className="w-4 h-4 shrink-0 text-purple-600" />
+                      <span>{texts.footerSchedule}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div className="text-xs text-slate-400">
+                  {texts.footerCopyright || "© 2026 Mianella. Todos los derechos reservados."}
+                </div>
+              </div>
+            </footer>
           )}
 
-          {detailPerfume && (
+          {/* Modal detalle de fragancia */}
+          {selectedProduct && (
             <div
-              onClick={() => setDetailPerfume(null)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+              onClick={() => setSelectedProduct(null)}
+              className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-3xl overflow-hidden shadow-2xl border my-8 animate-fadeIn"
-                style={{
-                  backgroundColor: colors.bgCard,
-                  borderColor: colors.accentSecondary,
-                  borderRadius: design.borderRadius
-                }}
+                className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 animate-fadeIn relative"
               >
                 <button
-                  onClick={() => setDetailPerfume(null)}
-                  className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 hover:bg-white shadow-md transition"
+                  onClick={() => setSelectedProduct(null)}
+                  className="absolute top-3 right-3 z-10 bg-white/90 hover:bg-white p-2 rounded-full shadow"
                 >
-                  <XIcon className="w-5 h-5 text-gray-800" />
+                  <XIcon className="w-4 h-4" />
                 </button>
 
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <div className="bg-gradient-to-br from-purple-50 to-white p-8 flex items-center justify-center min-h-[280px]">
-                    {detailPerfume.image ? (
-                      <img
-                        src={detailPerfume.image}
-                        alt={detailPerfume.name}
-                        className="max-h-80 w-auto object-contain drop-shadow-md"
-                      />
-                    ) : (
-                      <SparklesIcon className="w-16 h-16 text-purple-200" />
+                <div className="bg-purple-50/50 aspect-square md:aspect-auto">
+                  {selectedProduct.image ? (
+                    <img
+                      src={selectedProduct.image}
+                      alt={selectedProduct.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-slate-400 p-10">
+                      <ImageIcon className="w-12 h-12" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-6 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span style={{ color: colors.accent }} className="text-xs font-bold uppercase tracking-wider">
+                        {selectedProduct.brand}
+                      </span>
+                      {selectedProduct.stock && (
+                        <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold ${getStockBadgeClass(selectedProduct.stock)}`}>
+                          {getStockLabel(selectedProduct.stock, texts)}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 style={{ fontFamily: fontPair.display }} className="text-2xl font-bold">
+                      {selectedProduct.name}
+                    </h3>
+
+                    {selectedProduct.size && (
+                      <p className="text-xs text-slate-500">
+                        <strong>{texts.modalSizeLabel || "Tamaño / Presentación"}:</strong> {selectedProduct.size}
+                      </p>
+                    )}
+
+                    {config.design?.showPrice !== false && (
+                      <div className="text-xl font-extrabold">
+                        {formatMoney(selectedProduct.price, config)}
+                      </div>
+                    )}
+
+                    {selectedProduct.description && (
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {selectedProduct.description}
+                      </p>
+                    )}
+
+                    {selectedProduct.notes && (
+                      <div className="bg-purple-50/70 rounded-2xl p-3 text-xs text-slate-700">
+                        <strong className="block mb-1">{texts.modalNotesLabel || "Notas Olfativas"}:</strong>
+                        {selectedProduct.notes}
+                      </div>
                     )}
                   </div>
 
-                  <div className="p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        {(() => {
-                          const st = getStockBadgeStyle(detailPerfume.stock, texts);
-                          return (
-                            <span
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${st.bg} ${st.text} ${st.border}`}
-                            >
-                              <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
-                              {st.label}
-                            </span>
-                          );
-                        })()}
-                        <span
-                          className="px-3 py-1 rounded-full text-xs font-semibold"
-                          style={{
-                            backgroundColor: colors.accentSecondary,
-                            color: colors.accent
-                          }}
+                  <div className="space-y-3 pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-600">
+                        {texts.modalQtyLabel || "Cantidad"}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => setModalQty((q) => Math.max(1, q - 1))}
+                          className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50"
                         >
-                          {detailPerfume.category} • {detailPerfume.gender}
-                        </span>
-                      </div>
-
-                      <p
-                        className="text-xs font-bold uppercase tracking-widest mb-1"
-                        style={{ color: colors.accent }}
-                      >
-                        {detailPerfume.brand}
-                      </p>
-                      <h2
-                        className={`text-2xl font-extrabold mb-2 ${fontClasses.heading}`}
-                        style={{ color: colors.textPrimary }}
-                      >
-                        {detailPerfume.name}
-                      </h2>
-
-                      {design.showPrice && (
-                        <div className="flex items-baseline gap-2.5 mb-4">
-                          <span className="text-2xl font-extrabold" style={{ color: colors.accent }}>
-                            {formatPrice(detailPerfume.price, storeConfig.currency, storeConfig.currencyPos)}
-                          </span>
-                          {detailPerfume.oldPrice && Number(detailPerfume.oldPrice) > Number(detailPerfume.price) && (
-                            <span className="text-sm line-through opacity-60">
-                              {formatPrice(detailPerfume.oldPrice, storeConfig.currency, storeConfig.currencyPos)}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {detailPerfume.description && (
-                        <p
-                          className="text-sm leading-relaxed mb-4"
-                          style={{ color: colors.textSecondary }}
+                          <MinusIcon className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-sm font-bold">{modalQty}</span>
+                        <button
+                          onClick={() => setModalQty((q) => q + 1)}
+                          className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50"
                         >
-                          {detailPerfume.description}
-                        </p>
-                      )}
-
-                      <div
-                        className="p-3.5 rounded-2xl mb-4 space-y-2 border"
-                        style={{
-                          backgroundColor: colors.bgMain,
-                          borderColor: colors.accentSecondary
-                        }}
-                      >
-                        <div className="flex justify-between text-xs">
-                          <span className="font-semibold" style={{ color: colors.textSecondary }}>
-                            {texts.modalSizeLabel || 'Tamaño / Presentación'}:
-                          </span>
-                          <span className="font-bold" style={{ color: colors.textPrimary }}>
-                            {detailPerfume.size}
-                          </span>
-                        </div>
-
-                        {detailPerfume.notes && (
-                          <div className="text-xs pt-1 border-t" style={{ borderColor: colors.accentSecondary }}>
-                            <span className="font-semibold block mb-1" style={{ color: colors.textSecondary }}>
-                              {texts.modalNotesLabel || 'Notas Olfativas'}:
-                            </span>
-                            <span className="leading-relaxed" style={{ color: colors.textPrimary }}>
-                              {detailPerfume.notes}
-                            </span>
-                          </div>
-                        )}
+                          <PlusIcon className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
 
-                    <div className="space-y-3 pt-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: colors.textSecondary }}>
-                          {texts.modalQtyLabel || 'Cantidad'}
-                        </span>
-                        <div
-                          className="inline-flex items-center rounded-full border p-1"
-                          style={{ borderColor: colors.accentSecondary }}
-                        >
-                          <button
-                            onClick={() => setDetailQty(Math.max(1, detailQty - 1))}
-                            className="p-1.5 rounded-full hover:bg-black/5"
-                          >
-                            <MinusIcon className="w-4 h-4" />
-                          </button>
-                          <span className="px-4 font-bold text-sm">{detailQty}</span>
-                          <button
-                            onClick={() => setDetailQty(detailQty + 1)}
-                            className="p-1.5 rounded-full hover:bg-black/5"
-                          >
-                            <PlusIcon className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      <button
+                        onClick={() => {
+                          addToCart(selectedProduct, modalQty);
+                          setSelectedProduct(null);
+                          setIsCartOpen(true);
+                        }}
+                        style={{ backgroundColor: colors.accent }}
+                        className="w-full py-3 rounded-2xl text-white font-semibold text-sm hover:opacity-95 transition"
+                      >
+                        {texts.cardBtnText || "Agregar"} a {texts.topCartLabel || "Cotización"}
+                      </button>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button
-                          disabled={detailPerfume.stock === 'Agotado'}
-                          onClick={() => {
-                            addToCart(detailPerfume, detailQty);
-                            setDetailPerfume(null);
-                          }}
-                          className="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border transition hover:bg-black/5 disabled:opacity-40"
-                          style={{
-                            borderColor: colors.accent,
-                            color: colors.accent
-                          }}
-                        >
-                          + {texts.cardBtnText || 'Agregar'}
-                        </button>
-
-                        <button
-                          disabled={detailPerfume.stock === 'Agotado'}
-                          onClick={() => sendSinglePerfumeWhatsApp(detailPerfume, detailQty)}
-                          className="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-40"
-                          style={{ backgroundColor: colors.accent }}
-                        >
-                          <MessageCircleIcon className="w-4 h-4" />
-                          <span>{texts.modalWhatsappBtn || 'Pedir por WhatsApp'}</span>
-                        </button>
-                      </div>
+                      <a
+                        href={buildWhatsAppLink([{ ...selectedProduct, qty: modalQty }], Number(selectedProduct.price || 0) * modalQty)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
+                      >
+                        <MessageCircleIcon className="w-4 h-4" />
+                        <span>{texts.modalWhatsappBtn || "Pedir por WhatsApp"}</span>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1821,97 +1238,69 @@
             </div>
           )}
 
+          {/* Carrito / Cotización */}
           {isCartOpen && (
             <div
               onClick={() => setIsCartOpen(false)}
-              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end"
+              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md h-full flex flex-col shadow-2xl"
-                style={{ backgroundColor: colors.bgCard }}
+                className="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl animate-fadeIn"
               >
-                <div
-                  className="p-6 border-b flex items-center justify-between"
-                  style={{ borderColor: colors.accentSecondary }}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <ShoppingBagIcon className="w-5 h-5" style={{ color: colors.accent }} />
-                    <h3 className={`text-xl font-bold ${fontClasses.heading}`}>
-                      {texts.cartTitle || 'Tu Selección'}
-                    </h3>
-                    <span
-                      className="px-2.5 py-0.5 rounded-full text-xs font-bold"
-                      style={{
-                        backgroundColor: colors.accentSecondary,
-                        color: colors.accent
-                      }}
-                    >
-                      {cartTotalCount}
-                    </span>
-                  </div>
+                <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+                  <h3 style={{ fontFamily: fontPair.display }} className="text-xl font-bold">
+                    {texts.cartTitle || "Tu Selección"}
+                  </h3>
                   <button
                     onClick={() => setIsCartOpen(false)}
-                    className="p-2 rounded-full hover:bg-black/5"
+                    className="p-2 rounded-full hover:bg-slate-100"
                   >
                     <XIcon className="w-5 h-5" />
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                <div className="flex-1 overflow-y-auto p-5 space-y-3">
                   {cart.length === 0 ? (
-                    <div className="text-center py-16">
-                      <ShoppingBagIcon
-                        className="w-12 h-12 mx-auto mb-3 opacity-30"
-                        style={{ color: colors.accent }}
-                      />
-                      <p className="font-semibold mb-1">Tu selección está vacía</p>
-                      <p className="text-xs" style={{ color: colors.textSecondary }}>
-                        Agrega fragancias del catálogo para cotizar o pedir por WhatsApp.
-                      </p>
+                    <div className="text-center py-16 text-slate-400 text-sm">
+                      Tu lista de cotización está vacía.
                     </div>
                   ) : (
                     cart.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex gap-3.5 p-3.5 rounded-2xl border"
-                        style={{
-                          backgroundColor: colors.bgMain,
-                          borderColor: colors.accentSecondary
-                        }}
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="w-16 h-20 object-contain rounded-xl bg-white p-1 shrink-0"
-                        />
+                      <div key={item.id} className="flex gap-3 bg-purple-50/40 p-3 rounded-2xl border border-purple-100/70">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-16 h-20 object-cover rounded-xl shrink-0"
+                          />
+                        )}
                         <div className="flex-1 min-w-0">
-                          <p className="text-[11px] font-bold uppercase" style={{ color: colors.accent }}>
-                            {item.brand}
-                          </p>
-                          <h4 className="text-sm font-bold truncate">{item.name}</h4>
-                          <p className="text-xs mb-2" style={{ color: colors.textSecondary }}>
-                            {item.size}
-                          </p>
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm font-extrabold">
-                              {formatPrice(Number(item.price || 0) * item.qty, storeConfig.currency, storeConfig.currencyPos)}
-                            </span>
-                            <div className="flex items-center gap-1 bg-white rounded-full border px-1.5 py-0.5">
+                          <p className="font-bold text-sm truncate">{item.name}</p>
+                          <p className="text-xs text-slate-500">{item.brand} • {item.size}</p>
+                          <p className="text-sm font-bold mt-1">{formatMoney(item.price, config)}</p>
+                          <div className="flex items-center justify-between mt-2">
+                            <div className="flex items-center gap-1.5">
                               <button
                                 onClick={() => updateCartQty(item.id, -1)}
-                                className="p-1 hover:text-rose-600"
+                                className="w-6 h-6 rounded-full bg-white border flex items-center justify-center"
                               >
-                                <MinusIcon className="w-3.5 h-3.5" />
+                                <MinusIcon className="w-3 h-3" />
                               </button>
-                              <span className="px-2 text-xs font-bold">{item.qty}</span>
+                              <span className="text-xs font-bold px-1">{item.qty}</span>
                               <button
                                 onClick={() => updateCartQty(item.id, 1)}
-                                className="p-1 hover:text-emerald-600"
+                                className="w-6 h-6 rounded-full bg-white border flex items-center justify-center"
                               >
-                                <PlusIcon className="w-3.5 h-3.5" />
+                                <PlusIcon className="w-3 h-3" />
                               </button>
                             </div>
+                            <button
+                              onClick={() => removeFromCart(item.id)}
+                              className="text-rose-500 hover:text-rose-700 p-1"
+                            >
+                              <Trash2Icon className="w-4 h-4" />
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -1920,816 +1309,670 @@
                 </div>
 
                 {cart.length > 0 && (
-                  <div
-                    className="p-6 border-t space-y-4"
-                    style={{
-                      borderColor: colors.accentSecondary,
-                      backgroundColor: colors.bgMain
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold" style={{ color: colors.textSecondary }}>
-                        Total Estimado:
-                      </span>
-                      <span className="text-2xl font-extrabold" style={{ color: colors.textPrimary }}>
-                        {formatPrice(cartTotalAmount, storeConfig.currency, storeConfig.currencyPos)}
-                      </span>
+                  <div className="p-5 border-t border-slate-100 space-y-3 bg-slate-50/60">
+                    <div className="flex items-center justify-between text-base font-extrabold">
+                      <span>Total</span>
+                      <span>{formatMoney(cartTotal, config)}</span>
                     </div>
-
-                    <button
-                      onClick={sendCartWhatsApp}
-                      className="w-full py-3.5 px-6 rounded-2xl font-bold text-sm text-white shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2"
-                      style={{ backgroundColor: colors.accent }}
+                    <a
+                      href={buildWhatsAppLink(cart, cartTotal)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition"
                     >
-                      <MessageCircleIcon className="w-5 h-5" />
-                      <span>{texts.cartWhatsappBtn || 'Pedir / Cotizar por WhatsApp'}</span>
-                    </button>
-
-                    <button
-                      onClick={() => setCart([])}
-                      className="w-full text-xs font-medium text-center opacity-70 hover:opacity-100"
-                    >
-                      Vaciar selección
-                    </button>
+                      <MessageCircleIcon className="w-4 h-4" />
+                      <span>{texts.cartWhatsappBtn || "Pedir / Cotizar por WhatsApp"}</span>
+                    </a>
                   </div>
                 )}
               </div>
             </div>
           )}
 
-          {isOwnerModalOpen && (
+          {/* Modal de acceso Propietario */}
+          {isLoginModalOpen && (
             <div
-              onClick={() => setIsOwnerModalOpen(false)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={() => setIsLoginModalOpen(false)}
+              className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
             >
-              <div
+              <form
+                onSubmit={handleOwnerLogin}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-purple-100"
+                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 animate-fadeIn"
               >
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md"
-                      style={{ backgroundColor: colors.accent }}
-                    >
-                      <LockIcon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-gray-900">Acceso Propietario</h3>
-                      <p className="text-xs text-gray-500">Mianella Perfumería</p>
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-bold flex items-center gap-2">
+                    <LockIcon className="w-5 h-5 text-purple-700" />
+                    <span>Acceso Propietario</span>
+                  </h3>
                   <button
-                    onClick={() => setIsOwnerModalOpen(false)}
-                    className="p-2 rounded-full hover:bg-gray-100"
+                    type="button"
+                    onClick={() => setIsLoginModalOpen(false)}
+                    className="p-1.5 rounded-full hover:bg-slate-100"
                   >
-                    <XIcon className="w-5 h-5 text-gray-500" />
+                    <XIcon className="w-4 h-4" />
                   </button>
                 </div>
 
-                {authError && (
-                  <div className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
-                    <AlertCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>{authError}</span>
+                {loginError && (
+                  <div className="bg-rose-50 text-rose-700 text-xs p-3 rounded-xl flex items-center gap-2">
+                    <AlertCircleIcon className="w-4 h-4 shrink-0" />
+                    <span>{loginError}</span>
                   </div>
                 )}
 
-                <form onSubmit={handleOwnerLogin} className="space-y-3.5">
+                <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Correo Electrónico Propietario
-                    </label>
+                    <label className="block text-xs font-semibold text-slate-600 mb-1">Correo</label>
                     <input
                       type="email"
                       required
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      placeholder={DEFAULT_OWNER_EMAIL}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Clave Maestra
-                    </label>
+                    <label className="block text-xs font-semibold text-slate-600 mb-1">Clave</label>
                     <input
                       type="password"
                       required
+                      value={loginPass}
+                      onChange={(e) => setLoginPass(e.target.value)}
                       placeholder="••••••••"
-                      value={loginPassword}
-                      onChange={(e) => setLoginPassword(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
                     />
                   </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-2xl text-sm font-bold text-white shadow-md hover:opacity-95 transition"
-                    style={{ backgroundColor: colors.accent }}
-                  >
-                    Entrar al Panel de Edición
-                  </button>
-                </form>
-              </div>
+                <button
+                  type="submit"
+                  style={{ backgroundColor: colors.accent }}
+                  className="w-full py-3 rounded-xl text-white font-semibold text-sm hover:opacity-95 transition"
+                >
+                  Entrar al Panel
+                </button>
+              </form>
             </div>
           )}
-        </div>
-      );
-    }
 
-    // ========================================================================
-    // 5. PANEL DE ADMINISTRACIÓN DEL PROPIETARIO
-    // ========================================================================
-    function OwnerAdminPanel({
-      storeConfig,
-      products,
-      adminTab,
-      setAdminTab,
-      saveStoreConfig,
-      saveProduct,
-      deleteProduct,
-      reorderProducts,
-      restoreBackup,
-      onExitAdmin,
-      showToast,
-      setConfirmDialog
-    }) {
-      const [draftConfig, setDraftConfig] = useState(storeConfig);
-      const [editingProduct, setEditingProduct] = useState(null);
-      const [isNewProduct, setIsNewProduct] = useState(false);
-      const [adminSearch, setAdminSearch] = useState('');
-      const [newCategoryName, setNewCategoryName] = useState('');
-
-      useEffect(() => {
-        setDraftConfig(storeConfig);
-      }, [storeConfig]);
-
-      const accent = draftConfig.design?.colors?.accent || '#6d4c9f';
-
-      const handleImageFileUpload = (file, callback) => {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const MAX_W = 900;
-            const scale = img.width > MAX_W ? MAX_W / img.width : 1;
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            callback(canvas.toDataURL('image/jpeg', 0.85));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      };
-
-      const handleMoveProduct = (index, direction) => {
-        const targetIdx = index + direction;
-        if (targetIdx < 0 || targetIdx >= products.length) return;
-        const copy = [...products];
-        [copy[index], copy[targetIdx]] = [copy[targetIdx], copy[index]];
-        reorderProducts(copy);
-      };
-
-      const handleDuplicateProduct = (prod) => {
-        saveProduct(
-          {
-            ...prod,
-            id: `perf-${Date.now()}`,
-            name: `${prod.name} (Copia)`,
-            sortOrder: products.length
-          },
-          true
-        );
-      };
-
-      const handleExportJSON = () => {
-        const exportObj = { storeConfig: draftConfig, products };
-        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `respaldo-mianella-perfumeria-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Respaldo JSON descargado');
-      };
-
-      const handleImportJSONFile = (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!parsed.storeConfig || !Array.isArray(parsed.products)) {
-              showToast('Archivo JSON inválido', 'error');
-              return;
-            }
-            setConfirmDialog({
-              title: 'Restaurar Respaldo Completo',
-              message: `Se cargarán ${parsed.products.length} perfumes desde el respaldo JSON.`,
-              onConfirm: () => restoreBackup(parsed)
-            });
-          } catch {
-            showToast('Error leyendo JSON', 'error');
-          }
-        };
-        reader.readAsText(file);
-      };
-
-      const filteredAdminProducts = products.filter((p) => {
-        if (!adminSearch.trim()) return true;
-        const q = adminSearch.toLowerCase();
-        return (
-          (p.name || '').toLowerCase().includes(q) ||
-          (p.brand || '').toLowerCase().includes(q) ||
-          (p.category || '').toLowerCase().includes(q)
-        );
-      });
-
-      return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
-          <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-6">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-700 mb-1">
-                  <SparklesIcon className="w-4 h-4" />
-                  <span>Panel de Control • Mianella Perfumería</span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  Administración de {draftConfig.brandName || 'Mianella'}
-                </h1>
-              </div>
-
-              <button
-                onClick={onExitAdmin}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
-              >
-                <EyeIcon className="w-4 h-4" />
-                <span>Vista Previa Cliente</span>
-              </button>
-            </div>
-
-            <div className="max-w-7xl mx-auto mt-6 flex flex-wrap gap-2">
-              {[
-                { id: 'perfumes', label: `Perfumes (${products.length})`, icon: PackageIcon },
-                { id: 'texts', label: 'Marca, Logo y WhatsApp', icon: TypeIcon },
-                { id: 'categories', label: 'Categorías', icon: LayersIcon },
-                { id: 'design', label: 'Diseño y Colores', icon: PaletteIcon },
-                { id: 'backup', label: 'Respaldo JSON', icon: DatabaseIcon }
-              ].map((tab) => {
-                const IconComp = tab.icon;
-                const active = adminTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setAdminTab(tab.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
-                      active
-                        ? 'text-white shadow-md'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                    style={active ? { backgroundColor: accent } : {}}
-                  >
-                    <IconComp className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-8">
-            {adminTab === 'perfumes' && (
-              <div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                  <div className="relative flex-1 max-w-md">
-                    <SearchIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input
-                      type="text"
-                      value={adminSearch}
-                      onChange={(e) => setAdminSearch(e.target.value)}
-                      placeholder="Filtrar perfumes..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"
-                    />
+          {/* Panel completo de Propietario */}
+          {isOwnerAuthenticated && isOwnerPanelOpen && (
+            <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+              <div className="bg-white rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-fadeIn">
+                <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                      Administración — {config.brandName || "Mianella"}
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Edita productos, categorías, diseño y respaldos JSON
+                    </p>
                   </div>
 
-                  <button
-                    onClick={() => {
-                      setIsNewProduct(true);
-                      setEditingProduct({
-                        id: `perf-${Date.now()}`,
-                        name: '',
-                        brand: '',
-                        category: draftConfig.categories?.[0] || 'Diseñador',
-                        gender: 'Caballero',
-                        size: '100 ml EDP',
-                        price: 0,
-                        oldPrice: null,
-                        stock: 'En stock',
-                        notes: '',
-                        description: '',
-                        featured: false,
-                        image: ''
-                      });
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-md"
-                    style={{ backgroundColor: accent }}
-                  >
-                    <PlusIcon className="w-4 h-4" />
-                    <span>Agregar Nuevo Perfume</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setIsOwnerPanelOpen(false)}
+                      className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 flex items-center gap-1.5"
+                    >
+                      <EyeIcon className="w-4 h-4" />
+                      <span>Ver tienda</span>
+                    </button>
+                    <button
+                      onClick={handleOwnerLogout}
+                      className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 flex items-center gap-1.5"
+                    >
+                      <LogOutIcon className="w-4 h-4" />
+                      <span>Salir</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
-                      <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
-                          <th className="py-3.5 px-4">Orden</th>
-                          <th className="py-3.5 px-4">Perfume</th>
-                          <th className="py-3.5 px-4">Categoría / Género</th>
-                          <th className="py-3.5 px-4">Precio</th>
-                          <th className="py-3.5 px-4">Stock</th>
-                          <th className="py-3.5 px-4 text-right">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 text-sm">
-                        {filteredAdminProducts.map((perf, idx) => (
-                          <tr key={perf.id} className="hover:bg-purple-50/30 transition">
-                            <td className="py-3 px-4 whitespace-nowrap">
-                              <div className="flex items-center gap-1">
-                                <button
-                                  disabled={idx === 0}
-                                  onClick={() => handleMoveProduct(idx, -1)}
-                                  className="p-1.5 rounded-lg hover:bg-slate-200 disabled:opacity-30"
-                                >
-                                  <ArrowUpIcon className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  disabled={idx === filteredAdminProducts.length - 1}
-                                  onClick={() => handleMoveProduct(idx, 1)}
-                                  className="p-1.5 rounded-lg hover:bg-slate-200 disabled:opacity-30"
-                                >
-                                  <ArrowDownIcon className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </td>
+                {/* Pestañas */}
+                <div className="px-5 pt-3 border-b border-slate-200 flex gap-2 overflow-x-auto bg-white">
+                  {[
+                    { id: "products", label: "Fragancias", icon: PackageIcon },
+                    { id: "categories", label: "Categorías", icon: LayersIcon },
+                    { id: "design", label: "Diseño y Colores", icon: PaletteIcon },
+                    { id: "texts", label: "Textos y WhatsApp", icon: TypeIcon },
+                    { id: "backup", label: "Respaldos JSON", icon: DatabaseIcon }
+                  ].map((tab) => {
+                    const TabIcon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition whitespace-nowrap ${
+                          active
+                            ? "border-purple-700 text-purple-800 bg-purple-50/50"
+                            : "border-transparent text-slate-500 hover:text-slate-800"
+                        }`}
+                      >
+                        <TabIcon className="w-4 h-4" />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                            <td className="py-3 px-4">
-                              <div className="flex items-center gap-3">
-                                <img
-                                  src={perf.image}
-                                  alt={perf.name}
-                                  className="w-12 h-14 object-contain rounded-lg border border-slate-200 bg-white p-1 shrink-0"
-                                />
-                                <div>
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-bold text-slate-900">{perf.name}</span>
-                                    {perf.featured && <StarIcon filled className="w-3.5 h-3.5 text-amber-500" />}
-                                  </div>
-                                  <p className="text-xs text-slate-500">{perf.brand} • {perf.size}</p>
-                                </div>
-                              </div>
-                            </td>
+                {/* Contenido de pestañas */}
+                <div className="flex-1 overflow-y-auto p-5 space-y-6">
+                  {activeTab === "products" && (
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h3 className="font-bold text-base">
+                          Catálogo ({products.length} fragancias)
+                        </h3>
+                        <button
+                          onClick={() =>
+                            setEditingProduct({
+                              id: "",
+                              name: "",
+                              brand: "",
+                              category: config.categories?.[0] || "Árabe",
+                              gender: "Caballero",
+                              size: "100 ml EDP",
+                              price: 0,
+                              oldPrice: null,
+                              stock: "En stock",
+                              notes: "",
+                              description: "",
+                              featured: false,
+                              image: "",
+                              sortOrder: products.length
+                            })
+                          }
+                          style={{ backgroundColor: colors.accent }}
+                          className="px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+                        >
+                          <PlusIcon className="w-4 h-4" />
+                          <span>Nueva fragancia</span>
+                        </button>
+                      </div>
 
-                            <td className="py-3 px-4 whitespace-nowrap">
-                              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mr-1.5">
-                                {perf.category}
-                              </span>
-                              <span className="text-xs text-slate-500">{perf.gender}</span>
-                            </td>
+                      {editingProduct && (
+                        <form
+                          onSubmit={handleSaveProduct}
+                          className="bg-purple-50/50 border border-purple-200 rounded-2xl p-4 space-y-3"
+                        >
+                          <div className="flex items-center justify-between">
+                            <h4 className="font-bold text-sm text-purple-950">
+                              {editingProduct.id ? "Editar fragancia" : "Agregar nueva fragancia"}
+                            </h4>
+                            <button
+                              type="button"
+                              onClick={() => setEditingProduct(null)}
+                              className="text-slate-500 hover:text-slate-800"
+                            >
+                              <XIcon className="w-4 h-4" />
+                            </button>
+                          </div>
 
-                            <td className="py-3 px-4 whitespace-nowrap font-bold">
-                              {formatPrice(perf.price, draftConfig.currency, draftConfig.currencyPos)}
-                            </td>
-
-                            <td className="py-3 px-4 whitespace-nowrap">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Nombre *</label>
+                              <input
+                                type="text"
+                                required
+                                value={editingProduct.name}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Marca</label>
+                              <input
+                                type="text"
+                                value={editingProduct.brand || ""}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, brand: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Categoría</label>
                               <select
-                                value={perf.stock}
-                                onChange={(e) => saveProduct({ ...perf, stock: e.target.value }, false)}
-                                className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white"
+                                value={editingProduct.category || ""}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              >
+                                {(config.categories || ["Diseñador", "Árabe", "Nicho"]).map((c) => (
+                                  <option key={c} value={c}>{c}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Género</label>
+                              <select
+                                value={editingProduct.gender || "Caballero"}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, gender: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              >
+                                <option value="Caballero">Caballero</option>
+                                <option value="Dama">Dama</option>
+                                <option value="Unisex">Unisex</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Tamaño</label>
+                              <input
+                                type="text"
+                                value={editingProduct.size || ""}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, size: e.target.value })}
+                                placeholder="100 ml EDP"
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Disponibilidad</label>
+                              <select
+                                value={editingProduct.stock || "En stock"}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, stock: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
                               >
                                 <option value="En stock">En stock</option>
                                 <option value="Pocas unidades">Pocas unidades</option>
                                 <option value="Bajo pedido">Bajo pedido</option>
                                 <option value="Agotado">Agotado</option>
                               </select>
-                            </td>
-
-                            <td className="py-3 px-4 whitespace-nowrap text-right">
-                              <div className="inline-flex items-center gap-1.5">
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Precio ({config.currency})</label>
+                              <input
+                                type="number"
+                                value={editingProduct.price ?? 0}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">Precio anterior (opcional)</label>
+                              <input
+                                type="number"
+                                value={editingProduct.oldPrice ?? ""}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, oldPrice: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold mb-1">URL de imagen o archivo</label>
+                              <div className="flex gap-1.5">
+                                <input
+                                  type="text"
+                                  value={editingProduct.image || ""}
+                                  onChange={(e) => setEditingProduct({ ...editingProduct, image: e.target.value })}
+                                  placeholder="https://..."
+                                  className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                                />
                                 <button
-                                  onClick={() => {
-                                    setIsNewProduct(false);
-                                    setEditingProduct({ ...perf });
-                                  }}
-                                  className="p-2 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100"
+                                  type="button"
+                                  onClick={() => productImgInputRef.current?.click()}
+                                  className="px-2.5 py-2 rounded-xl border bg-white hover:bg-slate-50"
+                                  title="Subir imagen"
+                                >
+                                  <UploadIcon className="w-4 h-4" />
+                                </button>
+                                <input
+                                  ref={productImgInputRef}
+                                  type="file"
+                                  accept="image/*"
+                                  onChange={handleProductImageFile}
+                                  className="hidden"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold mb-1">Notas olfativas</label>
+                            <input
+                              type="text"
+                              value={editingProduct.notes || ""}
+                              onChange={(e) => setEditingProduct({ ...editingProduct, notes: e.target.value })}
+                              className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold mb-1">Descripción</label>
+                            <textarea
+                              rows="2"
+                              value={editingProduct.description || ""}
+                              onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                              className="w-full px-3 py-2 rounded-xl border bg-white text-sm"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between pt-1">
+                            <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={!!editingProduct.featured}
+                                onChange={(e) => setEditingProduct({ ...editingProduct, featured: e.target.checked })}
+                              />
+                              <span>Marcar como destacada</span>
+                            </label>
+
+                            <button
+                              type="submit"
+                              style={{ backgroundColor: colors.accent }}
+                              className="px-5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold"
+                            >
+                              Guardar fragancia
+                            </button>
+                          </div>
+                        </form>
+                      )}
+
+                      <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                        {[...products]
+                          .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999))
+                          .map((p, idx) => (
+                            <div key={p.id} className="p-3 flex items-center justify-between gap-3 bg-white hover:bg-slate-50/70">
+                              <div className="flex items-center gap-3 min-w-0">
+                                {p.image && (
+                                  <img src={p.image} alt={p.name} className="w-11 h-14 object-cover rounded-lg shrink-0" />
+                                )}
+                                <div className="min-w-0">
+                                  <p className="font-bold text-sm truncate">{p.name}</p>
+                                  <p className="text-xs text-slate-500">
+                                    {p.brand} • {p.category} • {formatMoney(p.price, config)} • {p.stock}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  onClick={() => moveProductOrder(idx, -1)}
+                                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600"
+                                  title="Subir"
+                                >
+                                  <ArrowUpIcon className="w-4 h-4" />
+                                </button>
+                                <button
+                                  onClick={() => moveProductOrder(idx, 1)}
+                                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600"
+                                  title="Bajar"
+                                >
+                                  <ArrowDownIcon className="w-4 h-4" />
+                                </button>
+                                <button
+                                  onClick={() => setEditingProduct(p)}
+                                  className="p-1.5 rounded-lg hover:bg-purple-50 text-purple-700"
+                                  title="Editar"
                                 >
                                   <Edit3Icon className="w-4 h-4" />
                                 </button>
                                 <button
-                                  onClick={() => handleDuplicateProduct(perf)}
-                                  className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200"
-                                >
-                                  <CopyIcon className="w-4 h-4" />
-                                </button>
-                                <button
-                                  onClick={() =>
-                                    setConfirmDialog({
-                                      title: 'Eliminar Perfume',
-                                      message: `¿Eliminar "${perf.name}" del catálogo?`,
-                                      onConfirm: () => deleteProduct(perf.id)
-                                    })
-                                  }
-                                  className="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100"
+                                  onClick={() => handleDeleteProduct(p.id)}
+                                  className="p-1.5 rounded-lg hover:bg-rose-50 text-rose-600"
+                                  title="Eliminar"
                                 >
                                   <Trash2Icon className="w-4 h-4" />
                                 </button>
                               </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            )}
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  )}
 
-            {adminTab === 'texts' && (
-              <div className="space-y-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <div className="flex justify-between items-center border-b pb-4">
-                  <h2 className="text-lg font-bold">Marca, Logo y WhatsApp</h2>
-                  <button
-                    onClick={() => saveStoreConfig(draftConfig)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white"
-                    style={{ backgroundColor: accent }}
-                  >
-                    <SaveIcon className="w-4 h-4" />
-                    <span>Guardar Cambios</span>
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="block text-xs font-bold uppercase text-slate-600">Logotipo</label>
-                    <div className="flex items-center gap-4">
-                      {draftConfig.logo && (
-                        <img src={draftConfig.logo} alt="Logo" className="h-16 w-16 object-contain rounded-xl border p-1" />
-                      )}
-                      <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 cursor-pointer">
-                        <UploadIcon className="w-4 h-4" />
-                        <span>Subir Logo</span>
+                  {activeTab === "categories" && (
+                    <div className="space-y-4 max-w-lg">
+                      <h3 className="font-bold text-base">Categorías del catálogo</h3>
+                      <div className="flex gap-2">
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) =>
-                            handleImageFileUpload(e.target.files?.[0], (b64) =>
-                              setDraftConfig({ ...draftConfig, logo: b64 })
-                            )
-                          }
+                          type="text"
+                          value={newCategoryName}
+                          onChange={(e) => setNewCategoryName(e.target.value)}
+                          placeholder="Ej. Árabe, Diseñador, Nicho..."
+                          className="flex-1 px-3.5 py-2 rounded-xl border text-sm"
                         />
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-600 mb-1">WhatsApp</label>
-                      <input
-                        type="text"
-                        value={draftConfig.whatsapp || ''}
-                        onChange={(e) => setDraftConfig({ ...draftConfig, whatsapp: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-600 mb-1">Moneda</label>
-                      <input
-                        type="text"
-                        value={draftConfig.currency || ''}
-                        onChange={(e) => setDraftConfig({ ...draftConfig, currency: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {adminTab === 'categories' && (
-              <div className="max-w-xl bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <h2 className="text-lg font-bold">Categorías del Catálogo</h2>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const trimmed = newCategoryName.trim();
-                    if (!trimmed || (draftConfig.categories || []).includes(trimmed)) return;
-                    setNewCategoryName('');
-                    saveStoreConfig({
-                      ...draftConfig,
-                      categories: [...(draftConfig.categories || []), trimmed]
-                    });
-                  }}
-                  className="flex gap-2"
-                >
-                  <input
-                    type="text"
-                    value={newCategoryName}
-                    onChange={(e) => setNewCategoryName(e.target.value)}
-                    placeholder="Nueva categoría..."
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="px-5 py-2.5 rounded-xl text-sm font-bold text-white"
-                    style={{ backgroundColor: accent }}
-                  >
-                    Agregar
-                  </button>
-                </form>
-                <div className="space-y-2">
-                  {(draftConfig.categories || []).map((cat) => (
-                    <div key={cat} className="flex items-center justify-between p-3 rounded-xl border bg-slate-50">
-                      <span className="font-semibold text-sm">{cat}</span>
-                      <button
-                        onClick={() =>
-                          saveStoreConfig({
-                            ...draftConfig,
-                            categories: draftConfig.categories.filter((c) => c !== cat)
-                          })
-                        }
-                        className="p-1.5 text-rose-600 hover:bg-rose-100 rounded-lg"
-                      >
-                        <Trash2Icon className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {adminTab === 'design' && (
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-                <div className="flex justify-between items-center border-b pb-4">
-                  <h2 className="text-lg font-bold">Diseño y Colores</h2>
-                  <button
-                    onClick={() => saveStoreConfig(draftConfig)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white"
-                    style={{ backgroundColor: accent }}
-                  >
-                    <SaveIcon className="w-4 h-4" />
-                    <span>Guardar Diseño</span>
-                  </button>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {[
-                    { key: 'bgMain', label: 'Fondo Principal' },
-                    { key: 'bgCard', label: 'Fondo Tarjetas' },
-                    { key: 'accent', label: 'Color Principal' },
-                    { key: 'textPrimary', label: 'Texto Principal' },
-                    { key: 'promoBg', label: 'Barra Superior' }
-                  ].map((c) => (
-                    <div key={c.key} className="flex items-center justify-between p-3 rounded-xl border bg-slate-50">
-                      <span className="text-xs font-bold">{c.label}</span>
-                      <input
-                        type="color"
-                        value={draftConfig.design?.colors?.[c.key] || '#6d4c9f'}
-                        onChange={(e) =>
-                          setDraftConfig({
-                            ...draftConfig,
-                            design: {
-                              ...draftConfig.design,
-                              colors: { ...draftConfig.design.colors, [c.key]: e.target.value }
+                        <button
+                          onClick={() => {
+                            const clean = newCategoryName.trim();
+                            if (!clean) return;
+                            const current = config.categories || [];
+                            if (!current.includes(clean)) {
+                              setConfig((prev) => ({ ...prev, categories: [...current, clean] }));
+                              notify("Categoría agregada");
                             }
-                          })
-                        }
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+                            setNewCategoryName("");
+                          }}
+                          style={{ backgroundColor: colors.accent }}
+                          className="px-4 py-2 rounded-xl text-white text-sm font-semibold"
+                        >
+                          Agregar
+                        </button>
+                      </div>
 
-            {adminTab === 'backup' && (
-              <div className="max-w-2xl bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <h2 className="text-lg font-bold">Respaldo y Restauración JSON</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <button
-                    onClick={handleExportJSON}
-                    className="flex items-center justify-center gap-2 p-5 rounded-2xl border-2 border-purple-200 bg-purple-50 text-purple-900 font-bold text-sm"
-                  >
-                    <DownloadIcon className="w-5 h-5" />
-                    <span>Exportar JSON Actual</span>
-                  </button>
-                  <label className="flex items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 font-bold text-sm cursor-pointer">
-                    <UploadIcon className="w-5 h-5" />
-                    <span>Importar Archivo JSON</span>
-                    <input type="file" accept=".json,application/json" className="hidden" onChange={handleImportJSONFile} />
-                  </label>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {editingProduct && (
-            <div
-              onClick={() => setEditingProduct(null)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-            >
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border my-8 max-h-[90vh] overflow-y-auto"
-              >
-                <div className="flex items-center justify-between border-b pb-4 mb-6">
-                  <h3 className="text-xl font-extrabold">
-                    {isNewProduct ? 'Agregar Nueva Fragancia' : `Editar: ${editingProduct.name}`}
-                  </h3>
-                  <button onClick={() => setEditingProduct(null)} className="p-2 rounded-full hover:bg-slate-100">
-                    <XIcon className="w-5 h-5" />
-                  </button>
-                </div>
-
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    saveProduct(editingProduct, isNewProduct);
-                    setEditingProduct(null);
-                  }}
-                  className="space-y-4"
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Nombre *</label>
-                      <input
-                        type="text"
-                        required
-                        value={editingProduct.name}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Marca *</label>
-                      <input
-                        type="text"
-                        required
-                        value={editingProduct.brand}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, brand: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Categoría</label>
-                      <select
-                        value={editingProduct.category}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
-                      >
-                        {(draftConfig.categories || ['Diseñador', 'Árabe', 'Nicho']).map((c) => (
-                          <option key={c} value={c}>{c}</option>
+                      <div className="flex flex-wrap gap-2">
+                        {(config.categories || []).map((cat) => (
+                          <span
+                            key={cat}
+                            className="px-3 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-sm font-medium flex items-center gap-2"
+                          >
+                            <span>{cat}</span>
+                            <button
+                              onClick={() =>
+                                setConfig((prev) => ({
+                                  ...prev,
+                                  categories: (prev.categories || []).filter((c) => c !== cat)
+                                }))
+                              }
+                              className="text-rose-500 hover:text-rose-700"
+                            >
+                              <XIcon className="w-3.5 h-3.5" />
+                            </button>
+                          </span>
                         ))}
-                      </select>
+                      </div>
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Género</label>
-                      <select
-                        value={editingProduct.gender}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, gender: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
-                      >
-                        <option value="Caballero">Caballero</option>
-                        <option value="Dama">Dama</option>
-                        <option value="Unisex">Unisex</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Tamaño</label>
-                      <input
-                        type="text"
-                        value={editingProduct.size}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, size: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Stock</label>
-                      <select
-                        value={editingProduct.stock}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, stock: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
-                      >
-                        <option value="En stock">En stock</option>
-                        <option value="Pocas unidades">Pocas unidades</option>
-                        <option value="Bajo pedido">Bajo pedido</option>
-                        <option value="Agotado">Agotado</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Precio ({draftConfig.currency}) *</label>
-                      <input
-                        type="number"
-                        required
-                        value={editingProduct.price}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Precio Anterior (Oferta)</label>
-                      <input
-                        type="number"
-                        value={editingProduct.oldPrice || ''}
-                        onChange={(e) =>
-                          setEditingProduct({
-                            ...editingProduct,
-                            oldPrice: e.target.value ? Number(e.target.value) : null
-                          })
-                        }
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                  </div>
+                  )}
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Notas Olfativas</label>
-                    <textarea
-                      rows={2}
-                      value={editingProduct.notes || ''}
-                      onChange={(e) => setEditingProduct({ ...editingProduct, notes: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
+                  {activeTab === "design" && (
+                    <div className="space-y-6 max-w-2xl">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-semibold mb-1">Tipografía</label>
+                          <select
+                            value={config.design?.fontPair || "boutique"}
+                            onChange={(e) =>
+                              setConfig((prev) => ({
+                                ...prev,
+                                design: { ...prev.design, fontPair: e.target.value }
+                              }))
+                            }
+                            className="w-full px-3 py-2 rounded-xl border text-sm"
+                          >
+                            {Object.entries(FONT_PAIRINGS).map(([k, v]) => (
+                              <option key={k} value={k}>{v.name}</option>
+                            ))}
+                          </select>
+                        </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Descripción</label>
-                    <textarea
-                      rows={2}
-                      value={editingProduct.description || ''}
-                      onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
+                        <div>
+                          <label className="block text-xs font-semibold mb-1">Columnas en escritorio</label>
+                          <select
+                            value={config.design?.gridCols || 4}
+                            onChange={(e) =>
+                              setConfig((prev) => ({
+                                ...prev,
+                                design: { ...prev.design, gridCols: Number(e.target.value) }
+                              }))
+                            }
+                            className="w-full px-3 py-2 rounded-xl border text-sm"
+                          >
+                            <option value={2}>2 columnas</option>
+                            <option value={3}>3 columnas</option>
+                            <option value={4}>4 columnas</option>
+                          </select>
+                        </div>
+                      </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">URL de Imagen o Subir Foto</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={editingProduct.image || ''}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, image: e.target.value })}
-                        className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 cursor-pointer">
-                        <UploadIcon className="w-4 h-4" />
-                        <span>Subir</span>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {[
+                          { key: "bgMain", label: "Fondo general" },
+                          { key: "bgCard", label: "Fondo tarjeta" },
+                          { key: "accent", label: "Color principal" },
+                          { key: "promoBg", label: "Barra promo" }
+                        ].map((c) => (
+                          <div key={c.key} className="bg-slate-50 p-3 rounded-2xl border">
+                            <label className="block text-xs font-semibold mb-1.5">{c.label}</label>
+                            <input
+                              type="color"
+                              value={colors[c.key] || "#6d4c9f"}
+                              onChange={(e) =>
+                                setConfig((prev) => ({
+                                  ...prev,
+                                  design: {
+                                    ...prev.design,
+                                    colors: { ...prev.design.colors, [c.key]: e.target.value }
+                                  }
+                                }))
+                              }
+                              className="w-full h-9 rounded-lg cursor-pointer"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => logoInputRef.current?.click()}
+                          className="px-4 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 hover:bg-slate-50"
+                        >
+                          <UploadIcon className="w-4 h-4" />
+                          <span>Cambiar logo</span>
+                        </button>
                         <input
+                          ref={logoInputRef}
                           type="file"
                           accept="image/*"
+                          onChange={handleLogoFile}
                           className="hidden"
-                          onChange={(e) =>
-                            handleImageFileUpload(e.target.files?.[0], (b64) =>
-                              setEditingProduct({ ...editingProduct, image: b64 })
-                            )
-                          }
                         />
-                      </label>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  <label className="flex items-center gap-2 pt-1 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(editingProduct.featured)}
-                      onChange={(e) => setEditingProduct({ ...editingProduct, featured: e.target.checked })}
-                      className="w-4 h-4"
-                    />
-                    <span className="text-sm font-semibold">Fragancia Destacada (Top)</span>
-                  </label>
+                  {activeTab === "texts" && (
+                    <div className="space-y-4 max-w-2xl">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-semibold mb-1">WhatsApp (con código de país)</label>
+                          <input
+                            type="text"
+                            value={config.whatsapp || ""}
+                            onChange={(e) => setConfig({ ...config, whatsapp: e.target.value })}
+                            className="w-full px-3 py-2 rounded-xl border text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold mb-1">Moneda</label>
+                          <input
+                            type="text"
+                            value={config.currency || "C$"}
+                            onChange={(e) => setConfig({ ...config, currency: e.target.value })}
+                            className="w-full px-3 py-2 rounded-xl border text-sm"
+                          />
+                        </div>
+                      </div>
 
-                  <div className="flex justify-end gap-3 pt-4 border-t">
-                    <button
-                      type="button"
-                      onClick={() => setEditingProduct(null)}
-                      className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100"
-                    >
-                      Cancelar
-                    </button>
-                    <button
-                      type="submit"
-                      className="px-6 py-2.5 rounded-xl text-sm font-bold text-white"
-                      style={{ backgroundColor: accent }}
-                    >
-                      Guardar Perfume
-                    </button>
-                  </div>
-                </form>
+                      <div>
+                        <label className="block text-xs font-semibold mb-1">Barra superior</label>
+                        <input
+                          type="text"
+                          value={texts.promoText || ""}
+                          onChange={(e) =>
+                            setConfig({ ...config, texts: { ...texts, promoText: e.target.value } })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1">Título principal</label>
+                        <input
+                          type="text"
+                          value={texts.heroHeadline || ""}
+                          onChange={(e) =>
+                            setConfig({ ...config, texts: { ...texts, heroHeadline: e.target.value } })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1">Eslogan</label>
+                        <textarea
+                          rows="2"
+                          value={texts.slogan || ""}
+                          onChange={(e) =>
+                            setConfig({ ...config, texts: { ...texts, slogan: e.target.value } })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1">Info de envío (pie de página)</label>
+                        <input
+                          type="text"
+                          value={texts.footerBio || ""}
+                          onChange={(e) =>
+                            setConfig({ ...config, texts: { ...texts, footerBio: e.target.value } })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border text-sm"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "backup" && (
+                    <div className="space-y-4 max-w-xl">
+                      <h3 className="font-bold text-base">Respaldo y restauración</h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        Descarga una copia en JSON para guardarla en tu dispositivo o importar un respaldo anterior.
+                      </p>
+                      <div className="flex flex-wrap gap-3">
+                        <button
+                          onClick={handleExportJSON}
+                          style={{ backgroundColor: colors.accent }}
+                          className="px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-2"
+                        >
+                          <DownloadIcon className="w-4 h-4" />
+                          <span>Descargar JSON</span>
+                        </button>
+
+                        <button
+                          onClick={() => importInputRef.current?.click()}
+                          className="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-50"
+                        >
+                          <UploadIcon className="w-4 h-4" />
+                          <span>Importar JSON</span>
+                        </button>
+                        <input
+                          ref={importInputRef}
+                          type="file"
+                          accept=".json,application/json"
+                          onChange={handleImportJSON}
+                          className="hidden"
+                        />
+
+                        <button
+                          onClick={handleResetFactory}
+                          className="px-4 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-amber-100"
+                        >
+                          <RotateCcwIcon className="w-4 h-4" />
+                          <span>Restaurar inicial</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
@@ -2737,7 +1980,7 @@
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
+    const root = ReactDOM.createRoot(document.getElementById("root"));
     root.render(<App />);
   </script>
 </body>

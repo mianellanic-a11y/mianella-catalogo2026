@@ -3767,11 +3767,45 @@ Descarga el archivo mianella-catalogo-actualizado-v2.html, abre su contenido (o 
 
 ¿Quieres que revisemos o ajustemos algo más antes de subirlo a GitHub?
 
+Me dice que es muy pesado
 
-Se alcanzó el límite. Se restablece el 11:45 a.m.
-Se alcanzó el límite · Se restablece el 11:45 a.m.
-Ver uso
-Actualizar
+Eso pasa cuando intentas subir demasiados archivos de golpe o algún archivo individual supera el límite permitido (por ejemplo, en GitHub el límite web es de 25 MB por archivo y a veces se traba si subes muchas fotos pesadas a la vez).
+
+Para solucionarlo sin complicaciones, haz lo siguiente:
+
+Sube por partes (en lotes): En lugar de arrastrar toda la carpeta de una vez, selecciona y sube de 10 a 15 archivos por tanda (primero el archivo index.html, luego las imágenes en grupos pequeños).
+
+Revisa el tamaño de las fotos o videos: Si alguna foto del catálogo pesa más de 5 MB (o si tienes algún video), comprímela antes de subirla usando una página gratuita como TinyPNG o iLoveIMG, o pásala a formato .jpg / .webp.
+
+Evita subir carpetas comprimidas (.zip): Si estás intentando subir un .zip, descomprímelo primero en tu computadora o teléfono y sube los archivos sueltos.
+
+¿Qué archivo o carpeta exacta estás intentando subir y en qué plataforma te sale el aviso? Si me dices qué contiene (por ejemplo, "la carpeta de fotos del catálogo en GitHub"), te digo cómo reducirlo rápido.
+
+Y no puedes hacerlo menos pesado?
+
+Sí, claro, puedo hacerlo mucho más ligero, pero ahora mismo no tengo el archivo o el código en esta conversación para comprimirlo o reducirlo.
+
+Si me lo pasas por aquí (o si es un código, me lo pegas directamente; o si es un archivo, me dices qué contiene), lo optimizo al instante para que pese casi nada. ¿Qué es exactamente lo que estás intentando subir?
+
+Agrega la actualización que hice en l Json al código
+
+Tu archivo HTML actualizado (index.html) está listo para subir directamente a tu repositorio en GitHub:
+
+Ícono de HTML
+index
+ HTML 
+Cambios aplicados:
+
+Catálogo e inventario: Se integraron los 83 perfumes y sus estados de disponibilidad desde tu archivo JSON de respaldo (2026-12-12).   
+mianella-catalogo-respaldo-2026-12-12 (1).json
+
+Configuración e identidad visual: Se actualizó storeConfig con tu nuevo logo, colores y textos de tienda.   
+mianella-catalogo-respaldo-2026-12-12 (1).json
+
+Correcciones de enlace y formato: Se repararon tres variables en la generación de enlaces de WhatsApp y precios que habían perdido el símbolo $ al guardarse en Word.   
+Código última actualización (1).docx
+
+
 
 
 
@@ -5420,7 +5454,7 @@ Se procesó y analizó mediante código
         maximumFractionDigits: 2
       });
       const symbol = config?.currency || 'C$';
-      return config?.currencyPos === 'after' ? `${formatted} ${symbol}` : `${symbol}${formatted}`;
+      return config?.currencyPos === 'after' ? `${formatted} {symbol}${formatted}`;
     }
     function getStockBadgeStyle(stock) {
       switch (stock) {

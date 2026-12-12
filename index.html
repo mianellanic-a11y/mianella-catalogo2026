@@ -297,7 +297,7 @@
     "showAnnouncement": true,
     "heroBadge": "MIANELLA PERFUMERÍA",
     "heroTitle": "CATÁLOGO 2026",
-    "heroSubtitle": "Fragancias 100% originales y maquillaje seleccionado. Te asesoramos paso a paso para que encuentres tu estilo ideal",
+    "heroSubtitle": "Fragancias 100% originales y seleccionadas. Te asesoramos paso a paso para que encuentres tu estilo ideal",
     "primaryCtaText": "Explorar Catálogo",
     "secondaryCtaText": "Asesoría Personalizada",
     "showHero": true,
@@ -320,8 +320,7 @@
     "categories": [
       "Diseñador",
       "Árabe",
-      "Nicho",
-      "Maquillaje"
+      "Nicho"
     ],
     "texts": {
       "promoText": "ENVÍOS A TODA NICARAGUA",
@@ -330,14 +329,14 @@
       "heroHeadline": "CATÁLOGO 2026",
       "slogan": "Fragancias 100% originales. Te asesoramos paso a paso para que puedas encontrar tu fragancia ideal",
       "heroCtaText": "Explorar Catálogo",
-      "searchPlaceholder": "Buscar perfume, maquillaje, marca o notas...",
+      "searchPlaceholder": "Buscar perfume, marca o notas...",
       "categoryPrefix": "Categoría:",
       "allCategoriesLabel": "Todas",
       "genderAll": "Todos",
       "genderWomen": "Dama",
       "genderMen": "Caballero",
       "genderUnisex": "Unisex",
-      "emptyTitle": "No encontramos productos",
+      "emptyTitle": "No encontramos fragancias",
       "emptySubtitle": "Intenta con otra búsqueda o explora todas nuestras categorías disponibles.",
       "stockAvailable": "En stock",
       "stockLow": "Pocas unidades",
@@ -1550,34 +1549,6 @@
       "notes": "Dulce, Coco, Ámbar, Vainilla, Tropical, Frutado, Iris",
       "description": "Un cóctel seductor y tropical, como si combinaras algo cremoso, dulce y exótico con un toque oscuro y cálido que se queda pegado a la piel.",
       "image": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.72158.2x.avif"
-    },
-    {
-      "id": "maq-1796900000001",
-      "name": "Gloss Lip Oil Hidratante",
-      "brand": "Mianella Beauty",
-      "category": "Maquillaje",
-      "gender": "Dama",
-      "size": "5 ml",
-      "price": 450,
-      "stock": "En stock",
-      "featured": true,
-      "notes": "Acabado espejo no pegajoso, aceite nutritivo, aroma suave dulce",
-      "description": "Aporta brillo jugoso e hidratación confortable para usar solo o sobre tu labial favorito.",
-      "image": ""
-    },
-    {
-      "id": "maq-1796900000002",
-      "name": "Rubor Líquido Mate Terciopelo",
-      "brand": "Mianella Beauty",
-      "category": "Maquillaje",
-      "gender": "Dama",
-      "size": "10 ml",
-      "price": 520,
-      "stock": "En stock",
-      "featured": false,
-      "notes": "Alta pigmentación modulable, fácil difuminado, larga duración",
-      "description": "Deja un rubor natural y fresco en mejillas sin levantar la base.",
-      "image": ""
     }
   ]
 };
@@ -1590,7 +1561,7 @@
       'Agotado'
     ];
 
-    const CATEGORY_OPTIONS = ['Diseñador', 'Árabe', 'Nicho', 'Maquillaje'];
+    const CATEGORY_OPTIONS = ['Diseñador', 'Árabe', 'Nicho'];
     const GENDER_OPTIONS = ['Dama', 'Caballero', 'Unisex'];
 
     const THEMES = {
@@ -1660,13 +1631,14 @@
         const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
         if (!raw) return { ...INITIAL_BACKUP_DATA.storeConfig };
         const parsed = JSON.parse(raw);
+        const filteredCategories = Array.isArray(parsed.categories)
+          ? parsed.categories.filter((c) => c !== 'Maquillaje')
+          : CATEGORY_OPTIONS;
         return {
           ...INITIAL_BACKUP_DATA.storeConfig,
           ...parsed,
           categories:
-            Array.isArray(parsed.categories) && parsed.categories.includes('Maquillaje')
-              ? parsed.categories
-              : CATEGORY_OPTIONS,
+            filteredCategories.length > 0 ? filteredCategories : CATEGORY_OPTIONS,
           ownerEmail: parsed.ownerEmail || DEFAULT_OWNER_EMAIL,
           ownerPasscode: parsed.ownerPasscode || DEFAULT_OWNER_PASSCODE
         };
@@ -1683,7 +1655,8 @@
         if (!Array.isArray(parsed) || parsed.length === 0) {
           return [...INITIAL_BACKUP_DATA.products];
         }
-        return parsed;
+        const cleaned = parsed.filter((p) => p && p.category !== 'Maquillaje');
+        return cleaned.length > 0 ? cleaned : [...INITIAL_BACKUP_DATA.products];
       } catch {
         return [...INITIAL_BACKUP_DATA.products];
       }
@@ -1802,9 +1775,9 @@
       const fontClass = config.font === 'sans' ? 'font-sans' : 'font-serif';
       const availableCategories = useMemo(() => {
         const base = Array.isArray(config.categories) && config.categories.length > 0
-          ? config.categories
+          ? config.categories.filter((c) => c !== 'Maquillaje')
           : CATEGORY_OPTIONS;
-        return base.includes('Maquillaje') ? base : [...base, 'Maquillaje'];
+        return base.length > 0 ? base : CATEGORY_OPTIONS;
       }, [config.categories]);
 
       useEffect(() => {
@@ -2049,12 +2022,10 @@
         const cleanItem = {
           id: editingProductId || productForm.id || `p-${Date.now()}`,
           name: productForm.name.trim(),
-          brand:
-            productForm.brand.trim() ||
-            (productForm.category === 'Maquillaje' ? 'Mianella Beauty' : 'Mianella Selection'),
+          brand: productForm.brand.trim() || 'Mianella Selection',
           category: productForm.category,
           gender: productForm.gender,
-          size: productForm.size.trim() || (productForm.category === 'Maquillaje' ? 'Estándar' : '100 ml'),
+          size: productForm.size.trim() || '100 ml',
           price: productForm.price === '' ? 0 : Number(productForm.price),
           stock: productForm.stock,
           featured: Boolean(productForm.featured),
@@ -2157,11 +2128,15 @@
             });
             return;
           }
-          setProducts(importedProducts);
+          setProducts(importedProducts.filter((p) => p && p.category !== 'Maquillaje'));
           if (parsed.storeConfig && typeof parsed.storeConfig === 'object') {
+            const cleanCats = Array.isArray(parsed.storeConfig.categories)
+              ? parsed.storeConfig.categories.filter((c) => c !== 'Maquillaje')
+              : CATEGORY_OPTIONS;
             setConfig((prev) => ({
               ...prev,
               ...parsed.storeConfig,
+              categories: cleanCats.length > 0 ? cleanCats : CATEGORY_OPTIONS,
               ownerEmail: prev.ownerEmail || DEFAULT_OWNER_EMAIL,
               ownerPasscode: prev.ownerPasscode || DEFAULT_OWNER_PASSCODE
             }));
@@ -2247,7 +2222,7 @@
                     {config.brandName || 'Mianella'}
                   </span>
                   <span className={`block text-[11px] uppercase tracking-widest ${currentTheme.textMuted}`}>
-                    Perfumería &amp; Maquillaje
+                    Perfumería
                   </span>
                 </div>
               </a>
@@ -2312,7 +2287,7 @@
                     <a
                       href={buildWhatsAppUrl(
                         config.whatsapp,
-                        `Hola *${config.brandName || 'Mianella'}*, me gustaría recibir asesoría personalizada para elegir fragancias o maquillaje.`
+                        `Hola *${config.brandName || 'Mianella'}*, me gustaría recibir asesoría personalizada para elegir fragancias.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2335,7 +2310,7 @@
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar perfume, maquillaje, marca o notas..."
+                  placeholder="Buscar perfume, marca o notas..."
                   className={`w-full pl-11 pr-10 py-2.5 rounded-xl border ${currentTheme.border} ${currentTheme.bgPage} text-sm focus:outline-none focus:ring-2 focus:ring-purple-400`}
                 />
                 {searchQuery && (
@@ -2697,7 +2672,7 @@
                       {config.showNotes && activeProductModal.notes && (
                         <div className="mt-4">
                           <p className={`text-xs font-bold uppercase tracking-wider ${currentTheme.textMuted} mb-1`}>
-                            {activeProductModal.category === 'Maquillaje' ? 'Acabado y características' : 'Notas aromáticas'}
+                            Notas aromáticas
                           </p>
                           <p className="text-sm leading-relaxed">
                             {activeProductModal.notes}
@@ -2786,7 +2761,7 @@
                       <ShoppingBagIcon className={`w-10 h-10 mx-auto mb-3 ${currentTheme.textMuted} opacity-50`} />
                       <p className="font-semibold mb-1">Aún no agregas productos</p>
                       <p className={`text-sm ${currentTheme.textMuted}`}>
-                        Toca <strong>Agregar al carrito</strong> en cualquier perfume o maquillaje para armar tu pedido.
+                        Toca <strong>Agregar al carrito</strong> en cualquier perfume para armar tu pedido.
                       </p>
                     </div>
                   ) : (
@@ -2935,7 +2910,7 @@
                 </div>
 
                 <p className="text-xs text-slate-500">
-                  Panel privado para administrar perfumes, maquillaje, precios, disponibilidad, diseño y respaldos JSON.
+                  Panel privado para administrar perfumes, precios, disponibilidad, diseño y respaldos JSON.
                 </p>
 
                 {loginError && (
@@ -3054,7 +3029,7 @@
                       >
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                            {editingProductId ? 'Editar producto' : 'Agregar nuevo producto (Perfume o Maquillaje)'}
+                            {editingProductId ? 'Editar producto' : 'Agregar nuevo producto'}
                           </h3>
                           {editingProductId && (
                             <button
@@ -3077,7 +3052,7 @@
                               required
                               value={productForm.name}
                               onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                              placeholder="Ej. Khamrah Qahwa o Gloss Lip Oil"
+                              placeholder="Ej. Khamrah Qahwa"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3090,7 +3065,7 @@
                               type="text"
                               value={productForm.brand}
                               onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
-                              placeholder="Ej. LATTAFA o Mianella Beauty"
+                              placeholder="Ej. LATTAFA"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3163,7 +3138,7 @@
                               type="text"
                               value={productForm.size}
                               onChange={(e) => setProductForm({ ...productForm, size: e.target.value })}
-                              placeholder="100 ml o 5 ml"
+                              placeholder="100 ml"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3196,13 +3171,13 @@
 
                         <div>
                           <label className="block text-xs font-semibold text-slate-700 mb-1">
-                            Notas aromáticas o tono/acabado
+                            Notas aromáticas
                           </label>
                           <input
                             type="text"
                             value={productForm.notes}
                             onChange={(e) => setProductForm({ ...productForm, notes: e.target.value })}
-                            placeholder="Ej. Vainilla, café, canela... o Acabado glow, tono rosa"
+                            placeholder="Ej. Vainilla, café, canela..."
                             className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                           />
                         </div>
@@ -3215,7 +3190,7 @@
                             rows="2"
                             value={productForm.description}
                             onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                            placeholder="Describe el estilo, ocasión, tono o duración..."
+                            placeholder="Describe el estilo, ocasión o duración..."
                             className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                           />
                         </div>
@@ -3695,3 +3670,4 @@
   </script>
 </body>
 </html>
+```[cite: 7]

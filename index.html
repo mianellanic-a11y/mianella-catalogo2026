@@ -1563,6 +1563,18 @@
 
     const CATEGORY_OPTIONS = ['Diseñador', 'Árabe', 'Nicho'];
     const GENDER_OPTIONS = ['Dama', 'Caballero', 'Unisex'];
+    const QUICK_BRANDS = [
+      'Lattafa',
+      'Armaf',
+      'Rasasi',
+      'Afnan',
+      'Jean Paul Gaultier',
+      'Giorgio Armani',
+      'Dior',
+      'Xerjoff',
+      'Carolina Herrera',
+      'Versace'
+    ];
 
     const THEMES = {
       lila: {
@@ -1730,10 +1742,13 @@
 
       const [showOwnerDrawer, setShowOwnerDrawer] = useState(false);
       const [activeOwnerTab, setActiveOwnerTab] = useState('productos');
+      const [ownerSearch, setOwnerSearch] = useState('');
 
       const [searchQuery, setSearchQuery] = useState('');
       const [selectedCategory, setSelectedCategory] = useState('Todas');
       const [selectedGender, setSelectedGender] = useState('Todos');
+      const [selectedBrand, setSelectedBrand] = useState('Todas');
+      const [sortBy, setSortBy] = useState('default');
       const [onlyAvailable, setOnlyAvailable] = useState(false);
       const [onlyFeatured, setOnlyFeatured] = useState(false);
 
@@ -1869,8 +1884,13 @@
         } catch {}
       };
 
+      const activeBrands = useMemo(() => {
+        const present = new Set(products.map((p) => (p.brand || '').trim()).filter(Boolean));
+        return QUICK_BRANDS.filter((b) => present.has(b));
+      }, [products]);
+
       const filteredProducts = useMemo(() => {
-        return products.filter((item) => {
+        const list = products.filter((item) => {
           const q = searchQuery.trim().toLowerCase();
           const matchesSearch =
             !q ||
@@ -1886,6 +1906,9 @@
           const matchesGender =
             selectedGender === 'Todos' || item.gender === selectedGender;
 
+          const matchesBrand =
+            selectedBrand === 'Todas' || (item.brand || '').trim() === selectedBrand;
+
           const matchesAvailable =
             !onlyAvailable ||
             (item.stock !== 'Agotado' && Boolean(item.stock));
@@ -1896,11 +1919,53 @@
             matchesSearch &&
             matchesCategory &&
             matchesGender &&
+            matchesBrand &&
             matchesAvailable &&
             matchesFeatured
           );
         });
-      }, [products, searchQuery, selectedCategory, selectedGender, onlyAvailable, onlyFeatured]);
+
+        if (sortBy === 'price-asc') {
+          return [...list].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+        }
+        if (sortBy === 'price-desc') {
+          return [...list].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+        }
+        if (sortBy === 'name-asc') {
+          return [...list].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'es'));
+        }
+        if (sortBy === 'featured') {
+          return [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        }
+        return list;
+      }, [products, searchQuery, selectedCategory, selectedGender, selectedBrand, onlyAvailable, onlyFeatured, sortBy]);
+
+      const stockStats = useMemo(() => {
+        const stats = {
+          'En stock': 0,
+          'Disponible': 0,
+          'Pocas unidades': 0,
+          'Bajo pedido': 0,
+          'Agotado': 0
+        };
+        products.forEach((p) => {
+          if (p.stock && stats[p.stock] !== undefined) stats[p.stock] += 1;
+        });
+        return stats;
+      }, [products]);
+
+      const ownerFilteredProducts = useMemo(() => {
+        const q = ownerSearch.trim().toLowerCase();
+        if (!q) return products.map((p, idx) => ({ item: p, index: idx }));
+        return products
+          .map((p, idx) => ({ item: p, index: idx }))
+          .filter(
+            ({ item }) =>
+              (item.name || '').toLowerCase().includes(q) ||
+              (item.brand || '').toLowerCase().includes(q) ||
+              (item.stock || '').toLowerCase().includes(q)
+          );
+      }, [products, ownerSearch]);
 
       const addToCart = (product) => {
         setCart((prev) => {
@@ -2011,6 +2076,16 @@
           description: product.description || '',
           image: product.image || ''
         });
+      };
+
+      const handleDuplicateProduct = (product) => {
+        const copyItem = {
+          ...product,
+          id: `p-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          name: `${product.name} (Copia)`
+        };
+        setProducts((prev) => [copyItem, ...prev]);
+        triggerToast(`Copia de "${product.name}" creada`);
       };
 
       const handleSaveProductForm = (e) => {
@@ -2172,7 +2247,6 @@
         triggerToast('Catálogo inicial restaurado');
       };
 
-      // En celular siempre 3 columnas (grid-cols-3), escalando en tablet/escritorio
       const gridColsClass = useMemo(() => {
         switch (config.gridColumns) {
           case '2':
@@ -2194,6 +2268,25 @@
         }
         return `${currentTheme.bgCard} border ${currentTheme.border} shadow-sm hover:shadow-md`;
       }, [config.cardStyle, currentTheme]);
+
+      const hasActiveFilters =
+        Boolean(searchQuery) ||
+        selectedCategory !== 'Todas' ||
+        selectedGender !== 'Todos' ||
+        selectedBrand !== 'Todas' ||
+        sortBy !== 'default' ||
+        onlyAvailable ||
+        onlyFeatured;
+
+      const clearAllFilters = () => {
+        setSearchQuery('');
+        setSelectedCategory('Todas');
+        setSelectedGender('Todos');
+        setSelectedBrand('Todas');
+        setSortBy('default');
+        setOnlyAvailable(false);
+        setOnlyFeatured(false);
+      };
 
       return (
         <div className={`min-h-screen ${currentTheme.bgPage} ${currentTheme.textMain} ${fontClass} transition-colors duration-200`}>
@@ -2303,8 +2396,8 @@
           )}
 
           <main id="catalogo" className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
-            <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-3.5 sm:p-5 mb-6 sm:mb-8 shadow-sm`}>
-              <div className="relative mb-4">
+            <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-3.5 sm:p-5 mb-6 sm:mb-8 shadow-sm space-y-4`}>
+              <div className="relative">
                 <SearchIcon className={`w-4 h-4 ${currentTheme.textMuted} absolute left-4 top-1/2 -translate-y-1/2`} />
                 <input
                   type="text"
@@ -2395,26 +2488,69 @@
                       <StarIcon filled={onlyFeatured} className="w-3.5 h-3.5" />
                       <span>Destacados</span>
                     </button>
+
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      aria-label="Ordenar catálogo"
+                      className={`px-2.5 py-1.5 rounded-full text-xs font-medium border ${currentTheme.border} ${currentTheme.bgPage} ${currentTheme.textMain} cursor-pointer`}
+                    >
+                      <option value="default">Orden: Catálogo</option>
+                      <option value="featured">Destacados primero</option>
+                      <option value="price-asc">Precio: menor a mayor</option>
+                      <option value="price-desc">Precio: mayor a menor</option>
+                      <option value="name-asc">Nombre (A–Z)</option>
+                    </select>
                   </div>
                 )}
               </div>
+
+              {activeBrands.length > 0 && (
+                <div className={`pt-3 border-t ${currentTheme.border} flex items-center gap-1.5 overflow-x-auto pb-1`}>
+                  <span className={`text-[11px] font-semibold uppercase tracking-wider shrink-0 mr-1 ${currentTheme.textMuted}`}>
+                    Marcas:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBrand('Todas')}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium shrink-0 transition cursor-pointer ${
+                      selectedBrand === 'Todas'
+                        ? `${currentTheme.accentSoft} font-bold ring-1 ring-current`
+                        : `${currentTheme.bgSubtle} ${currentTheme.textMuted}`
+                    }`}
+                  >
+                    Todas
+                  </button>
+                  {activeBrands.map((brand) => {
+                    const active = selectedBrand === brand;
+                    return (
+                      <button
+                        key={brand}
+                        type="button"
+                        onClick={() => setSelectedBrand(active ? 'Todas' : brand)}
+                        className={`px-2.5 py-1 rounded-full text-xs font-medium shrink-0 transition cursor-pointer ${
+                          active
+                            ? `${currentTheme.accentBg} text-white`
+                            : `${currentTheme.bgSubtle} ${currentTheme.textMain} hover:opacity-85`
+                        }`}
+                      >
+                        {brand}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between mb-4 sm:mb-5 px-0.5">
               <p className={`text-xs sm:text-sm ${currentTheme.textMuted}`}>
                 Mostrando <strong className={currentTheme.textMain}>{filteredProducts.length}</strong>{' '}
-                {filteredProducts.length === 1 ? 'producto' : 'productos'}
+                {filteredProducts.length === 1 ? 'fragancia' : 'fragancias'}
               </p>
-              {(searchQuery || selectedCategory !== 'Todas' || selectedGender !== 'Todos' || onlyAvailable || onlyFeatured) && (
+              {hasActiveFilters && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedCategory('Todas');
-                    setSelectedGender('Todos');
-                    setOnlyAvailable(false);
-                    setOnlyFeatured(false);
-                  }}
+                  onClick={clearAllFilters}
                   className={`text-xs font-semibold ${currentTheme.accentText} hover:underline cursor-pointer`}
                 >
                   Limpiar filtros
@@ -2424,19 +2560,13 @@
 
             {filteredProducts.length === 0 ? (
               <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-10 text-center`}>
-                <p className="text-lg font-semibold mb-2">No encontramos productos con ese filtro</p>
+                <p className="text-lg font-semibold mb-2">No encontramos fragancias con ese filtro</p>
                 <p className={`text-sm ${currentTheme.textMuted} mb-5`}>
                   Prueba buscando por otra marca, categoría, nota aromática o limpia los filtros activos.
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedCategory('Todas');
-                    setSelectedGender('Todos');
-                    setOnlyAvailable(false);
-                    setOnlyFeatured(false);
-                  }}
+                  onClick={clearAllFilters}
                   className={`px-5 py-2.5 rounded-full text-sm font-semibold text-white ${currentTheme.accentBg} ${currentTheme.accentBgHover} cursor-pointer`}
                 >
                   Ver todo el catálogo
@@ -2759,9 +2889,9 @@
                   {cart.length === 0 ? (
                     <div className="text-center py-12">
                       <ShoppingBagIcon className={`w-10 h-10 mx-auto mb-3 ${currentTheme.textMuted} opacity-50`} />
-                      <p className="font-semibold mb-1">Aún no agregas productos</p>
+                      <p className="font-semibold mb-1">Aún no agregas perfumes</p>
                       <p className={`text-sm ${currentTheme.textMuted}`}>
-                        Toca <strong>Agregar al carrito</strong> en cualquier perfume para armar tu pedido.
+                        Toca <strong>Agregar al carrito</strong> en cualquier fragancia para armar tu pedido.
                       </p>
                     </div>
                   ) : (
@@ -2845,7 +2975,7 @@
                   <div className={`p-5 border-t ${currentTheme.border} space-y-3`}>
                     <div className="flex items-center justify-between">
                       <span className={`text-sm font-medium ${currentTheme.textMuted}`}>
-                        Total estimado
+                        Total estimado ({totalCartItems} {totalCartItems === 1 ? 'unidad' : 'unidades'})
                       </span>
                       <span className="text-xl font-extrabold">
                         {formatPrice(totalCartAmount, config)}
@@ -2968,7 +3098,7 @@
                         Panel de Propietario · {config.brandName}
                       </h2>
                       <p className="text-[11px] text-slate-300">
-                        {products.length} productos en catálogo · Cambios guardados en este dispositivo
+                        {products.length} fragancias · En stock: {stockStats['En stock'] + stockStats['Disponible']} · Pocas: {stockStats['Pocas unidades']} · Bajo pedido: {stockStats['Bajo pedido']} · Agotados: {stockStats['Agotado']}
                       </p>
                     </div>
                   </div>
@@ -3029,7 +3159,7 @@
                       >
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                            {editingProductId ? 'Editar producto' : 'Agregar nuevo producto'}
+                            {editingProductId ? 'Editar fragancia' : 'Agregar nueva fragancia'}
                           </h3>
                           {editingProductId && (
                             <button
@@ -3037,134 +3167,167 @@
                               onClick={startNewProduct}
                               className="text-xs font-semibold text-purple-800 hover:underline cursor-pointer"
                             >
-                              + Nuevo producto en blanco
+                              + Nueva fragancia en blanco
                             </button>
                           )}
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Nombre del producto
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              value={productForm.name}
-                              onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                              placeholder="Ej. Khamrah Qahwa"
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Marca
-                            </label>
-                            <input
-                              type="text"
-                              value={productForm.brand}
-                              onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
-                              placeholder="Ej. LATTAFA"
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Precio ({config.currency || 'C$'})
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="any"
-                              value={productForm.price}
-                              onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
-                              placeholder="1850"
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Categoría
-                            </label>
-                            <select
-                              value={productForm.category}
-                              onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            >
-                              {availableCategories.map((c) => (
-                                <option key={c} value={c}>{c}</option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Género / Línea
-                            </label>
-                            <select
-                              value={productForm.gender}
-                              onChange={(e) => setProductForm({ ...productForm, gender: e.target.value })}
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            >
-                              {GENDER_OPTIONS.map((g) => (
-                                <option key={g} value={g}>{g}</option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Disponibilidad / Stock
-                            </label>
-                            <select
-                              value={productForm.stock}
-                              onChange={(e) => setProductForm({ ...productForm, stock: e.target.value })}
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            >
-                              {STOCK_OPTIONS.map((s) => (
-                                <option key={s} value={s}>{s}</option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Tamaño / Presentación
-                            </label>
-                            <input
-                              type="text"
-                              value={productForm.size}
-                              onChange={(e) => setProductForm({ ...productForm, size: e.target.value })}
-                              placeholder="100 ml"
-                              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                            />
-                          </div>
-
-                          <div className="sm:col-span-2">
-                            <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              URL de imagen o archivo local
-                            </label>
-                            <div className="flex gap-2">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+                          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Nombre de la fragancia
+                              </label>
                               <input
                                 type="text"
-                                value={productForm.image}
-                                onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
-                                placeholder="https://..."
-                                className="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                                required
+                                value={productForm.name}
+                                onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
+                                placeholder="Ej. Khamrah Qahwa"
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                               />
-                              <label className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
-                                <UploadIcon className="w-3.5 h-3.5" />
-                                <span>Foto</span>
-                                <input
-                                  type="file"
-                                  accept="image/*"
-                                  onChange={(e) => handleImageUpload(e, 'product')}
-                                  className="hidden"
-                                />
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Marca
                               </label>
+                              <input
+                                type="text"
+                                value={productForm.brand}
+                                onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
+                                placeholder="Ej. LATTAFA"
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Precio ({config.currency || 'C$'})
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                value={productForm.price}
+                                onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
+                                placeholder="1850"
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Categoría
+                              </label>
+                              <select
+                                value={productForm.category}
+                                onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              >
+                                {availableCategories.map((c) => (
+                                  <option key={c} value={c}>{c}</option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Género / Línea
+                              </label>
+                              <select
+                                value={productForm.gender}
+                                onChange={(e) => setProductForm({ ...productForm, gender: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              >
+                                {GENDER_OPTIONS.map((g) => (
+                                  <option key={g} value={g}>{g}</option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Disponibilidad / Stock
+                              </label>
+                              <select
+                                value={productForm.stock}
+                                onChange={(e) => setProductForm({ ...productForm, stock: e.target.value })}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              >
+                                {STOCK_OPTIONS.map((s) => (
+                                  <option key={s} value={s}>{s}</option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Tamaño / Presentación
+                              </label>
+                              <input
+                                type="text"
+                                value={productForm.size}
+                                onChange={(e) => setProductForm({ ...productForm, size: e.target.value })}
+                                placeholder="100 ml"
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Imagen (URL o foto local)
+                              </label>
+                              <div className="flex gap-2">
+                                <input
+                                  type="text"
+                                  value={productForm.image}
+                                  onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
+                                  placeholder="https://..."
+                                  className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                                />
+                                <label className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+                                  <UploadIcon className="w-3.5 h-3.5" />
+                                  <span>Foto</span>
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) => handleImageUpload(e, 'product')}
+                                    className="hidden"
+                                  />
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                              Vista previa en tarjeta
+                            </p>
+                            <div className="aspect-square rounded-xl bg-slate-100 flex items-center justify-center overflow-hidden mb-2.5">
+                              {productForm.image ? (
+                                <img
+                                  src={productForm.image}
+                                  alt={productForm.name || 'Vista previa'}
+                                  className="w-full h-full object-contain p-2"
+                                />
+                              ) : (
+                                <SparklesIcon className="w-7 h-7 text-slate-400" />
+                              )}
+                            </div>
+                            <p className="text-xs font-bold text-slate-900 truncate">
+                              {productForm.name || 'Nombre del perfume'}
+                            </p>
+                            <p className="text-[11px] text-slate-500 truncate">
+                              {productForm.brand || 'Marca'} · {productForm.size || '100 ml'}
+                            </p>
+                            <div className="flex items-center justify-between mt-1.5">
+                              <span className="text-xs font-extrabold text-purple-800">
+                                {formatPrice(productForm.price, config)}
+                              </span>
+                              <span className={`text-[10px] px-2 py-0.5 rounded-full border font-semibold ${getStockBadgeStyle(productForm.stock)}`}>
+                                {productForm.stock}
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -3203,7 +3366,7 @@
                               onChange={(e) => setProductForm({ ...productForm, featured: e.target.checked })}
                               className="rounded"
                             />
-                            <span>Marcar como producto destacado (Top)</span>
+                            <span>Marcar como fragancia destacada (Top)</span>
                           </label>
 
                           <div className="flex items-center gap-2">
@@ -3230,10 +3393,20 @@
                       </form>
 
                       <div className="space-y-2.5">
-                        <h3 className="text-sm font-bold text-slate-900">
-                          Inventario actual ({products.length})
-                        </h3>
-                        {products.map((item, index) => (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <h3 className="text-sm font-bold text-slate-900">
+                            Inventario actual ({ownerFilteredProducts.length} de {products.length})
+                          </h3>
+                          <input
+                            type="text"
+                            value={ownerSearch}
+                            onChange={(e) => setOwnerSearch(e.target.value)}
+                            placeholder="Filtrar en inventario..."
+                            className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-full sm:w-60"
+                          />
+                        </div>
+
+                        {ownerFilteredProducts.map(({ item, index }) => (
                           <div
                             key={item.id}
                             className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -3258,7 +3431,7 @@
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                            <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
                               <select
                                 value={item.stock || 'En stock'}
                                 onChange={(e) => handleQuickStockChange(item.id, e.target.value)}
@@ -3271,7 +3444,7 @@
                               <button
                                 type="button"
                                 onClick={() => moveProductOrder(index, -1)}
-                                disabled={index === 0}
+                                disabled={index === 0 || Boolean(ownerSearch.trim())}
                                 title="Subir"
                                 className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
                               >
@@ -3280,11 +3453,19 @@
                               <button
                                 type="button"
                                 onClick={() => moveProductOrder(index, 1)}
-                                disabled={index === products.length - 1}
+                                disabled={index === products.length - 1 || Boolean(ownerSearch.trim())}
                                 title="Bajar"
                                 className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
                               >
                                 <ArrowDownIcon className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDuplicateProduct(item)}
+                                title="Duplicar"
+                                className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                              >
+                                <CopyIcon className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -3670,4 +3851,3 @@
   </script>
 </body>
 </html>
-```[cite: 7]

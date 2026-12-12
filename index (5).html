@@ -297,11 +297,11 @@
     "showAnnouncement": true,
     "heroBadge": "MIANELLA PERFUMERÍA",
     "heroTitle": "CATÁLOGO 2026",
-    "heroSubtitle": "Fragancias 100% originales. Te asesoramos paso a paso para que puedas encontrar tu fragancia ideal",
-    "primaryCtaText": "Explorar Fragancias",
+    "heroSubtitle": "Fragancias 100% originales y maquillaje seleccionado. Te asesoramos paso a paso para que encuentres tu estilo ideal",
+    "primaryCtaText": "Explorar Catálogo",
     "secondaryCtaText": "Asesoría Personalizada",
     "showHero": true,
-    "footerText": "Mianella Perfumería · Fragancias 100% originales · Asesoría personalizada.",
+    "footerText": "Mianella Perfumería · Productos 100% originales · Asesoría personalizada.",
     "showCategories": true,
     "showFilters": true,
     "showQuoteCart": true,
@@ -320,7 +320,8 @@
     "categories": [
       "Diseñador",
       "Árabe",
-      "Nicho"
+      "Nicho",
+      "Maquillaje"
     ],
     "texts": {
       "promoText": "ENVÍOS A TODA NICARAGUA",
@@ -328,15 +329,15 @@
       "eyebrow": "MIANELLA PERFUMERÍA",
       "heroHeadline": "CATÁLOGO 2026",
       "slogan": "Fragancias 100% originales. Te asesoramos paso a paso para que puedas encontrar tu fragancia ideal",
-      "heroCtaText": "Explorar Fragancias",
-      "searchPlaceholder": "Buscar perfume, marca o notas (ej. vainilla, oud)...",
+      "heroCtaText": "Explorar Catálogo",
+      "searchPlaceholder": "Buscar perfume, maquillaje, marca o notas...",
       "categoryPrefix": "Categoría:",
       "allCategoriesLabel": "Todas",
       "genderAll": "Todos",
       "genderWomen": "Dama",
       "genderMen": "Caballero",
       "genderUnisex": "Unisex",
-      "emptyTitle": "No encontramos fragancias",
+      "emptyTitle": "No encontramos productos",
       "emptySubtitle": "Intenta con otra búsqueda o explora todas nuestras categorías disponibles.",
       "stockAvailable": "En stock",
       "stockLow": "Pocas unidades",
@@ -344,10 +345,10 @@
       "stockOut": "Agotado",
       "saleBadgeText": "OFERTA",
       "notesPrefix": "Notas:",
-      "cardBtnText": "Agregar",
-      "detailBtnText": "Ver detalle",
+      "cardBtnText": "Agregar al carrito",
+      "detailBtnText": "Ver detalles",
       "modalSizeLabel": "Tamaño / Presentación",
-      "modalNotesLabel": "Notas Olfativas",
+      "modalNotesLabel": "Notas / Detalles",
       "modalQtyLabel": "Cantidad",
       "modalWhatsappBtn": "Pedir por WhatsApp",
       "topCartLabel": "Cotización",
@@ -1549,6 +1550,34 @@
       "notes": "Dulce, Coco, Ámbar, Vainilla, Tropical, Frutado, Iris",
       "description": "Un cóctel seductor y tropical, como si combinaras algo cremoso, dulce y exótico con un toque oscuro y cálido que se queda pegado a la piel.",
       "image": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.72158.2x.avif"
+    },
+    {
+      "id": "maq-1796900000001",
+      "name": "Gloss Lip Oil Hidratante",
+      "brand": "Mianella Beauty",
+      "category": "Maquillaje",
+      "gender": "Dama",
+      "size": "5 ml",
+      "price": 450,
+      "stock": "En stock",
+      "featured": true,
+      "notes": "Acabado espejo no pegajoso, aceite nutritivo, aroma suave dulce",
+      "description": "Aporta brillo jugoso e hidratación confortable para usar solo o sobre tu labial favorito.",
+      "image": ""
+    },
+    {
+      "id": "maq-1796900000002",
+      "name": "Rubor Líquido Mate Terciopelo",
+      "brand": "Mianella Beauty",
+      "category": "Maquillaje",
+      "gender": "Dama",
+      "size": "10 ml",
+      "price": 520,
+      "stock": "En stock",
+      "featured": false,
+      "notes": "Alta pigmentación modulable, fácil difuminado, larga duración",
+      "description": "Deja un rubor natural y fresco en mejillas sin levantar la base.",
+      "image": ""
     }
   ]
 };
@@ -1561,7 +1590,7 @@
       'Agotado'
     ];
 
-    const CATEGORY_OPTIONS = ['Diseñador', 'Árabe', 'Nicho'];
+    const CATEGORY_OPTIONS = ['Diseñador', 'Árabe', 'Nicho', 'Maquillaje'];
     const GENDER_OPTIONS = ['Dama', 'Caballero', 'Unisex'];
 
     const THEMES = {
@@ -1634,6 +1663,10 @@
         return {
           ...INITIAL_BACKUP_DATA.storeConfig,
           ...parsed,
+          categories:
+            Array.isArray(parsed.categories) && parsed.categories.includes('Maquillaje')
+              ? parsed.categories
+              : CATEGORY_OPTIONS,
           ownerEmail: parsed.ownerEmail || DEFAULT_OWNER_EMAIL,
           ownerPasscode: parsed.ownerPasscode || DEFAULT_OWNER_PASSCODE
         };
@@ -1767,6 +1800,12 @@
 
       const currentTheme = THEMES[config.theme] || THEMES.lila;
       const fontClass = config.font === 'sans' ? 'font-sans' : 'font-serif';
+      const availableCategories = useMemo(() => {
+        const base = Array.isArray(config.categories) && config.categories.length > 0
+          ? config.categories
+          : CATEGORY_OPTIONS;
+        return base.includes('Maquillaje') ? base : [...base, 'Maquillaje'];
+      }, [config.categories]);
 
       useEffect(() => {
         try {
@@ -1900,7 +1939,7 @@
           }
           return [...prev, { product, qty: 1 }];
         });
-        triggerToast(`"${product.name}" añadido a cotización`);
+        triggerToast(`"${product.name}" añadido al carrito`);
       };
 
       const updateCartQty = (productId, delta) => {
@@ -1937,7 +1976,7 @@
         if (cart.length === 0) return '';
         const lines = cart.map(({ product, qty }) => {
           const lineTotal = (Number(product.price) || 0) * qty;
-          return `• ${qty}x ${product.name} (${product.brand || 'Fragancia'} - ${product.size || 'Estándar'}) [${product.stock || 'Consultar'}] → ${formatPrice(lineTotal, config)}`;
+          return `• ${qty}x ${product.name} (${product.brand || 'Producto'} - ${product.size || 'Estándar'}) [${product.stock || 'Consultar'}] → ${formatPrice(lineTotal, config)}`;
         });
         let text = `Hola *${config.brandName || 'Mianella'}*, me gustaría cotizar:\n${lines.join('\n')}\n\n*Total estimado:* ${formatPrice(totalCartAmount, config)}`;
         if (customerName.trim()) {
@@ -2004,16 +2043,18 @@
       const handleSaveProductForm = (e) => {
         e.preventDefault();
         if (!productForm.name.trim()) {
-          triggerToast('Escribe el nombre de la fragancia');
+          triggerToast('Escribe el nombre del producto');
           return;
         }
         const cleanItem = {
           id: editingProductId || productForm.id || `p-${Date.now()}`,
           name: productForm.name.trim(),
-          brand: productForm.brand.trim() || 'Mianella Selection',
+          brand:
+            productForm.brand.trim() ||
+            (productForm.category === 'Maquillaje' ? 'Mianella Beauty' : 'Mianella Selection'),
           category: productForm.category,
-          gender: product.gender,
-          size: productForm.size.trim() || '100 ml',
+          gender: productForm.gender,
+          size: productForm.size.trim() || (productForm.category === 'Maquillaje' ? 'Estándar' : '100 ml'),
           price: productForm.price === '' ? 0 : Number(productForm.price),
           stock: productForm.stock,
           featured: Boolean(productForm.featured),
@@ -2026,10 +2067,10 @@
           setProducts((prev) =>
             prev.map((p) => (p.id === editingProductId ? cleanItem : p))
           );
-          triggerToast(`"${cleanItem.name}" actualizada`);
+          triggerToast(`"${cleanItem.name}" actualizado`);
         } else {
           setProducts((prev) => [cleanItem, ...prev]);
-          triggerToast(`"${cleanItem.name}" agregada al catálogo`);
+          triggerToast(`"${cleanItem.name}" agregado al catálogo`);
         }
         setEditingProductId(null);
         setProductForm(emptyProductForm);
@@ -2041,7 +2082,7 @@
           setEditingProductId(null);
           setProductForm(emptyProductForm);
         }
-        triggerToast(`"${name}" eliminada`);
+        triggerToast(`"${name}" eliminado`);
       };
 
       const moveProductOrder = (index, direction) => {
@@ -2127,7 +2168,7 @@
           }
           setJsonStatus({
             type: 'success',
-            msg: `¡Catálogo restaurado con ${importedProducts.length} fragancias!`
+            msg: `¡Catálogo restaurado con ${importedProducts.length} productos!`
           });
           triggerToast('Respaldo JSON aplicado');
         } catch {
@@ -2151,20 +2192,21 @@
         setProducts([...INITIAL_BACKUP_DATA.products]);
         setJsonStatus({
           type: 'success',
-          msg: `Catálogo restablecido a los ${INITIAL_BACKUP_DATA.products.length} perfumes iniciales de Mianella.`
+          msg: `Catálogo restablecido a los ${INITIAL_BACKUP_DATA.products.length} productos iniciales de Mianella.`
         });
         triggerToast('Catálogo inicial restaurado');
       };
 
+      // En celular siempre 3 columnas (grid-cols-3), escalando en tablet/escritorio
       const gridColsClass = useMemo(() => {
         switch (config.gridColumns) {
           case '2':
-            return 'grid-cols-1 sm:grid-cols-2';
+            return 'grid-cols-3 sm:grid-cols-2';
           case '3':
-            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+            return 'grid-cols-3 lg:grid-cols-3';
           case '4':
           default:
-            return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+            return 'grid-cols-3 md:grid-cols-3 xl:grid-cols-4';
         }
       }, [config.gridColumns]);
 
@@ -2205,7 +2247,7 @@
                     {config.brandName || 'Mianella'}
                   </span>
                   <span className={`block text-[11px] uppercase tracking-widest ${currentTheme.textMuted}`}>
-                    Perfumería
+                    Perfumería &amp; Maquillaje
                   </span>
                 </div>
               </a>
@@ -2264,13 +2306,13 @@
                       href="#catalogo"
                       className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white ${currentTheme.accentBg} ${currentTheme.accentBgHover} transition shadow-sm`}
                     >
-                      <span>{config.primaryCtaText || 'Explorar Fragancias'}</span>
+                      <span>{config.primaryCtaText || 'Explorar Catálogo'}</span>
                       <ChevronRightIcon className="w-4 h-4" />
                     </a>
                     <a
                       href={buildWhatsAppUrl(
                         config.whatsapp,
-                        `Hola *${config.brandName || 'Mianella'}*, me gustaría recibir asesoría personalizada para elegir una fragancia.`
+                        `Hola *${config.brandName || 'Mianella'}*, me gustaría recibir asesoría personalizada para elegir fragancias o maquillaje.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2285,15 +2327,15 @@
             </section>
           )}
 
-          <main id="catalogo" className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-            <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-4 sm:p-5 mb-8 shadow-sm`}>
+          <main id="catalogo" className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+            <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-3.5 sm:p-5 mb-6 sm:mb-8 shadow-sm`}>
               <div className="relative mb-4">
                 <SearchIcon className={`w-4 h-4 ${currentTheme.textMuted} absolute left-4 top-1/2 -translate-y-1/2`} />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar perfume, marca o notas (ej. vainilla, oud)..."
+                  placeholder="Buscar perfume, maquillaje, marca o notas..."
                   className={`w-full pl-11 pr-10 py-2.5 rounded-xl border ${currentTheme.border} ${currentTheme.bgPage} text-sm focus:outline-none focus:ring-2 focus:ring-purple-400`}
                 />
                 {searchQuery && (
@@ -2310,18 +2352,18 @@
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {config.showCategories && (
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <span className={`text-xs font-semibold uppercase tracking-wider mr-1 ${currentTheme.textMuted}`}>
                       Categoría:
                     </span>
-                    {['Todas', ...CATEGORY_OPTIONS].map((cat) => {
+                    {['Todas', ...availableCategories].map((cat) => {
                       const active = selectedCategory === cat;
                       return (
                         <button
                           key={cat}
                           type="button"
                           onClick={() => setSelectedCategory(cat)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+                          className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
                             active
                               ? `${currentTheme.accentBg} text-white`
                               : `${currentTheme.bgSubtle} ${currentTheme.textMain} hover:opacity-85`
@@ -2335,7 +2377,7 @@
                 )}
 
                 {config.showFilters && (
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     {['Todos', ...GENDER_OPTIONS].map((gen) => {
                       const active = selectedGender === gen;
                       return (
@@ -2343,7 +2385,7 @@
                           key={gen}
                           type="button"
                           onClick={() => setSelectedGender(gen)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                          className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
                             active
                               ? `${currentTheme.accentSoft} font-semibold ring-1 ring-current`
                               : `${currentTheme.bgSubtle} ${currentTheme.textMuted} hover:opacity-85`
@@ -2357,7 +2399,7 @@
                     <button
                       type="button"
                       onClick={() => setOnlyAvailable((v) => !v)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                         onlyAvailable
                           ? 'bg-emerald-600 text-white border-emerald-600'
                           : `${currentTheme.border} ${currentTheme.textMuted}`
@@ -2369,7 +2411,7 @@
                     <button
                       type="button"
                       onClick={() => setOnlyFeatured((v) => !v)}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                         onlyFeatured
                           ? `${currentTheme.accentBg} text-white border-transparent`
                           : `${currentTheme.border} ${currentTheme.textMuted}`
@@ -2383,10 +2425,10 @@
               </div>
             </div>
 
-            <div className="flex items-center justify-between mb-5">
-              <p className={`text-sm ${currentTheme.textMuted}`}>
+            <div className="flex items-center justify-between mb-4 sm:mb-5 px-0.5">
+              <p className={`text-xs sm:text-sm ${currentTheme.textMuted}`}>
                 Mostrando <strong className={currentTheme.textMain}>{filteredProducts.length}</strong>{' '}
-                {filteredProducts.length === 1 ? 'fragancia' : 'fragancias'}
+                {filteredProducts.length === 1 ? 'producto' : 'productos'}
               </p>
               {(searchQuery || selectedCategory !== 'Todas' || selectedGender !== 'Todos' || onlyAvailable || onlyFeatured) && (
                 <button
@@ -2407,9 +2449,9 @@
 
             {filteredProducts.length === 0 ? (
               <div className={`${currentTheme.bgCard} border ${currentTheme.border} rounded-2xl p-10 text-center`}>
-                <p className="text-lg font-semibold mb-2">No encontramos fragancias con ese filtro</p>
+                <p className="text-lg font-semibold mb-2">No encontramos productos con ese filtro</p>
                 <p className={`text-sm ${currentTheme.textMuted} mb-5`}>
-                  Prueba buscando por otra marca, nota aromática o limpia los filtros activos.
+                  Prueba buscando por otra marca, categoría, nota aromática o limpia los filtros activos.
                 </p>
                 <button
                   type="button"
@@ -2422,130 +2464,90 @@
                   }}
                   className={`px-5 py-2.5 rounded-full text-sm font-semibold text-white ${currentTheme.accentBg} ${currentTheme.accentBgHover} cursor-pointer`}
                 >
-                  Ver todas las fragancias
+                  Ver todo el catálogo
                 </button>
               </div>
             ) : (
-              <div className={`grid ${gridColsClass} gap-5`}>
+              <div className={`grid ${gridColsClass} gap-2 sm:gap-5`}>
                 {filteredProducts.map((product) => {
                   const isOutOfStock = product.stock === 'Agotado';
                   return (
                     <article
                       key={product.id}
-                      className={`${cardStyleClass} rounded-2xl overflow-hidden flex flex-col transition duration-200`}
+                      className={`${cardStyleClass} rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition duration-200`}
                     >
-                      <div
-                        onClick={() => setActiveProductModal(product)}
-                        className={`relative aspect-square ${currentTheme.bgSubtle} overflow-hidden cursor-pointer group`}
-                      >
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            loading="lazy"
-                            className="w-full h-full object-contain p-4 group-hover:scale-105 transition duration-300"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                            <SparklesIcon className={`w-8 h-8 ${currentTheme.accentText} mb-2 opacity-70`} />
-                            <span className="text-sm font-semibold">{product.name}</span>
-                          </div>
-                        )}
-
-                        {product.featured && (
-                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-amber-950 shadow-sm">
-                            <StarIcon filled className="w-3 h-3" />
-                            Top
-                          </span>
-                        )}
-
-                        {config.showGenderTag && product.gender && (
-                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-800 backdrop-blur-sm">
-                            {product.gender}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-1.5">
-                            {config.showStockBadge && product.stock ? (
-                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStockBadgeStyle(product.stock)}`}>
-                                {product.stock}
-                              </span>
-                            ) : <span />}
-                            {config.showCategoryTag && product.category && (
-                              <span className={`text-[11px] font-semibold uppercase tracking-wider ${currentTheme.textMuted}`}>
-                                {product.category}
-                              </span>
-                            )}
-                          </div>
-
-                          <p className={`text-xs font-bold uppercase tracking-wider ${currentTheme.accentText}`}>
-                            {product.brand}
-                          </p>
-                          <h2
-                            onClick={() => setActiveProductModal(product)}
-                            className="text-base sm:text-lg font-bold leading-snug mt-0.5 cursor-pointer hover:underline"
-                          >
-                            {product.name}
-                          </h2>
-
-                          {config.showSize && product.size && (
-                            <p className={`text-xs ${currentTheme.textMuted} mt-1`}>
-                              Presentación: {product.size}
-                            </p>
-                          )}
-
-                          {config.showNotes && product.notes && (
-                            <p className={`text-xs ${currentTheme.textMuted} mt-2 line-clamp-2 leading-relaxed`}>
-                              <strong className={currentTheme.textMain}>Notas:</strong> {product.notes}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className={`pt-3 border-t ${currentTheme.border}`}>
-                          {config.showPrice && (
-                            <div className="flex items-baseline justify-between mb-3">
-                              <span className="text-lg font-extrabold">
-                                {formatPrice(product.price, config)}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => setActiveProductModal(product)}
-                                className={`text-xs font-medium ${currentTheme.accentText} hover:underline cursor-pointer`}
-                              >
-                                Detalles
-                              </button>
+                      <div>
+                        <div
+                          onClick={() => setActiveProductModal(product)}
+                          className={`relative aspect-square ${currentTheme.bgSubtle} overflow-hidden cursor-pointer group`}
+                        >
+                          {product.image ? (
+                            <img
+                              src={product.image}
+                              alt={product.name}
+                              loading="lazy"
+                              className="w-full h-full object-contain p-2 sm:p-4 group-hover:scale-105 transition duration-300"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex flex-col items-center justify-center p-2 sm:p-6 text-center">
+                              <SparklesIcon className={`w-5 h-5 sm:w-8 sm:h-8 ${currentTheme.accentText} mb-1 opacity-75`} />
+                              <span className="text-[10px] sm:text-sm font-semibold line-clamp-2">{product.name}</span>
                             </div>
                           )}
 
-                          <div className="grid grid-cols-2 gap-2">
-                            {config.showQuoteCart && (
-                              <button
-                                type="button"
-                                disabled={isOutOfStock}
-                                onClick={() => addToCart(product)}
-                                className={`py-2 px-3 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                                  isOutOfStock
-                                    ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                                    : `${currentTheme.accentBg} ${currentTheme.accentBgHover} text-white`
-                                }`}
-                              >
-                                {isOutOfStock ? 'Agotado' : '+ Cotizar'}
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => handleDirectProductWhatsApp(product)}
-                              className={`py-2 px-3 rounded-xl text-xs font-semibold border ${currentTheme.border} ${currentTheme.bgSubtle} hover:opacity-85 transition cursor-pointer ${
-                                !config.showQuoteCart ? 'col-span-2' : ''
-                              }`}
-                            >
-                              WhatsApp
-                            </button>
-                          </div>
+                          {product.featured && (
+                            <span className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 inline-flex items-center gap-0.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold bg-amber-400 text-amber-950 shadow-xs">
+                              <StarIcon filled className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <span>Top</span>
+                            </span>
+                          )}
                         </div>
+
+                        <div className="p-2 sm:p-4 pb-1.5 sm:pb-2">
+                          <h2
+                            onClick={() => setActiveProductModal(product)}
+                            className="text-[11px] sm:text-base font-bold leading-snug line-clamp-2 cursor-pointer hover:underline"
+                          >
+                            {product.name}
+                          </h2>
+                          {product.brand && (
+                            <p className={`text-[9px] sm:text-xs font-medium ${currentTheme.textMuted} truncate mt-0.5`}>
+                              {product.brand}
+                            </p>
+                          )}
+                          {config.showPrice && (
+                            <p className={`text-xs sm:text-lg font-extrabold ${currentTheme.accentText} mt-1`}>
+                              {formatPrice(product.price, config)}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-2 sm:p-4 pt-1 flex flex-col gap-1.5 sm:gap-2">
+                        {config.showQuoteCart && (
+                          <button
+                            type="button"
+                            disabled={isOutOfStock}
+                            onClick={() => addToCart(product)}
+                            className={`w-full py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 transition cursor-pointer ${
+                              isOutOfStock
+                                ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                                : `${currentTheme.accentBg} ${currentTheme.accentBgHover} text-white`
+                            }`}
+                          >
+                            <ShoppingBagIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 hidden xs:inline" />
+                            <span className="truncate">{isOutOfStock ? 'Agotado' : 'Agregar al carrito'}</span>
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => setActiveProductModal(product)}
+                          className={`w-full py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold border ${currentTheme.border} ${currentTheme.bgCard} ${currentTheme.accentText} hover:opacity-85 transition inline-flex items-center justify-center gap-0.5 cursor-pointer`}
+                        >
+                          <span className="truncate">Ver detalles</span>
+                          <ChevronRightIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        </button>
                       </div>
                     </article>
                   );
@@ -2557,7 +2559,7 @@
           <footer className={`border-t ${currentTheme.border} ${currentTheme.bgCard} py-8 px-4 sm:px-6 mt-12`}>
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
               <p className={currentTheme.textMuted}>
-                {config.footerText || 'Mianella Perfumería · Fragancias 100% originales · Asesoría personalizada.'}
+                {config.footerText || 'Mianella Perfumería · Productos 100% originales · Asesoría personalizada.'}
               </p>
               <div className="flex items-center gap-4">
                 {config.whatsapp && (
@@ -2664,22 +2666,22 @@
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 mt-3">
-                        {activeProductModal.stock && (
+                        {config.showStockBadge && activeProductModal.stock && (
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getStockBadgeStyle(activeProductModal.stock)}`}>
                             {activeProductModal.stock}
                           </span>
                         )}
-                        {activeProductModal.category && (
+                        {config.showCategoryTag && activeProductModal.category && (
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${currentTheme.bgSubtle}`}>
                             {activeProductModal.category}
                           </span>
                         )}
-                        {activeProductModal.gender && (
+                        {config.showGenderTag && activeProductModal.gender && (
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${currentTheme.bgSubtle}`}>
                             {activeProductModal.gender}
                           </span>
                         )}
-                        {activeProductModal.size && (
+                        {config.showSize && activeProductModal.size && (
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${currentTheme.bgSubtle}`}>
                             {activeProductModal.size}
                           </span>
@@ -2692,10 +2694,10 @@
                         </p>
                       )}
 
-                      {activeProductModal.notes && (
+                      {config.showNotes && activeProductModal.notes && (
                         <div className="mt-4">
                           <p className={`text-xs font-bold uppercase tracking-wider ${currentTheme.textMuted} mb-1`}>
-                            Notas aromáticas
+                            {activeProductModal.category === 'Maquillaje' ? 'Acabado y características' : 'Notas aromáticas'}
                           </p>
                           <p className="text-sm leading-relaxed">
                             {activeProductModal.notes}
@@ -2726,7 +2728,7 @@
                             }}
                             className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white ${currentTheme.accentBg} ${currentTheme.accentBgHover} cursor-pointer`}
                           >
-                            Agregar a cotización
+                            Agregar al carrito
                           </button>
                         )}
                         <button
@@ -2782,9 +2784,9 @@
                   {cart.length === 0 ? (
                     <div className="text-center py-12">
                       <ShoppingBagIcon className={`w-10 h-10 mx-auto mb-3 ${currentTheme.textMuted} opacity-50`} />
-                      <p className="font-semibold mb-1">Aún no agregas fragancias</p>
+                      <p className="font-semibold mb-1">Aún no agregas productos</p>
                       <p className={`text-sm ${currentTheme.textMuted}`}>
-                        Toca <strong>+ Cotizar</strong> en cualquier perfume para armar tu pedido.
+                        Toca <strong>Agregar al carrito</strong> en cualquier perfume o maquillaje para armar tu pedido.
                       </p>
                     </div>
                   ) : (
@@ -2933,7 +2935,7 @@
                 </div>
 
                 <p className="text-xs text-slate-500">
-                  Panel privado para administrar perfumes, precios, disponibilidad, diseño y respaldos JSON.
+                  Panel privado para administrar perfumes, maquillaje, precios, disponibilidad, diseño y respaldos JSON.
                 </p>
 
                 {loginError && (
@@ -2991,7 +2993,7 @@
                         Panel de Propietario · {config.brandName}
                       </h2>
                       <p className="text-[11px] text-slate-300">
-                        {products.length} fragancias en catálogo · Cambios guardados en este dispositivo
+                        {products.length} productos en catálogo · Cambios guardados en este dispositivo
                       </p>
                     </div>
                   </div>
@@ -3017,7 +3019,7 @@
 
                 <div className="px-5 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap gap-1.5">
                   {[
-                    { id: 'productos', label: 'Perfumes & Stock', icon: PackageIcon },
+                    { id: 'productos', label: 'Catálogo & Stock', icon: PackageIcon },
                     { id: 'tienda', label: 'Tienda & WhatsApp', icon: SparklesIcon },
                     { id: 'apariencia', label: 'Colores & Fuente', icon: PaletteIcon },
                     { id: 'secciones', label: 'Visibilidad', icon: LayersIcon },
@@ -3052,7 +3054,7 @@
                       >
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                            {editingProductId ? 'Editar fragancia' : 'Agregar nueva fragancia'}
+                            {editingProductId ? 'Editar producto' : 'Agregar nuevo producto (Perfume o Maquillaje)'}
                           </h3>
                           {editingProductId && (
                             <button
@@ -3060,7 +3062,7 @@
                               onClick={startNewProduct}
                               className="text-xs font-semibold text-purple-800 hover:underline cursor-pointer"
                             >
-                              + Nueva fragancia en blanco
+                              + Nuevo producto en blanco
                             </button>
                           )}
                         </div>
@@ -3068,14 +3070,14 @@
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
                           <div>
                             <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Nombre del perfume
+                              Nombre del producto
                             </label>
                             <input
                               type="text"
                               required
                               value={productForm.name}
                               onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                              placeholder="Ej. Khamrah Qahwa"
+                              placeholder="Ej. Khamrah Qahwa o Gloss Lip Oil"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3088,7 +3090,7 @@
                               type="text"
                               value={productForm.brand}
                               onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
-                              placeholder="Ej. LATTAFA"
+                              placeholder="Ej. LATTAFA o Mianella Beauty"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3117,7 +3119,7 @@
                               onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             >
-                              {CATEGORY_OPTIONS.map((c) => (
+                              {availableCategories.map((c) => (
                                 <option key={c} value={c}>{c}</option>
                               ))}
                             </select>
@@ -3125,7 +3127,7 @@
 
                           <div>
                             <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Género
+                              Género / Línea
                             </label>
                             <select
                               value={productForm.gender}
@@ -3155,13 +3157,13 @@
 
                           <div>
                             <label className="block text-xs font-semibold text-slate-700 mb-1">
-                              Tamaño / ml
+                              Tamaño / Presentación
                             </label>
                             <input
                               type="text"
                               value={productForm.size}
                               onChange={(e) => setProductForm({ ...productForm, size: e.target.value })}
-                              placeholder="100 ml"
+                              placeholder="100 ml o 5 ml"
                               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                             />
                           </div>
@@ -3194,13 +3196,13 @@
 
                         <div>
                           <label className="block text-xs font-semibold text-slate-700 mb-1">
-                            Notas aromáticas
+                            Notas aromáticas o tono/acabado
                           </label>
                           <input
                             type="text"
                             value={productForm.notes}
                             onChange={(e) => setProductForm({ ...productForm, notes: e.target.value })}
-                            placeholder="Ej. Vainilla, café, canela, ámbar..."
+                            placeholder="Ej. Vainilla, café, canela... o Acabado glow, tono rosa"
                             className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                           />
                         </div>
@@ -3213,7 +3215,7 @@
                             rows="2"
                             value={productForm.description}
                             onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                            placeholder="Describe el estilo, ocasión o duración de la fragancia..."
+                            placeholder="Describe el estilo, ocasión, tono o duración..."
                             className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                           />
                         </div>
@@ -3226,7 +3228,7 @@
                               onChange={(e) => setProductForm({ ...productForm, featured: e.target.checked })}
                               className="rounded"
                             />
-                            <span>Marcar como fragancia destacada (Top)</span>
+                            <span>Marcar como producto destacado (Top)</span>
                           </label>
 
                           <div className="flex items-center gap-2">
@@ -3276,7 +3278,7 @@
                               <div className="min-w-0">
                                 <p className="text-sm font-bold truncate">{item.name}</p>
                                 <p className="text-xs text-slate-500 truncate">
-                                  {item.brand} · {item.size} · {formatPrice(item.price, config)}
+                                  {item.brand} · {item.category} · {item.size} · {formatPrice(item.price, config)}
                                 </p>
                               </div>
                             </div>
@@ -3553,7 +3555,7 @@
 
                         <div>
                           <label className="block text-xs font-semibold text-slate-700 mb-1">
-                            Columnas en escritorio
+                            Columnas en escritorio (3 en celular)
                           </label>
                           <select
                             value={config.gridColumns}
@@ -3577,11 +3579,11 @@
                         ['showCategories', 'Filtros de categoría'],
                         ['showFilters', 'Filtros de género / disponibles / top'],
                         ['showQuoteCart', 'Carrito de cotización'],
-                        ['showStockBadge', 'Etiqueta de stock en tarjeta'],
-                        ['showCategoryTag', 'Etiqueta de categoría en tarjeta'],
-                        ['showGenderTag', 'Etiqueta de género en imagen'],
+                        ['showStockBadge', 'Etiqueta de stock en detalle'],
+                        ['showCategoryTag', 'Etiqueta de categoría en detalle'],
+                        ['showGenderTag', 'Etiqueta de género en detalle'],
                         ['showPrice', 'Mostrar precio'],
-                        ['showNotes', 'Mostrar notas aromáticas'],
+                        ['showNotes', 'Mostrar notas / detalles'],
                         ['showSize', 'Mostrar tamaño / ml']
                       ].map(([field, label]) => (
                         <label
@@ -3607,7 +3609,7 @@
                           Exportar o importar catálogo completo (.json)
                         </h3>
                         <p className="text-xs text-slate-600 leading-relaxed">
-                          Descarga un archivo JSON con todas tus fragancias y ajustes de tienda para guardarlo como respaldo o actualizar tu repositorio.
+                          Descarga un archivo JSON con todos tus productos y ajustes de tienda para guardarlo como respaldo o actualizar tu repositorio.
                         </p>
                         <div className="flex flex-wrap gap-2">
                           <button

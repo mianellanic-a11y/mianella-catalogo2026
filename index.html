@@ -1637,7 +1637,7 @@
         maximumFractionDigits: 2
       });
       const symbol = config?.currency || 'C$';
-      return config?.currencyPos === 'after' ? `${formatted} symbol`:`{C$}${formatted}`;
+      return config?.currencyPos === 'after' ? `${formatted} symbol`:`C$${formatted}`;
     }
     function getStockBadgeStyle(stock) {
       switch (stock) {

@@ -1637,7 +1637,7 @@
         maximumFractionDigits: 2
       });
       const symbol = config?.currency || 'C$';
-      return config?.currencyPos === 'after' ? `${formatted} {symbol}${formatted}`;
+      return config?.currencyPos === 'after' ? `${formatted} symbol`:`{symbol}${formatted}`;
     }
     function getStockBadgeStyle(stock) {
       switch (stock) {
@@ -1660,7 +1660,7 @@
     function buildWhatsAppUrl(phone, message) {
       const clean = sanitizePhone(phone);
       const encoded = encodeURIComponent(message);
-      return clean ? `https://wa.me/{encoded}` : `https://wa.me/?text=${encoded}`;
+      return clean ? `https://wa.me/clean?text={encoded}` : `https://wa.me/?text=${encoded}`;
     }
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
@@ -1879,7 +1879,7 @@
         if (cart.length === 0) return '';
         const lines = cart.map(({ product, qty }) => {
           const lineTotal = (Number(product.price) || 0) * qty;
-          return `• ${qty}x {product.brand || 'Perfume'} - {product.stock || 'Consultar'}] → ${formatPrice(lineTotal, config)}`;
+          return `• ${qty}x product.name({product.brand || 'Perfume'} - product.size||'100ml')[{product.stock || 'Consultar'}] → ${formatPrice(lineTotal, config)}`;
         });
         let text = `Hola *${config.brandName || 'Mianella'}*, me gustaría cotizar:\n${lines.join('\n')}\n\n*Total estimado:* ${formatPrice(totalCartAmount, config)}`;
         if (customerName.trim()) {
@@ -3502,3 +3502,5 @@
   </script>
 </body>
 </html>
+
+
